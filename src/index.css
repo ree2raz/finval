@@ -2,30 +2,60 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
-  :root {
-    --bg-canvas: #080b12;
-    --bg-surface: #0f1520;
-    --bg-elevated: #151d2e;
-    --border-hairline: rgba(148, 163, 184, 0.14);
-    --accent-primary: #22d3ee;
+  :root,
+  [data-accent="gold"] {
+    --bg-canvas: #13110f;
+    --bg-surface: #1c1916;
+    --bg-elevated: #26221e;
+    --bg-inset: #100e0c;
+    --border-hairline: rgba(235, 226, 214, 0.11);
+    --text-primary: #f5f1ea;
+    --text-muted: #a8a095;
+    --accent-primary: #e0a23b;
+    --accent-hover: #ebb354;
+    --accent-ink: #1a140a;
+    --accent-soft: rgba(224, 162, 59, 0.14);
+    --accent-ring: rgba(224, 162, 59, 0.45);
+    --font-display: "Fraunces", Georgia, serif;
     --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  [data-accent="copper"] {
+    --accent-primary: #dc7c4a;
+    --accent-hover: #e79163;
+    --accent-ink: #1c110b;
+    --accent-soft: rgba(220, 124, 74, 0.15);
+    --accent-ring: rgba(220, 124, 74, 0.45);
+  }
+
+  [data-accent="sage"] {
+    --accent-primary: #6ea884;
+    --accent-hover: #83ba98;
+    --accent-ink: #0f1913;
+    --accent-soft: rgba(110, 168, 132, 0.16);
+    --accent-ring: rgba(110, 168, 132, 0.45);
   }
 
   html {
     font-family: var(--font-sans);
     background-color: var(--bg-canvas);
-    color: #f1f5f9;
+    color: var(--text-primary);
   }
 
   body {
     background-color: var(--bg-canvas);
     background-image: radial-gradient(
-      ellipse 85% 42% at 50% -8%,
-      rgba(6, 182, 212, 0.065),
-      transparent 70%
+      ellipse 80% 42% at 50% -10%,
+      rgba(224, 162, 59, 0.065),
+      transparent 72%
     );
     background-attachment: fixed;
+    color: var(--text-primary);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
   }
 
   code,
@@ -37,7 +67,7 @@
 
   select {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a8a095' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.65rem center;
     padding-right: 2rem !important;
@@ -48,7 +78,7 @@
   input:focus-visible,
   textarea:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.45);
+    box-shadow: 0 0 0 2px var(--accent-ring);
   }
 }
 
@@ -56,23 +86,41 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Precision thin scrollbars for dark console panels */
+.studio-accent-bg {
+  background-color: var(--accent-primary);
+  color: var(--accent-ink);
+}
+
+.studio-accent-bg:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.studio-accent-text {
+  color: var(--accent-primary);
+}
+
+.studio-accent-soft {
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+/* Precision thin scrollbars for warm studio panels */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(8, 11, 18, 0.6);
+  background: rgba(19, 17, 15, 0.7);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.22);
+  background: rgba(168, 160, 149, 0.24);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.38);
+  background: rgba(168, 160, 149, 0.42);
 }
 
 @media (prefers-reduced-motion: reduce) {

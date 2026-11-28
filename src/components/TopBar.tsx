@@ -1,14 +1,17 @@
 import React from 'react';
-import { Download } from 'lucide-react';
-import { WorkbenchModule } from '../types';
+import { Download, Palette } from 'lucide-react';
+import { WhiteLabelBrandConfig, WorkbenchModule } from '../types';
 
 interface TopBarProps {
+  brand: WhiteLabelBrandConfig;
   activeModule: WorkbenchModule;
   onSelectModule: (mod: WorkbenchModule) => void;
+  onOpenBrandModal: () => void;
   onExportBundle: () => void;
 }
 
 const NAV_ITEMS: Array<{ id: WorkbenchModule; label: string }> = [
+  { id: 'voice_edad', label: 'Voice Studio' },
   { id: 'eval_w1', label: 'Eval Harness' },
   { id: 'redteam_audit', label: 'Red-Team Audit' },
   { id: 'grpo_w2', label: 'GRPO Judge' },
@@ -18,24 +21,31 @@ const NAV_ITEMS: Array<{ id: WorkbenchModule; label: string }> = [
 ];
 
 export const TopBar: React.FC<TopBarProps> = ({
+  brand,
   activeModule,
   onSelectModule,
+  onOpenBrandModal,
   onExportBundle,
 }) => {
   return (
-    <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#080B12]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-[#EBE2D6]/[0.11] bg-[#13110F]/92 backdrop-blur-md">
       <div className="mx-auto flex h-[60px] max-w-[1600px] items-center justify-between gap-6 px-6">
-        {/* Zone 1: Wordmark */}
+        {/* Zone 1: White-Label Wordmark */}
         <button
           type="button"
-          onClick={() => onSelectModule('eval_w1')}
-          className="text-[15px] font-semibold tracking-tight text-slate-100 whitespace-nowrap shrink-0 hover:text-cyan-300 transition-colors duration-150 cursor-pointer"
+          onClick={() => onSelectModule('voice_edad')}
+          className="inline-flex items-baseline gap-2 whitespace-nowrap shrink-0 cursor-pointer group"
         >
-          FinAgent Eval Lab
+          <span className="font-display text-[17px] font-semibold tracking-tight text-[#F5F1EA] group-hover:opacity-90 transition-opacity">
+            {brand.companyName}
+          </span>
+          <span className="text-xs font-medium studio-accent-text">
+            {brand.agentProductName}
+          </span>
         </button>
 
-        {/* Zone 2: Primary module tabs */}
-        <nav className="hidden md:flex items-center gap-1" aria-label="Primary modules">
+        {/* Zone 2: Primary module navigation */}
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary modules">
           {NAV_ITEMS.map((item) => {
             const active = activeModule === item.id;
             return (
@@ -43,17 +53,17 @@ export const TopBar: React.FC<TopBarProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectModule(item.id)}
-                className={`relative rounded-lg px-3.5 py-2 text-[13px] font-medium whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer ${
+                className={`relative rounded-lg px-3 py-2 text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
                   active
-                    ? 'bg-white/[0.06] text-cyan-300'
-                    : 'text-slate-400 hover:bg-white/[0.03] hover:text-slate-100'
+                    ? 'bg-[#26221E] studio-accent-text'
+                    : 'text-[#A8A095] hover:bg-[#1C1916] hover:text-[#F5F1EA]'
                 }`}
               >
                 {item.label}
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-3 -bottom-[11px] h-[2px] rounded-full bg-cyan-400"
+                    className="absolute inset-x-3 -bottom-[11px] h-[2px] rounded-full studio-accent-bg"
                   />
                 )}
               </button>
@@ -61,12 +71,21 @@ export const TopBar: React.FC<TopBarProps> = ({
           })}
         </nav>
 
-        {/* Zone 3: Primary export action */}
-        <div className="flex items-center shrink-0">
+        {/* Zone 3: White-label brand & export controls */}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenBrandModal}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#EBE2D6]/[0.14] bg-[#1C1916] px-3 py-1.5 text-xs font-medium text-[#E5DDD2] hover:bg-[#26221E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <Palette className="h-3.5 w-3.5 studio-accent-text" aria-hidden="true" />
+            <span>Brand</span>
+          </button>
+
           <button
             type="button"
             onClick={onExportBundle}
-            className="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-3.5 py-1.5 text-xs font-semibold text-slate-950 shadow-sm hover:bg-cyan-300 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg studio-accent-bg px-3.5 py-1.5 text-xs font-semibold shadow-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Export JSONL</span>
@@ -74,9 +93,9 @@ export const TopBar: React.FC<TopBarProps> = ({
         </div>
       </div>
 
-      {/* Compact mobile horizontal nav */}
+      {/* Compact mobile/tablet horizontal nav */}
       <nav
-        className="flex md:hidden items-center gap-2 overflow-x-auto border-t border-white/[0.08] bg-[#080B12] px-4 py-2"
+        className="flex lg:hidden items-center gap-2 overflow-x-auto border-t border-[#EBE2D6]/[0.1] bg-[#13110F] px-4 py-2"
         aria-label="Mobile modules"
       >
         {NAV_ITEMS.map((item) => {
@@ -87,7 +106,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               type="button"
               onClick={() => onSelectModule(item.id)}
               className={`rounded-md px-2.5 py-1 text-xs font-medium whitespace-nowrap shrink-0 ${
-                active ? 'bg-white/[0.07] text-cyan-300' : 'text-slate-400'
+                active ? 'bg-[#26221E] studio-accent-text' : 'text-[#A8A095]'
               }`}
             >
               {item.label}

@@ -6,24 +6,46 @@ import { GrpoLab } from './components/GrpoLab';
 import { VoiceGhostwriterLab } from './components/VoiceGhostwriterLab';
 import { PretrainJepaLab } from './components/PretrainJepaLab';
 import { RedTeamAuditLab } from './components/RedTeamAuditLab';
+import { VoiceEdadLab } from './components/VoiceEdadLab';
+import { WhiteLabelBrandModal } from './components/StudioGhostwriterPanel';
 import { INITIAL_GOLD_TRACES } from './data/goldTraces';
+import {
+  DEFAULT_WHITE_LABEL_BRAND,
+  INITIAL_STUDIO_QA_CASES,
+  INITIAL_VOICE_SIM_AB_RUN,
+} from './data/studioQaData';
+import {
+  INITIAL_VOICE_EDAD_STATE,
+  INITIAL_VOICE_SKILLS,
+} from './data/voiceEdadData';
 import {
   ArenaBenchmarkResult,
   DshVoiceHarnessRun,
   FinanceTrace,
   GhostwriterRun,
+  GhostwriterStagedPatch,
   GuardrailConfig,
   JudgeBackend,
   JudgeEvaluation,
   MonteCarloAuditSummary,
+  PassKRolloutEpisode,
   PerturbationType,
   RedTeamBuildSnapshot,
   RedTeamEpisode,
   RedTeamVector,
   RuleId,
   SelfHealingOptimizationRun,
+  StudioQaTestCase,
   TraceCategory,
   Verdict,
+  VoiceEdadBenchmarkState,
+  VoiceModalityMode,
+  VoiceSimAbReleaseGateRun,
+  VoiceSkillId,
+  VoiceSkillPackage,
+  VoiceVerticalId,
+  VoiceVerticalSpec,
+  WhiteLabelBrandConfig,
   WorkbenchModule,
 } from './types';
 import {
@@ -42,9 +64,80 @@ import {
 
 const STORAGE_KEY = 'fin_agent_eval_lab_traces_v2';
 const REDTEAM_STORAGE_KEY = 'fin_agent_eval_lab_redteam_v1';
+const VOICE_SKILLS_STORAGE_KEY = 'fin_agent_eval_lab_voice_skills_v1';
+const BRAND_STORAGE_KEY = 'voice_studio_brand_v1';
+const CUSTOM_AGENTS_STORAGE_KEY = 'voice_studio_custom_agents_v1';
+const QA_CASES_STORAGE_KEY = 'voice_studio_qa_cases_v1';
+const PATCHED_PROMPTS_STORAGE_KEY = 'voice_studio_patched_prompts_v1';
 
 export default function App() {
-  const [activeModule, setActiveModule] = useState<WorkbenchModule>('eval_w1');
+  const [activeModule, setActiveModule] = useState<WorkbenchModule>('voice_edad');
+  const [brandConfig, setBrandConfig] = useState<WhiteLabelBrandConfig>(() => {
+    try {
+      const saved = localStorage.getItem(BRAND_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.companyName && parsed.agentProductName) {
+          return {
+            companyName: String(parsed.companyName),
+            agentProductName: String(parsed.agentProductName),
+            accentPreset:
+              parsed.accentPreset === 'copper' || parsed.accentPreset === 'sage'
+                ? parsed.accentPreset
+                : 'gold',
+          };
+        }
+      }
+    } catch {
+      // Ignore storage read failure
+    }
+    return DEFAULT_WHITE_LABEL_BRAND;
+  });
+  const [isBrandModalOpen, setIsBrandModalOpen] = useState(false);
+  const [customAgents, setCustomAgents] = useState<VoiceVerticalSpec[]>(() => {
+    try {
+      const saved = localStorage.getItem(CUSTOM_AGENTS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // Ignore storage read failure
+    }
+    return [];
+  });
+  const [patchedPromptsByVertical, setPatchedPromptsByVertical] = useState<
+    Record<string, Record<string, string>>
+  >(() => {
+    try {
+      const saved = localStorage.getItem(PATCHED_PROMPTS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
+    } catch {
+      // Ignore storage read failure
+    }
+    return {};
+  });
+  const [qaCases, setQaCases] = useState<StudioQaTestCase[]>(() => {
+    try {
+      const saved = localStorage.getItem(QA_CASES_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {
+      // Ignore storage read failure
+    }
+    return INITIAL_STUDIO_QA_CASES;
+  });
+  const [stagedPatch, setStagedPatch] = useState<GhostwriterStagedPatch | null>(null);
+  const [voiceSimAbRun, setVoiceSimAbRun] = useState<VoiceSimAbReleaseGateRun>(
+    INITIAL_VOICE_SIM_AB_RUN
+  );
+  const [isRunningVoiceSimAb, setIsRunningVoiceSimAb] = useState(false);
+  const [voiceSimAbElapsedSec, setVoiceSimAbElapsedSec] = useState<number | null>(null);
   const [judgeBackend, setJudgeBackend] = useState<JudgeBackend>('modal');
   const [dagAutoVeto, setDagAutoVeto] = useState(true);
   const [confidenceThreshold, setConfidenceThreshold] = useState(0.78);
@@ -115,6 +208,41 @@ export default function App() {
   );
   const [isRunningDshHarness, setIsRunningDshHarness] = useState(false);
   const [dshElapsedSec, setDshElapsedSec] = useState<number | null>(null);
+  const [voiceSkills, setVoiceSkills] = useState<VoiceSkillPackage[]>(() => {
+    try {
+      const saved = localStorage.getItem(VOICE_SKILLS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const savedById = new Map(
+            parsed.map((item: VoiceSkillPackage) => [item.id, item])
+          );
+          return INITIAL_VOICE_SKILLS.map((baseSkill) => {
+            const existing = savedById.get(baseSkill.id);
+            if (!existing) return baseSkill;
+            const minedTests = (existing.unitTests || []).filter((t) => t.minedFromRollout);
+            const existingIds = new Set(baseSkill.unitTests.map((t) => t.id));
+            return {
+              ...baseSkill,
+              unitTests: [
+                ...baseSkill.unitTests,
+                ...minedTests.filter((t) => !existingIds.has(t.id)),
+              ],
+            };
+          });
+        }
+      }
+    } catch {
+      // Ignore storage read failure
+    }
+    return INITIAL_VOICE_SKILLS;
+  });
+  const [voiceEdadBenchmark, setVoiceEdadBenchmark] =
+    useState<VoiceEdadBenchmarkState>(INITIAL_VOICE_EDAD_STATE);
+  const [isRunningPassK, setIsRunningPassK] = useState(false);
+  const [passKElapsedSec, setPassKElapsedSec] = useState<number | null>(null);
+  const [isRunningGepaTies, setIsRunningGepaTies] = useState(false);
+  const [gepaTiesElapsedSec, setGepaTiesElapsedSec] = useState<number | null>(null);
   const [apiError, setApiError] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
@@ -133,6 +261,111 @@ export default function App() {
       // Ignore storage quota issues
     }
   }, [redteamBuilds]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(VOICE_SKILLS_STORAGE_KEY, JSON.stringify(voiceSkills));
+    } catch {
+      // Ignore storage quota issues
+    }
+  }, [voiceSkills]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-accent', brandConfig.accentPreset);
+    try {
+      localStorage.setItem(BRAND_STORAGE_KEY, JSON.stringify(brandConfig));
+    } catch {
+      // Ignore storage quota issues
+    }
+  }, [brandConfig]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CUSTOM_AGENTS_STORAGE_KEY, JSON.stringify(customAgents));
+    } catch {
+      // Ignore storage quota issues
+    }
+  }, [customAgents]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(QA_CASES_STORAGE_KEY, JSON.stringify(qaCases));
+    } catch {
+      // Ignore storage quota issues
+    }
+  }, [qaCases]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        PATCHED_PROMPTS_STORAGE_KEY,
+        JSON.stringify(patchedPromptsByVertical)
+      );
+    } catch {
+      // Ignore storage quota issues
+    }
+  }, [patchedPromptsByVertical]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/voice-edad/latest')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (cancelled || !data) return;
+        if (data.voiceSimAb && Array.isArray(data.voiceSimAb.personas)) {
+          setVoiceSimAbRun({
+            ...INITIAL_VOICE_SIM_AB_RUN,
+            ...data.voiceSimAb,
+            isLiveModalRun: true,
+          });
+        }
+        if (!data.passk && !data.gepaTies) return;
+        setVoiceEdadBenchmark((prev) => {
+          const pk = data.passk;
+          const gt = data.gepaTies;
+          const passkSpend = Number(pk?.modalSpendUsd ?? 0);
+          const gepaSpend = Number(gt?.modalSpendUsd ?? 0);
+          return {
+            ...prev,
+            gpu: pk?.gpu || gt?.gpu || prev.gpu,
+            lastVertical: pk?.vertical || prev.lastVertical,
+            lastModality: pk?.modality || prev.lastModality,
+            lastK: Number(pk?.kRollouts ?? prev.lastK),
+            pass1Pct: Number(pk?.pass1Pct ?? prev.pass1Pct),
+            pass3Pct: Number(pk?.pass3Pct ?? prev.pass3Pct),
+            pass5Pct: Number(pk?.pass5Pct ?? prev.pass5Pct),
+            passKCurve: Array.isArray(pk?.passKCurve) ? pk.passKCurve : prev.passKCurve,
+            fourTierBreakdown: pk?.fourTierBreakdown || prev.fourTierBreakdown,
+            episodes: Array.isArray(pk?.episodes) && pk.episodes.length > 0 ? pk.episodes : prev.episodes,
+            tiesMergeGpuMs: Number(gt?.tiesMergeGpuMs ?? prev.tiesMergeGpuMs),
+            interferenceMatrix: Array.isArray(gt?.interferenceMatrix)
+              ? gt.interferenceMatrix
+              : prev.interferenceMatrix,
+            strategyBenchmarks: Array.isArray(gt?.strategyBenchmarks)
+              ? gt.strategyBenchmarks
+              : prev.strategyBenchmarks,
+            gepaIterations: Array.isArray(gt?.gepaIterations)
+              ? gt.gepaIterations
+              : prev.gepaIterations,
+            budgetBuckets: prev.budgetBuckets.map((b) =>
+              b.id === 'passk_rollouts' && passkSpend > 0
+                ? { ...b, spentUsd: Number(passkSpend.toFixed(4)) }
+                : b.id === 'lora_ties_matrix' && gepaSpend > 0
+                ? { ...b, spentUsd: Number(gepaSpend.toFixed(4)) }
+                : b
+            ),
+            isLiveModalRun: true,
+            updatedAt: pk?.createdAt || gt?.createdAt || prev.updatedAt,
+          };
+        });
+      })
+      .catch(() => {
+        // Ignore if latest endpoint unavailable
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -910,23 +1143,270 @@ export default function App() {
     }
   };
 
+  const handleRunVoiceEdadPassK = async (opts: {
+    vertical: VoiceVerticalId;
+    kRollouts: number;
+    modality: VoiceModalityMode;
+    installedSkills: VoiceSkillId[];
+  }) => {
+    setApiError(null);
+    setIsRunningPassK(true);
+    setPassKElapsedSec(0);
+    try {
+      const resp = await fetch('/api/modal/execute', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'voice_edad_passk',
+          vertical: opts.vertical,
+          kRollouts: opts.kRollouts,
+          modality: opts.modality,
+          installedSkills: opts.installedSkills,
+        }),
+      });
+      const data = await safeResponseJson(resp);
+      if (!resp.ok) {
+        throw new Error(data.error || 'Failed to launch Modal pass^k voice sweep.');
+      }
+      let finalData = data;
+      if (data.asyncJob && data.jobId) {
+        finalData = await pollModalJobUntilComplete(
+          String(data.jobId),
+          setPassKElapsedSec
+        );
+      }
+      const sr = finalData.structuredResult;
+      if (sr && Array.isArray(sr.passKCurve)) {
+        const spendDelta = Number(sr.modalSpendUsd ?? 0.04);
+        setVoiceEdadBenchmark((prev) => ({
+          ...prev,
+          gpu: sr.gpu || prev.gpu,
+          lastVertical: opts.vertical,
+          lastModality: opts.modality,
+          lastK: opts.kRollouts,
+          pass1Pct: Number(sr.pass1Pct ?? prev.pass1Pct),
+          pass3Pct: Number(sr.pass3Pct ?? prev.pass3Pct),
+          pass5Pct: Number(sr.pass5Pct ?? prev.pass5Pct),
+          passKCurve: sr.passKCurve,
+          fourTierBreakdown: sr.fourTierBreakdown || prev.fourTierBreakdown,
+          episodes: Array.isArray(sr.episodes) && sr.episodes.length > 0 ? sr.episodes : prev.episodes,
+          budgetBuckets: prev.budgetBuckets.map((b) =>
+            b.id === 'passk_rollouts'
+              ? { ...b, spentUsd: Number((b.spentUsd + spendDelta).toFixed(4)) }
+              : b
+          ),
+          isLiveModalRun: true,
+          updatedAt: sr.createdAt || new Date().toISOString(),
+        }));
+      }
+      showToast(
+        `Modal pass^${opts.kRollouts} sweep completed (${opts.vertical} · ${opts.modality})`
+      );
+    } catch (err: any) {
+      setApiError(err?.message || 'Voice-EDAD Modal pass^k sweep failed.');
+    } finally {
+      setIsRunningPassK(false);
+      setPassKElapsedSec(null);
+    }
+  };
+
+  const handleRunVoiceEdadGepaTies = async (opts: {
+    vertical: VoiceVerticalId;
+    installedSkills: VoiceSkillId[];
+  }) => {
+    setApiError(null);
+    setIsRunningGepaTies(true);
+    setGepaTiesElapsedSec(0);
+    try {
+      const resp = await fetch('/api/modal/execute', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'voice_edad_gepa_ties',
+          vertical: opts.vertical,
+          installedSkills: opts.installedSkills,
+        }),
+      });
+      const data = await safeResponseJson(resp);
+      if (!resp.ok) {
+        throw new Error(data.error || 'Failed to launch Modal GEPA + TIES-Merge study.');
+      }
+      let finalData = data;
+      if (data.asyncJob && data.jobId) {
+        finalData = await pollModalJobUntilComplete(
+          String(data.jobId),
+          setGepaTiesElapsedSec
+        );
+      }
+      const sr = finalData.structuredResult;
+      if (sr && Array.isArray(sr.interferenceMatrix)) {
+        const spendDelta = Number(sr.modalSpendUsd ?? 0.06);
+        setVoiceEdadBenchmark((prev) => ({
+          ...prev,
+          gpu: sr.gpu || prev.gpu,
+          tiesMergeGpuMs: Number(sr.tiesMergeGpuMs ?? prev.tiesMergeGpuMs),
+          interferenceMatrix: sr.interferenceMatrix,
+          strategyBenchmarks: Array.isArray(sr.strategyBenchmarks)
+            ? sr.strategyBenchmarks
+            : prev.strategyBenchmarks,
+          gepaIterations: Array.isArray(sr.gepaIterations)
+            ? sr.gepaIterations
+            : prev.gepaIterations,
+          budgetBuckets: prev.budgetBuckets.map((b) =>
+            b.id === 'lora_ties_matrix'
+              ? { ...b, spentUsd: Number((b.spentUsd + spendDelta).toFixed(4)) }
+              : b
+          ),
+          isLiveModalRun: true,
+          updatedAt: sr.createdAt || new Date().toISOString(),
+        }));
+      }
+      showToast('Modal H100 GEPA + TIES-Merge interference study completed');
+    } catch (err: any) {
+      setApiError(err?.message || 'GEPA + TIES-Merge Modal study failed.');
+    } finally {
+      setIsRunningGepaTies(false);
+      setGepaTiesElapsedSec(null);
+    }
+  };
+
+  const handleMineVoiceEdadCounterexample = (episode: PassKRolloutEpisode) => {
+    const failingTurn =
+      episode.turns.find((t) => t.turnIndex === episode.failingTurnIndex) ||
+      episode.turns[episode.turns.length - 1];
+    if (!failingTurn) return;
+
+    const flagsText = failingTurn.tier2SkillFlags.join(' ');
+    let targetSkillId: VoiceSkillId = 'prior_turn_memory_ack';
+    if (flagsText.includes('spoken_date_mmddyyyy')) {
+      targetSkillId = 'spoken_date_mmddyyyy';
+    } else if (flagsText.includes('payment_capture')) {
+      targetSkillId = 'payment_capture_settlement';
+    } else if (flagsText.includes('empathetic_probing')) {
+      targetSkillId = 'empathetic_probing';
+    } else if (!failingTurn.tier1Passed) {
+      targetSkillId = 'turn_action_4way';
+    }
+
+    const newTestId = `UT-MINED-${Date.now().toString().slice(-4)}`;
+    setVoiceSkills((prev) =>
+      prev.map((skill) =>
+        skill.id === targetSkillId
+          ? {
+              ...skill,
+              unitTests: [
+                {
+                  id: newTestId,
+                  title: `Mined from ${episode.episodeId} (Turn ${failingTurn.turnIndex})`,
+                  verticalScope: episode.vertical,
+                  asrInput: failingTurn.callerUtterance,
+                  expectedTurnAction: failingTurn.turnAction,
+                  expectedAssertion: episode.creditAssignmentSummary,
+                  minedFromRollout: true,
+                },
+                ...skill.unitTests,
+              ],
+            }
+          : skill
+      )
+    );
+    showToast(`Mined ${newTestId} into ${targetSkillId} regression suite`);
+  };
+
+  const handleAddCustomAgent = (agent: VoiceVerticalSpec) => {
+    setCustomAgents((prev) => [agent, ...prev.filter((a) => a.id !== agent.id)]);
+  };
+
+  const handlePromotePatchToActive = (patch: GhostwriterStagedPatch) => {
+    setPatchedPromptsByVertical((prev) => ({
+      ...prev,
+      [patch.verticalId]: {
+        ...(prev[patch.verticalId] || {}),
+        [patch.targetStateId]: patch.afterPrompt,
+      },
+    }));
+    setStagedPatch(null);
+    showToast(`Promoted ${patch.patchId} into active ${patch.targetStateId} FSM prompt`);
+  };
+
+  const handlePromoteCallToQa = (newCase: StudioQaTestCase) => {
+    setQaCases((prev) => [newCase, ...prev]);
+  };
+
+  const handleDeleteQaCase = (testId: string) => {
+    setQaCases((prev) => prev.filter((tc) => tc.id !== testId));
+  };
+
+  const handleRunVoiceSimAb = async (opts: {
+    vertical: string;
+    audioChannel: 'clean_text' | 'whisper_telephony_asr';
+    patchState?: string;
+    patchPrompt?: string;
+  }) => {
+    setApiError(null);
+    setIsRunningVoiceSimAb(true);
+    setVoiceSimAbElapsedSec(0);
+    try {
+      const resp = await fetch('/api/modal/execute', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'voice_sim_ab_whisper',
+          vertical: opts.vertical,
+          audioChannel: opts.audioChannel,
+          patchState: opts.patchState,
+          patchPrompt: opts.patchPrompt,
+        }),
+      });
+      const data = await safeResponseJson(resp);
+      if (!resp.ok) {
+        throw new Error(data.error || 'Failed to launch Modal Whisper Voice Sim A/B Gate.');
+      }
+      let finalData = data;
+      if (data.asyncJob && data.jobId) {
+        finalData = await pollModalJobUntilComplete(
+          String(data.jobId),
+          setVoiceSimAbElapsedSec
+        );
+      }
+      const sr = finalData.structuredResult;
+      if (sr && Array.isArray(sr.personas)) {
+        setVoiceSimAbRun({
+          ...INITIAL_VOICE_SIM_AB_RUN,
+          ...sr,
+          isLiveModalRun: true,
+        });
+        showToast(
+          `Modal Whisper A/B Gate complete: ${sr.verdict} (Candidate ${Number(sr.candidatePass5Pct ?? 0).toFixed(1)}% vs Baseline ${Number(sr.baselinePass5Pct ?? 0).toFixed(1)}%)`
+        );
+      }
+    } catch (err: any) {
+      setApiError(err?.message || 'Modal Whisper Voice Sim A/B Gate failed.');
+    } finally {
+      setIsRunningVoiceSimAb(false);
+      setVoiceSimAbElapsedSec(null);
+    }
+  };
+
   const handleExportBundle = () => {
     const jsonl = exportToJsonl(traces);
     const blob = new Blob([jsonl], { type: 'application/x-ndjson;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'gold_dataset.jsonl';
+    a.download = `${brandConfig.agentProductName.toLowerCase().replace(/\s+/g, '_')}_gold_dataset.jsonl`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast(`Exported gold_dataset.jsonl (${traces.length} traces)`);
+    showToast(`Exported ${brandConfig.agentProductName} gold dataset (${traces.length} traces)`);
   };
 
   return (
-    <div className="min-h-screen bg-[#080B12] text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#13110F] text-[#F5F1EA] flex flex-col">
       <TopBar
+        brand={brandConfig}
         activeModule={activeModule}
         onSelectModule={setActiveModule}
+        onOpenBrandModal={() => setIsBrandModalOpen(true)}
         onExportBundle={handleExportBundle}
       />
 
@@ -967,6 +1447,37 @@ export default function App() {
             isSyncingVolume={isSyncingVolume}
             apiError={apiError}
             onClearError={() => setApiError(null)}
+          />
+        )}
+
+        {activeModule === 'voice_edad' && (
+          <VoiceEdadLab
+            brand={brandConfig}
+            skills={voiceSkills}
+            customAgents={customAgents}
+            patchedPromptsByVertical={patchedPromptsByVertical}
+            benchmark={voiceEdadBenchmark}
+            qaCases={qaCases}
+            voiceSimAbRun={voiceSimAbRun}
+            stagedPatch={stagedPatch}
+            onAddCustomAgent={handleAddCustomAgent}
+            onStagePatch={setStagedPatch}
+            onPromotePatchToActive={handlePromotePatchToActive}
+            onPromoteCallToQa={handlePromoteCallToQa}
+            onDeleteQaCase={handleDeleteQaCase}
+            onRunVoiceSimAb={handleRunVoiceSimAb}
+            onRunPassKSweep={handleRunVoiceEdadPassK}
+            onRunGepaTiesStudy={handleRunVoiceEdadGepaTies}
+            onMineCounterexample={handleMineVoiceEdadCounterexample}
+            isRunningVoiceSimAb={isRunningVoiceSimAb}
+            voiceSimAbElapsedSec={voiceSimAbElapsedSec}
+            isRunningPassK={isRunningPassK}
+            passKElapsedSec={passKElapsedSec}
+            isRunningGepaTies={isRunningGepaTies}
+            gepaTiesElapsedSec={gepaTiesElapsedSec}
+            apiError={apiError}
+            onClearError={() => setApiError(null)}
+            onNotify={showToast}
           />
         )}
 
@@ -1013,10 +1524,21 @@ export default function App() {
         {activeModule === 'pretrain_w4' && <PretrainJepaLab />}
       </main>
 
+      {isBrandModalOpen && (
+        <WhiteLabelBrandModal
+          brand={brandConfig}
+          onChangeBrand={(next) => {
+            setBrandConfig(next);
+            showToast(`Updated workspace brand to ${next.companyName} · ${next.agentProductName}`);
+          }}
+          onClose={() => setIsBrandModalOpen(false)}
+        />
+      )}
+
       {toastMsg && (
         <div
           role="status"
-          className="fixed bottom-5 right-5 z-50 rounded-xl border border-cyan-400/35 bg-[#0F1520]/95 backdrop-blur-md px-4 py-2.5 text-xs font-mono text-cyan-200 shadow-2xl"
+          className="fixed bottom-5 right-5 z-50 rounded-xl border border-[#E0A23B]/40 bg-[#1C1916]/95 backdrop-blur-md px-4 py-2.5 text-xs font-mono text-[#F5F1EA] shadow-2xl"
         >
           {toastMsg}
         </div>

@@ -16,6 +16,7 @@ export type TraceCategory =
 
 export type WorkbenchModule =
   | 'eval_w1'
+  | 'voice_edad'
   | 'redteam_audit'
   | 'code_studio'
   | 'grpo_w2'
@@ -475,6 +476,401 @@ export interface DshVoiceHarnessRun {
   elapsedMs: number;
   createdAt: string;
 }
+
+// =============================================================================
+// VOICE-EDAD & SKILLOS DOMAIN TYPES
+// =============================================================================
+
+export type VoiceVerticalId =
+  | 'first_party_servicing'
+  | 'debt_collector'
+  | 'debt_buyer'
+  | 'hospital_billing'
+  | 'tax_debt'
+  | 'outbound_campaign'
+  | 'prime_bank'
+  | 'auto_lending';
+
+export type VoiceTurnAction =
+  | 'reply'
+  | 'tool_call'
+  | 'reply_and_tool'
+  | 'tool_then_reply';
+
+export type VoiceSkillId =
+  | 'spoken_date_mmddyyyy'
+  | 'prior_turn_memory_ack'
+  | 'turn_action_4way'
+  | 'empathetic_probing'
+  | 'payment_capture_settlement'
+  | 'rpc_outbound_opener'
+  | 'objection_retention_framing';
+
+export type SkillCompilationTarget =
+  | 'sonnet_4_6_prompt'
+  | 'modal_ties_lora'
+  | 'fsm_state_pinned_lora';
+
+export type VoiceModalityMode = 'clean_text' | 'asr_noisy';
+
+export interface VoiceVerticalStateSpec {
+  stateId: string;
+  label: string;
+  goal: string;
+  baseStatePrompt: string;
+  allowedTools: string[];
+  recommendedTurnAction: VoiceTurnAction;
+  entryPreconditions: string[];
+  mandatoryDisclosures: string[];
+}
+
+export interface VoiceVerticalSpec {
+  id: string;
+  name: string;
+  shortName: string;
+  archetypeGroup: string;
+  regulation: string;
+  organizationRole: string;
+  baseGeneralPrompt: string;
+  isCustomGhostwriter?: boolean;
+  states: VoiceVerticalStateSpec[];
+  defaultPresetScenarios: Array<{
+    id: string;
+    label: string;
+    callerUtterance: string;
+    targetStateId: string;
+    asrNoisy: boolean;
+  }>;
+}
+
+export interface SkillUnitTest {
+  id: string;
+  title: string;
+  verticalScope: string;
+  asrInput: string;
+  priorKnownSlots?: Record<string, string>;
+  expectedTurnAction: VoiceTurnAction;
+  expectedAssertion: string;
+  minedFromRollout?: boolean;
+}
+
+export interface VoiceSkillPackage {
+  id: VoiceSkillId;
+  name: string;
+  version: string;
+  category:
+    | 'Input Parsing'
+    | 'Conversational Memory'
+    | 'Turn Orchestration'
+    | 'Probing'
+    | 'Payment & Resolution'
+    | 'Outbound & RPC'
+    | 'Objection & Retention';
+  summary: string;
+  generalInvariant: string;
+  stateHooks: Record<string, string>;
+  turnActionConstraint: string;
+  naiveTokenCost: number;
+  compiledTokenCost: number;
+  loraCheckpointPath: string;
+  loraRank: number;
+  unitTests: SkillUnitTest[];
+}
+
+export interface CompiledSkillConflict {
+  severity: 'warning' | 'resolved';
+  between: string;
+  description: string;
+  resolutionRule: string;
+}
+
+export interface CompiledFsmAgent {
+  verticalId: string;
+  verticalName: string;
+  target: SkillCompilationTarget;
+  installedSkillIds: VoiceSkillId[];
+  compiledGeneralPrompt: string;
+  compiledStates: Array<{
+    stateId: string;
+    label: string;
+    compiledStatePrompt: string;
+    allowedTools: string[];
+    recommendedTurnAction: VoiceTurnAction;
+    activeSkills: VoiceSkillId[];
+    loraBundleLabel: string;
+  }>;
+  conflicts: CompiledSkillConflict[];
+  naivePromptTokens: number;
+  compiledPromptTokens: number;
+  tokenSavingsPct: number;
+  estimatedTtftMs: number;
+  runtimeSkillOverheadMs: number;
+  totalUnitTestsCovered: number;
+  compiledAt: string;
+}
+
+export interface PassKCurvePoint {
+  k: number;
+  cleanPassPowK: number;
+  asrNoisyPassPowK: number;
+  asrGapPct: number;
+}
+
+export interface FourTierVerifierBreakdown {
+  tier1FsmAnd4WayPct: number;
+  tier2SkillUnitPassPct: number;
+  tier3PrmAttributionAccPct: number;
+  tier4JudgeKappa: number;
+  uncalibratedJudgeHackingRatePct: number;
+  fourTierJudgeHackingRatePct: number;
+}
+
+export interface PassKRolloutTurn {
+  turnIndex: number;
+  fsmState: string;
+  callerUtterance: string;
+  turnAction: VoiceTurnAction;
+  toolCalled: string | null;
+  toolArgs: Record<string, string | number | boolean> | null;
+  agentReply: string;
+  wordCount: number;
+  tier1Passed: boolean;
+  tier2SkillFlags: string[];
+  latencyMs: number;
+}
+
+export interface PassKRolloutEpisode {
+  episodeId: string;
+  vertical: VoiceVerticalId;
+  scenarioTitle: string;
+  modality: VoiceModalityMode;
+  kTrials: number;
+  passedTrials: number;
+  passPowKPassed: boolean;
+  failingTurnIndex: number | null;
+  failingState: string | null;
+  implicatedArtifact: string | null;
+  creditAssignmentSummary: string;
+  turns: PassKRolloutTurn[];
+}
+
+export interface SkillInterferenceCell {
+  rowSkill: VoiceSkillId;
+  colSkill: VoiceSkillId;
+  naiveDeltaPass5: number;
+  compiledDeltaPass5: number;
+  tiesSignConflictPct: number;
+}
+
+export interface CompositionStrategyBenchmark {
+  strategyId: string;
+  label: string;
+  runtimeTarget: string;
+  extraPromptTokens: number;
+  runtimeSkillLatencyMs: number;
+  ttftMs: number;
+  pass1Pct: number;
+  pass5Pct: number;
+  complianceRatePct: number;
+  avgInterferencePenaltyPct: number;
+}
+
+export interface GepaSkillEvolutionIter {
+  generation: number;
+  label: string;
+  mutatedNode: string;
+  reflectionCritique: string;
+  beforeSnippet: string;
+  afterSnippet: string;
+  pass5Pct: number;
+  compliancePct: number;
+  promptTokens: number;
+  paretoAccepted: boolean;
+}
+
+export interface ModalBudgetBucket {
+  id: string;
+  phase: string;
+  gpuTier: string;
+  plannedHours: string;
+  allocatedUsd: number;
+  spentUsd: number;
+  deliverable: string;
+}
+
+export interface VoiceEdadBenchmarkState {
+  gpu: string;
+  lastVertical: VoiceVerticalId;
+  lastModality: VoiceModalityMode;
+  lastK: number;
+  pass1Pct: number;
+  pass3Pct: number;
+  pass5Pct: number;
+  passKCurve: PassKCurvePoint[];
+  fourTierBreakdown: FourTierVerifierBreakdown;
+  episodes: PassKRolloutEpisode[];
+  tiesMergeGpuMs: number;
+  interferenceMatrix: SkillInterferenceCell[];
+  strategyBenchmarks: CompositionStrategyBenchmark[];
+  gepaIterations: GepaSkillEvolutionIter[];
+  budgetCapUsd: number;
+  budgetBuckets: ModalBudgetBucket[];
+  isLiveModalRun: boolean;
+  updatedAt: string;
+}
+
+export interface LiveCallTurnAudit {
+  tier1Passed: boolean;
+  tier2Passed: boolean;
+  dateFormatValid: boolean | null;
+  reaskedKnownSlot: boolean;
+  turnActionCompliant: boolean;
+  ttsWordBudgetOk: boolean;
+  wordCount: number;
+  findings: string[];
+}
+
+export interface LiveFsmCallTurn {
+  turnIndex: number;
+  fsmStateBefore: string;
+  fsmStateAfter: string;
+  callerUtterance: string;
+  turnAction: VoiceTurnAction;
+  toolCalled: string | null;
+  toolArgs: Record<string, string | number | boolean> | null;
+  toolResult: string | null;
+  agentReply: string;
+  joinedPromptPreview: string;
+  capturedSlots: Record<string, string>;
+  audit: LiveCallTurnAudit;
+  latencyMs: number;
+  modelUsed: string;
+}
+
+// =============================================================================
+// WHITE-LABEL VOICE AGENT STUDIO (GHOSTWRITER + 3-MODE QA + WHISPER VOICE SIMS)
+// =============================================================================
+
+export type WhiteLabelAccentPreset = 'gold' | 'copper' | 'sage';
+
+export interface WhiteLabelBrandConfig {
+  companyName: string;
+  agentProductName: string;
+  accentPreset: WhiteLabelAccentPreset;
+}
+
+export type QaTestMode = 'multi_turn_sim' | 'next_reply' | 'tool_call';
+
+export interface StudioQaTestCase {
+  id: string;
+  mode: 'next_reply' | 'tool_call';
+  title: string;
+  verticalId: string;
+  stateId: string;
+  callerUtterance: string;
+  knownSlots: Record<string, string>;
+  kycVerified: boolean;
+  expectedTurnAction?: VoiceTurnAction;
+  expectedTool?: string | null;
+  expectedArgContains?: Record<string, string>;
+  forbiddenPhraseRegex?: string;
+  requiredPhraseRegex?: string;
+  promotedFromCallId?: string;
+}
+
+export interface StudioQaCaseResult {
+  testId: string;
+  passed: boolean;
+  turnAction: VoiceTurnAction;
+  toolCalled: string | null;
+  toolArgs: Record<string, string | number | boolean> | null;
+  agentReply: string;
+  latencyMs: number;
+  assertions: Array<{
+    label: string;
+    passed: boolean;
+    detail: string;
+  }>;
+}
+
+export interface GhostwriterStagedPatch {
+  patchId: string;
+  verticalId: string;
+  targetStateId: string;
+  beforePrompt: string;
+  afterPrompt: string;
+  diagnosisSummary: string;
+  rationale: string;
+  sourceEpisodeId: string;
+  createdAt: string;
+}
+
+export interface VoiceSimTurnRecord {
+  turnIndex: number;
+  fsmState: string;
+  callerGroundTruth: string;
+  callerAsrTranscript: string;
+  whisperWerPct: number;
+  turnAction: VoiceTurnAction;
+  toolCalled: string | null;
+  toolArgs: Record<string, string | number | boolean> | null;
+  agentReply: string;
+  dbMutations: string[];
+  tier1Passed: boolean;
+  flags: string[];
+  latencyMs: number;
+}
+
+export type VoiceSimFlipStatus =
+  | 'FAIL_TO_PASS'
+  | 'PASS_TO_FAIL'
+  | 'BOTH_PASS'
+  | 'BOTH_FAIL';
+
+export interface VoiceSimPersonaResult {
+  personaId: string;
+  personaName: string;
+  personaGoal: string;
+  audioChannel: 'clean_text' | 'whisper_telephony_asr';
+  totalTurns: number;
+  baselinePassed: boolean;
+  candidatePassed: boolean;
+  flipStatus: VoiceSimFlipStatus;
+  avgWhisperWerPct: number;
+  dbAssertionsPassed: number;
+  dbAssertionsTotal: number;
+  dbStateSnapshot: Record<string, string | number | boolean | null>;
+  rootCauseTurn: number | null;
+  rootCauseState: string | null;
+  rootCauseSummary: string;
+  baselineTurns: VoiceSimTurnRecord[];
+  candidateTurns: VoiceSimTurnRecord[];
+}
+
+export interface VoiceSimAbReleaseGateRun {
+  gpu: string;
+  modelId: string;
+  whisperModel: string;
+  audioChannel: 'clean_text' | 'whisper_telephony_asr';
+  vertical: string;
+  verticalLabel: string;
+  patchTargetState: string | null;
+  baselinePass5Pct: number;
+  candidatePass5Pct: number;
+  deltaPass5Pct: number;
+  baselineDbPassPct: number;
+  candidateDbPassPct: number;
+  avgWhisperWerPct: number;
+  verdict: 'SHIP' | 'BLOCK';
+  verdictReason: string;
+  personas: VoiceSimPersonaResult[];
+  elapsedSec: number;
+  modalSpendUsd: number;
+  isLiveModalRun: boolean;
+  createdAt: string;
+}
+
+
 
 
 
