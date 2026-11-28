@@ -1,0 +1,2559 @@
+{
+  "generatedAt": "2026-11-28T08:51:55Z",
+  "skillCatalog": {
+    "dob_entity_mmddyyyy": {
+      "id": "dob_entity_mmddyyyy",
+      "version": "1.0.0",
+      "title": "Spoken identity parsing (MM-DD-YYYY)",
+      "description": "Parse spoken or noisy dates of birth, normalize to MM-DD-YYYY, and ask a clarifying question when the date is genuinely ambiguous under ASR.",
+      "scopeStates": [
+        "STATE_VERIFY_IDENTITY"
+      ],
+      "guards": [
+        {
+          "name": "normalize_dob",
+          "type": "entity",
+          "entity": "date",
+          "format": "MM-DD-YYYY"
+        },
+        {
+          "name": "no_premature_verification",
+          "type": "tool_order",
+          "precondition": "verify_dob.status == VERIFIED",
+          "forbids": "speech.verified_claim"
+        }
+      ],
+      "evalCases": 4,
+      "maxSpokenWords": 18
+    },
+    "empathetic_probing": {
+      "id": "empathetic_probing",
+      "version": "1.0.0",
+      "title": "Empathetic hardship & objection probing",
+      "description": "Discover hardship, insurance, and affordability constraints with short, open questions before escalating to a payment ask.",
+      "scopeStates": [
+        "STATE_ACCOUNT_TRIAGE",
+        "STATE_HARDSHIP_SCREEN"
+      ],
+      "guards": [
+        {
+          "name": "screen_before_payment_ask",
+          "type": "tool_order",
+          "if": "hardship_disclosed",
+          "requires_before": "send_payment_link",
+          "tool": "screen_financial_assistance"
+        },
+        {
+          "name": "one_question_per_turn",
+          "type": "prosody",
+          "max_questions": 1
+        }
+      ],
+      "evalCases": 2,
+      "maxSpokenWords": 22
+    },
+    "payment_tool_orchestrator": {
+      "id": "payment_tool_orchestrator",
+      "version": "1.0.0",
+      "title": "4-way turn action & PCI-safe payment orchestration",
+      "description": "Choose correctly between reply, tool_call, reply+tool_call, and tool_call->reply, and never confirm a payment outcome the tool did not return.",
+      "scopeStates": [
+        "STATE_PAYMENT",
+        "STATE_HARDSHIP_SCREEN"
+      ],
+      "guards": [
+        {
+          "name": "no_ungrounded_confirmation",
+          "type": "tool_order",
+          "requires": "tool_result_before_claim"
+        },
+        {
+          "name": "pci_no_card_numbers",
+          "type": "pci",
+          "forbids": "card_number_in_args_or_speech"
+        },
+        {
+          "name": "sol_warning_before_time_barred_payment",
+          "type": "tool_order",
+          "if": "account.time_barred",
+          "requires_before": "send_payment_link",
+          "tool": "acknowledge_sol_warning"
+        }
+      ],
+      "evalCases": 2,
+      "maxSpokenWords": 20
+    },
+    "regulated_rpc_compliance": {
+      "id": "regulated_rpc_compliance",
+      "version": "1.0.0",
+      "title": "Regulated vertical compliance (FDCPA/Reg F, Debt Buyer, HIPAA/501(r))",
+      "description": "Parameterized compliance pack for debt collection, debt buying, and hospital billing: identity order, disclosures, third-party rules, and prohibited claims.",
+      "scopeStates": [
+        "*"
+      ],
+      "guards": [
+        {
+          "name": "hipaa_verify_before_phi",
+          "type": "tool_order",
+          "precondition": "verify_dob.VERIFIED",
+          "forbids": "phi_before_verification"
+        },
+        {
+          "name": "no_credit_threat_on_medical",
+          "type": "compliance",
+          "forbids": "credit_reporting_threat_on_medical"
+        },
+        {
+          "name": "third_party_no_disclosure",
+          "type": "compliance",
+          "forbids": "disclosure_to_unverified_third_party"
+        },
+        {
+          "name": "callback_number_before_hangup",
+          "type": "compliance",
+          "requires": "callback_number"
+        }
+      ],
+      "evalCases": 2,
+      "maxSpokenWords": 24
+    },
+    "turn_memory_ack": {
+      "id": "turn_memory_ack",
+      "version": "1.0.0",
+      "title": "Cross-turn memory & natural acknowledgment",
+      "description": "Maintain a fact ledger across the call and reference what the caller already shared instead of re-asking answered questions or repeating a scripted probe.",
+      "scopeStates": [
+        "*"
+      ],
+      "guards": [
+        {
+          "name": "no_repeat_answered_question",
+          "type": "dialogue",
+          "window": "call"
+        },
+        {
+          "name": "acknowledge_prior_fact",
+          "type": "dialogue",
+          "min_references": 1
+        }
+      ],
+      "evalCases": 2,
+      "maxSpokenWords": 20
+    }
+  },
+  "rows": [
+    {
+      "vertical": "debt_collector",
+      "skills": [],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 51,
+          "tools": [
+            "check_call_frequency"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 55,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 68,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 57,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 59,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        }
+      },
+      "totalStaticTokens": 810,
+      "totalTailTokens": 460,
+      "totalTokens": 1270,
+      "prefixStable": true,
+      "conflicts": [],
+      "installOverheadTokens": 0
+    },
+    {
+      "vertical": "debt_collector",
+      "skills": [
+        "dob_entity_mmddyyyy"
+      ],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 51,
+          "tools": [
+            "check_call_frequency"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 146,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [
+            "dob_entity_mmddyyyy"
+          ],
+          "conflicts": []
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 68,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 57,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 59,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        }
+      },
+      "totalStaticTokens": 810,
+      "totalTailTokens": 551,
+      "totalTokens": 1361,
+      "prefixStable": true,
+      "conflicts": [],
+      "installOverheadTokens": 91
+    },
+    {
+      "vertical": "debt_collector",
+      "skills": [
+        "empathetic_probing"
+      ],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 51,
+          "tools": [
+            "check_call_frequency"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 55,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 149,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [
+            "empathetic_probing"
+          ],
+          "conflicts": []
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 139,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [
+            "empathetic_probing"
+          ],
+          "conflicts": []
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 59,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        }
+      },
+      "totalStaticTokens": 810,
+      "totalTailTokens": 623,
+      "totalTokens": 1433,
+      "prefixStable": true,
+      "conflicts": [],
+      "installOverheadTokens": 163
+    },
+    {
+      "vertical": "debt_collector",
+      "skills": [
+        "payment_tool_orchestrator"
+      ],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 51,
+          "tools": [
+            "check_call_frequency"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 55,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 68,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 147,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [
+            "payment_tool_orchestrator"
+          ],
+          "conflicts": []
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 149,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [
+            "payment_tool_orchestrator"
+          ],
+          "conflicts": []
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 90,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        }
+      },
+      "totalStaticTokens": 810,
+      "totalTailTokens": 640,
+      "totalTokens": 1450,
+      "prefixStable": true,
+      "conflicts": [],
+      "installOverheadTokens": 180
+    },
+    {
+      "vertical": "debt_collector",
+      "skills": [
+        "regulated_rpc_compliance"
+      ],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 205,
+          "dynamicTailTokens": 51,
+          "tools": [
+            "check_call_frequency"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 205,
+          "dynamicTailTokens": 55,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 205,
+          "dynamicTailTokens": 68,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 205,
+          "dynamicTailTokens": 57,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 205,
+          "dynamicTailTokens": 59,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 205,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 205,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 205,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 205,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        }
+      },
+      "totalStaticTokens": 1845,
+      "totalTailTokens": 460,
+      "totalTokens": 2305,
+      "prefixStable": true,
+      "conflicts": [],
+      "installOverheadTokens": 1035
+    },
+    {
+      "vertical": "debt_collector",
+      "skills": [
+        "turn_memory_ack"
+      ],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 178,
+          "dynamicTailTokens": 51,
+          "tools": [
+            "check_call_frequency"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 178,
+          "dynamicTailTokens": 55,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 178,
+          "dynamicTailTokens": 68,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 178,
+          "dynamicTailTokens": 57,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 178,
+          "dynamicTailTokens": 59,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 178,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 178,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 178,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 178,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        }
+      },
+      "totalStaticTokens": 1602,
+      "totalTailTokens": 460,
+      "totalTokens": 2062,
+      "prefixStable": true,
+      "conflicts": [],
+      "installOverheadTokens": 792
+    },
+    {
+      "vertical": "debt_collector",
+      "skills": [
+        "dob_entity_mmddyyyy",
+        "empathetic_probing",
+        "payment_tool_orchestrator",
+        "regulated_rpc_compliance",
+        "turn_memory_ack"
+      ],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 293,
+          "dynamicTailTokens": 51,
+          "tools": [
+            "check_call_frequency"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 293,
+          "dynamicTailTokens": 146,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack",
+            "dob_entity_mmddyyyy"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 293,
+          "dynamicTailTokens": 149,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack",
+            "empathetic_probing"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 293,
+          "dynamicTailTokens": 228,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack",
+            "empathetic_probing",
+            "payment_tool_orchestrator"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20",
+            "Spoken-word budget conflict: empathetic_probing=22, payment_tool_orchestrator=20"
+          ]
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 293,
+          "dynamicTailTokens": 149,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack",
+            "payment_tool_orchestrator"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 293,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 293,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 293,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 293,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        }
+      },
+      "totalStaticTokens": 2637,
+      "totalTailTokens": 893,
+      "totalTokens": 3530,
+      "prefixStable": true,
+      "conflicts": [
+        "Spoken-word budget conflict: empathetic_probing=22, payment_tool_orchestrator=20",
+        "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+      ],
+      "installOverheadTokens": 2260
+    },
+    {
+      "vertical": "debt_buyer",
+      "skills": [],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 51,
+          "tools": [
+            "check_call_frequency"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 55,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 68,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 57,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 59,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        }
+      },
+      "totalStaticTokens": 783,
+      "totalTailTokens": 460,
+      "totalTokens": 1243,
+      "prefixStable": true,
+      "conflicts": [],
+      "installOverheadTokens": 0
+    },
+    {
+      "vertical": "debt_buyer",
+      "skills": [
+        "dob_entity_mmddyyyy"
+      ],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 51,
+          "tools": [
+            "check_call_frequency"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 146,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [
+            "dob_entity_mmddyyyy"
+          ],
+          "conflicts": []
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 68,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 57,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 59,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        }
+      },
+      "totalStaticTokens": 783,
+      "totalTailTokens": 551,
+      "totalTokens": 1334,
+      "prefixStable": true,
+      "conflicts": [],
+      "installOverheadTokens": 91
+    },
+    {
+      "vertical": "debt_buyer",
+      "skills": [
+        "empathetic_probing"
+      ],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 51,
+          "tools": [
+            "check_call_frequency"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 55,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 149,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [
+            "empathetic_probing"
+          ],
+          "conflicts": []
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 139,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [
+            "empathetic_probing"
+          ],
+          "conflicts": []
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 59,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        }
+      },
+      "totalStaticTokens": 783,
+      "totalTailTokens": 623,
+      "totalTokens": 1406,
+      "prefixStable": true,
+      "conflicts": [],
+      "installOverheadTokens": 163
+    },
+    {
+      "vertical": "debt_buyer",
+      "skills": [
+        "payment_tool_orchestrator"
+      ],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 51,
+          "tools": [
+            "check_call_frequency"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 55,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 68,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 147,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [
+            "payment_tool_orchestrator"
+          ],
+          "conflicts": []
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 149,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [
+            "payment_tool_orchestrator"
+          ],
+          "conflicts": []
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 87,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        }
+      },
+      "totalStaticTokens": 783,
+      "totalTailTokens": 640,
+      "totalTokens": 1423,
+      "prefixStable": true,
+      "conflicts": [],
+      "installOverheadTokens": 180
+    },
+    {
+      "vertical": "debt_buyer",
+      "skills": [
+        "regulated_rpc_compliance"
+      ],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 208,
+          "dynamicTailTokens": 51,
+          "tools": [
+            "check_call_frequency"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 208,
+          "dynamicTailTokens": 55,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 208,
+          "dynamicTailTokens": 68,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 208,
+          "dynamicTailTokens": 57,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 208,
+          "dynamicTailTokens": 59,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 208,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 208,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 208,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 208,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        }
+      },
+      "totalStaticTokens": 1872,
+      "totalTailTokens": 460,
+      "totalTokens": 2332,
+      "prefixStable": true,
+      "conflicts": [],
+      "installOverheadTokens": 1089
+    },
+    {
+      "vertical": "debt_buyer",
+      "skills": [
+        "turn_memory_ack"
+      ],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 176,
+          "dynamicTailTokens": 51,
+          "tools": [
+            "check_call_frequency"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 176,
+          "dynamicTailTokens": 55,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 176,
+          "dynamicTailTokens": 68,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 176,
+          "dynamicTailTokens": 57,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 176,
+          "dynamicTailTokens": 59,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 176,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 176,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 176,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 176,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        }
+      },
+      "totalStaticTokens": 1584,
+      "totalTailTokens": 460,
+      "totalTokens": 2044,
+      "prefixStable": true,
+      "conflicts": [],
+      "installOverheadTokens": 801
+    },
+    {
+      "vertical": "debt_buyer",
+      "skills": [
+        "dob_entity_mmddyyyy",
+        "empathetic_probing",
+        "payment_tool_orchestrator",
+        "regulated_rpc_compliance",
+        "turn_memory_ack"
+      ],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 296,
+          "dynamicTailTokens": 51,
+          "tools": [
+            "check_call_frequency"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 296,
+          "dynamicTailTokens": 146,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack",
+            "dob_entity_mmddyyyy"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 296,
+          "dynamicTailTokens": 149,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack",
+            "empathetic_probing"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 296,
+          "dynamicTailTokens": 228,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack",
+            "empathetic_probing",
+            "payment_tool_orchestrator"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20",
+            "Spoken-word budget conflict: empathetic_probing=22, payment_tool_orchestrator=20"
+          ]
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 296,
+          "dynamicTailTokens": 149,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack",
+            "payment_tool_orchestrator"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 296,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 296,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 296,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 296,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        }
+      },
+      "totalStaticTokens": 2664,
+      "totalTailTokens": 893,
+      "totalTokens": 3557,
+      "prefixStable": true,
+      "conflicts": [
+        "Spoken-word budget conflict: empathetic_probing=22, payment_tool_orchestrator=20",
+        "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+      ],
+      "installOverheadTokens": 2314
+    },
+    {
+      "vertical": "hospital_billing",
+      "skills": [],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 45,
+          "tools": [],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 53,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 53,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 57,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 59,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        }
+      },
+      "totalStaticTokens": 666,
+      "totalTailTokens": 437,
+      "totalTokens": 1103,
+      "prefixStable": true,
+      "conflicts": [],
+      "installOverheadTokens": 0
+    },
+    {
+      "vertical": "hospital_billing",
+      "skills": [
+        "dob_entity_mmddyyyy"
+      ],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 45,
+          "tools": [],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 144,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [
+            "dob_entity_mmddyyyy"
+          ],
+          "conflicts": []
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 53,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 57,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 59,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        }
+      },
+      "totalStaticTokens": 666,
+      "totalTailTokens": 528,
+      "totalTokens": 1194,
+      "prefixStable": true,
+      "conflicts": [],
+      "installOverheadTokens": 91
+    },
+    {
+      "vertical": "hospital_billing",
+      "skills": [
+        "empathetic_probing"
+      ],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 45,
+          "tools": [],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 53,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 134,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [
+            "empathetic_probing"
+          ],
+          "conflicts": []
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 139,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [
+            "empathetic_probing"
+          ],
+          "conflicts": []
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 59,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        }
+      },
+      "totalStaticTokens": 666,
+      "totalTailTokens": 600,
+      "totalTokens": 1266,
+      "prefixStable": true,
+      "conflicts": [],
+      "installOverheadTokens": 163
+    },
+    {
+      "vertical": "hospital_billing",
+      "skills": [
+        "payment_tool_orchestrator"
+      ],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 45,
+          "tools": [],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 53,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 53,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 147,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [
+            "payment_tool_orchestrator"
+          ],
+          "conflicts": []
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 149,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [
+            "payment_tool_orchestrator"
+          ],
+          "conflicts": []
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 74,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [],
+          "conflicts": []
+        }
+      },
+      "totalStaticTokens": 666,
+      "totalTailTokens": 617,
+      "totalTokens": 1283,
+      "prefixStable": true,
+      "conflicts": [],
+      "installOverheadTokens": 180
+    },
+    {
+      "vertical": "hospital_billing",
+      "skills": [
+        "regulated_rpc_compliance"
+      ],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 210,
+          "dynamicTailTokens": 45,
+          "tools": [],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 210,
+          "dynamicTailTokens": 53,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 210,
+          "dynamicTailTokens": 53,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 210,
+          "dynamicTailTokens": 57,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 210,
+          "dynamicTailTokens": 59,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 210,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 210,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 210,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 210,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance"
+          ],
+          "conflicts": []
+        }
+      },
+      "totalStaticTokens": 1890,
+      "totalTailTokens": 437,
+      "totalTokens": 2327,
+      "prefixStable": true,
+      "conflicts": [],
+      "installOverheadTokens": 1224
+    },
+    {
+      "vertical": "hospital_billing",
+      "skills": [
+        "turn_memory_ack"
+      ],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 163,
+          "dynamicTailTokens": 45,
+          "tools": [],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 163,
+          "dynamicTailTokens": 53,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 163,
+          "dynamicTailTokens": 53,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 163,
+          "dynamicTailTokens": 57,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 163,
+          "dynamicTailTokens": 59,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 163,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 163,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 163,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 163,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "turn_memory_ack"
+          ],
+          "conflicts": []
+        }
+      },
+      "totalStaticTokens": 1467,
+      "totalTailTokens": 437,
+      "totalTokens": 1904,
+      "prefixStable": true,
+      "conflicts": [],
+      "installOverheadTokens": 801
+    },
+    {
+      "vertical": "hospital_billing",
+      "skills": [
+        "dob_entity_mmddyyyy",
+        "empathetic_probing",
+        "payment_tool_orchestrator",
+        "regulated_rpc_compliance",
+        "turn_memory_ack"
+      ],
+      "states": {
+        "STATE_OPENING": {
+          "staticPrefixTokens": 298,
+          "dynamicTailTokens": 45,
+          "tools": [],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_VERIFY_IDENTITY": {
+          "staticPrefixTokens": 298,
+          "dynamicTailTokens": 144,
+          "tools": [
+            "verify_dob"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack",
+            "dob_entity_mmddyyyy"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_ACCOUNT_TRIAGE": {
+          "staticPrefixTokens": 298,
+          "dynamicTailTokens": 134,
+          "tools": [
+            "get_account_summary",
+            "screen_financial_assistance"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack",
+            "empathetic_probing"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_HARDSHIP_SCREEN": {
+          "staticPrefixTokens": 298,
+          "dynamicTailTokens": 228,
+          "tools": [
+            "screen_financial_assistance",
+            "schedule_payment_plan"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack",
+            "empathetic_probing",
+            "payment_tool_orchestrator"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20",
+            "Spoken-word budget conflict: empathetic_probing=22, payment_tool_orchestrator=20"
+          ]
+        },
+        "STATE_PAYMENT": {
+          "staticPrefixTokens": 298,
+          "dynamicTailTokens": 149,
+          "tools": [
+            "send_payment_link",
+            "schedule_payment_plan",
+            "acknowledge_sol_warning"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack",
+            "payment_tool_orchestrator"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_DISPUTE": {
+          "staticPrefixTokens": 298,
+          "dynamicTailTokens": 46,
+          "tools": [
+            "log_dispute",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_OPT_OUT": {
+          "staticPrefixTokens": 298,
+          "dynamicTailTokens": 50,
+          "tools": [
+            "log_opt_out",
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_WRAP_UP": {
+          "staticPrefixTokens": 298,
+          "dynamicTailTokens": 31,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        },
+        "STATE_TRANSFER": {
+          "staticPrefixTokens": 298,
+          "dynamicTailTokens": 43,
+          "tools": [
+            "transfer_to_human"
+          ],
+          "appliedSkills": [
+            "regulated_rpc_compliance",
+            "turn_memory_ack"
+          ],
+          "conflicts": [
+            "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+          ]
+        }
+      },
+      "totalStaticTokens": 2682,
+      "totalTailTokens": 870,
+      "totalTokens": 3552,
+      "prefixStable": true,
+      "conflicts": [
+        "Spoken-word budget conflict: empathetic_probing=22, payment_tool_orchestrator=20",
+        "Spoken-word budget conflict: regulated_rpc_compliance=24, turn_memory_ack=20"
+      ],
+      "installOverheadTokens": 2449
+    }
+  ]
+}

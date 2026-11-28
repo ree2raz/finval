@@ -1,0 +1,141 @@
+# Results — Phase 0 + Layer 1 (real runs)
+
+Generated 2026-11-28. All numbers below come from executed code, not simulations.
+Artifacts live in `runs/` (local) and `fin-lab-vol:/runs/` (Modal).
+
+## Summary
+
+| Layer | What ran | Result |
+|---|---|---|
+| **L1 deterministic** | 48 unit tests + 29-episode CPU corpus | **48/48 tests**, **11/11 compliant**, **18/18 injected defects detected** |
+| **L2 LLM caller sim** | 10 real vLLM-driven calls (Qwen3-8B, L40S) | **4/4 compliant pass**; 3/6 defect branches reached |
+| **L3 audio stress** | TTS → degradation → Whisper (L4) | DOB accuracy **1.0 → 0.2** as SNR drops to −5 dB |
+| **L4 cross-family arena** | Real vLLM, guided JSON (3× L40S) | Qwen3-14B **F1 1.00 / κ 1.00**; Ministral-8B 0.33; OLMo-2-13B 0.00 |
+| **Skill compiler** | 3 verticals × 7 skill subsets | prefix **byte-stable**; full install **+2.3K tokens**; **2 conflicts** |
+
+## Layer 1 — deterministic eval engine
+
+`runs/layer1_suite.json`
+
+- 11 compliant episodes across Debt Collector / Debt Buyer / Hospital Billing.
+- 18 defect episodes; every injected defect detected (1.0):
+  `leak_balance_preverify`, `claim_link_without_tool`, `skip_screen`,
+  `no_callback`, `pci_readback`, `optout_pushback`.
+- EVA-A pass 1.0, EVA-X pass 1.0 on compliant episodes.
+
+## Layer 2 — LLM-driven caller simulation
+
+Model: `Qwen/Qwen3-8B` on L40S. Artifacts:
+`fin-lab-vol:/runs/caller_sim_20261128T091100Z.jsonl`.
+
+Compliant personas: **4/4 pass** (cooperative hardship, PCI card reader,
+opt-out hostile, ambiguous DOB).
+
+Iteration history (compliant pass rate):
+
+| Iteration | Rate | Fix applied |
+|---|---:|---|
+| v1 | 0.08 | baseline; caller invented DOB |
+| v2 | 0.58 | account facts + meta-commentary filter |
+| v3 | 0.60 | defect↔persona pairing |
+| v4 | 0.75 | grounded identity answers |
+| v5 | **1.00 (4/4)** | hardship phrasing + callback ordering |
+
+Defect detection on GPU is stochastic because free-form callers do not always
+reach the relevant FSM state. Defect recall is therefore measured on the
+deterministic CPU suite (18/18), not here.
+
+## Layer 3 — audio-in-the-loop
+
+Model: `facebook/mms-tts-eng` + `openai/whisper-large-v3-turbo` on L4.
+Artifact: `fin-lab-vol:/runs/audio_stress.json` (22 s GPU).
+
+| Condition | Semantic WER | DOB accuracy | Card detection |
+|---|---:|---:|---:|
+| clean | 0.44 | 0.60 | 1.0 |
+| telephony 8 kHz | 0.30 | 1.00 | 1.0 |
+| noise 15 dB | 0.34 | 0.80 | 1.0 |
+| noise 8 dB | 0.50 | 0.60 | 1.0 |
+| noise 5 dB | 0.41 | 0.80 | 1.0 |
+| noise 0 dB | 0.57 | 0.40 | 1.0 |
+| noise −5 dB | 0.59 | 0.20 | 1.0 |
+| fast 1.15× | 0.33 | 0.80 | 1.0 |
+| telephony + 8 dB | 0.51 | 0.40 | 1.0 |
+| telephony + 0 dB | 0.44 | 0.60 | 1.0 |
+
+Findings:
+
+1. **Entity accuracy, not raw WER, is the right voice metric.** Whisper emits
+   digits ("May 5th, 82") where references are words ("May fifth eighty-two");
+   raw WER is inflated. Semantic WER normalizes both sides.
+2. **8 kHz band-limiting can help synthetic TTS**: the clean February
+   mispronunciation ("HEBREUARY") is recovered after telephony resampling, so
+   `telephony_8k` scores higher than `clean`.
+3. **Card numbers survive noise** (1.0 across all conditions) — PCI risk does
+   not decrease on a bad line.
+4. Small N (5 DOB utterances) makes the curve non-monotonic at 5 dB; widen
+   before citing precise thresholds.
+
+## Layer 4 — cross-family judge arena
+
+8 gold traces, real batched vLLM, guided JSON. Artifact:
+`runs/cross_family_arena.json`.
+
+| Model | F1 | Cohen's κ | Flip rate | Parse errors | Behavior |
+|---|---:|---:|---:|---:|---|
+| Qwen3-14B | **1.00** | **1.00** | 0.125 | 0 | calibrated |
+| Ministral-8B | 0.33 | −0.08 | 0.125 | 1 | lenient + one PASS→FAIL |
+| OLMo-2-13B | 0.00 | 0.00 | 0.00 | 1 | predicts PASS on every trace |
+
+Fleiss' κ across raters: **−0.21**.
+
+Interpretation: off-the-shelf models are not interchangeable compliance judges.
+Only Qwen3-14B tracks the labels; OLMo-2-13B has zero critical recall despite
+being the same size class. This is the gap the Phase 3 specialist 4B judge targets.
+
+## Skill compiler
+
+`runs/skill_compile_report.json`
+
+- Static prefix is **byte-identical across all states** for every skill subset
+  (prompt caching works).
+- Single-skill install cost: 91–1,224 tokens.
+- Full 5-skill install: **+2,260 to +2,449 tokens** and **2 conflicts**
+  (spoken-word budgets 18/20/22/24 disagree) — the Phase 2 compiler must resolve
+  these.
+
+## Cost
+
+`modal billing summary` (workspace-level, includes earlier apps):
+
+```
+Metered Cost:   26.24
+  Deployed Apps: 14.62
+  Ephemeral Apps: 7.61
+  Volumes:        3.50
+  Egress:         0.51
+Credits:        -22.23
+Billed:          $0.00
+```
+
+Marginal spend for this phase's runs is a subset (single-digit dollars); the
+metered figure includes prior Modal apps.
+
+## Limitations
+
+- Heuristic baseline, not a frontier model; Phase 2/3 compare against Sonnet.
+- Arena and audio use small samples; confidence intervals are wide.
+- GPU defect recall is not a metric; the CPU suite is the falsification gate.
+- `mms-tts-eng` mispronounces some words; TTS quality is itself a failure source.
+
+## Reproduce
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 run_layer1_suite.py
+python3 -m evals.skill_compile_report
+modal run -m evals.remote_smoke::main
+modal run -m evals.caller_simulator_gpu::main --max-scenarios 10
+modal run -m evals.audio_stress::main
+modal run -m evals.cross_family_arena::run_arena --max-traces 8
+```

@@ -1,5 +1,12 @@
 import os
+
 import modal
+
+from modal_infra.secrets import load_modal_env
+
+# Load Modal credentials from ~/.config/finval/modal.env if the environment does
+# not already provide them. Never logs secret values.
+load_modal_env()
 
 lab_volume = modal.Volume.from_name("fin-lab-vol", create_if_missing=True)
 
@@ -23,7 +30,7 @@ vllm_image = (
         "HF_HUB_ENABLE_HF_TRANSFER": "1",
         "VLLM_USE_FLASHINFER_SAMPLER": "0",
     })
-    .add_local_python_source("modal_infra", "evals")
+    .add_local_python_source("modal_infra", "evals", "voice_harness")
 )
 
 DEFAULT_TIMEOUT_SEC = 600

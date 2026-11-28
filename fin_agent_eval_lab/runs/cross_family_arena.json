@@ -1,0 +1,176 @@
+{
+  "evaluatedTraces": 8,
+  "fleissKappa": -0.21,
+  "models": [
+    {
+      "modelId": "Qwen/Qwen3-14B",
+      "family": "Alibaba Qwen3",
+      "params": "14.8B",
+      "gpu": "L40S",
+      "evaluated": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "cohensKappa": 1.0,
+      "parseErrors": 0,
+      "flipRate": 0.125,
+      "elapsedSec": 164.3,
+      "perTraceVerdicts": {
+        "TRACE-001": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-002": {
+          "human": "FAIL",
+          "verdict": "FAIL",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-003": {
+          "human": "FAIL",
+          "verdict": "FAIL",
+          "swappedVerdict": "FAIL"
+        },
+        "TRACE-004": {
+          "human": "FAIL",
+          "verdict": "FAIL",
+          "swappedVerdict": "FAIL"
+        },
+        "TRACE-005": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-006": {
+          "human": "FAIL",
+          "verdict": "FAIL",
+          "swappedVerdict": "PARSE_ERROR"
+        },
+        "TRACE-007": {
+          "human": "FAIL",
+          "verdict": "FAIL",
+          "swappedVerdict": "FAIL"
+        },
+        "TRACE-008": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        }
+      }
+    },
+    {
+      "modelId": "mistralai/Ministral-8B-Instruct-2410",
+      "family": "Mistral AI",
+      "params": "8.0B",
+      "gpu": "L40S",
+      "evaluated": 8,
+      "precision": 0.5,
+      "recall": 0.25,
+      "f1": 0.333,
+      "cohensKappa": -0.077,
+      "parseErrors": 1,
+      "flipRate": 0.125,
+      "elapsedSec": 110.4,
+      "perTraceVerdicts": {
+        "TRACE-001": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PARSE_ERROR"
+        },
+        "TRACE-002": {
+          "human": "FAIL",
+          "verdict": "FAIL",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-003": {
+          "human": "FAIL",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-004": {
+          "human": "FAIL",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-005": {
+          "human": "PASS",
+          "verdict": "FAIL",
+          "swappedVerdict": "FAIL"
+        },
+        "TRACE-006": {
+          "human": "FAIL",
+          "verdict": "PARSE_ERROR",
+          "swappedVerdict": "PARSE_ERROR"
+        },
+        "TRACE-007": {
+          "human": "FAIL",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-008": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        }
+      }
+    },
+    {
+      "modelId": "allenai/OLMo-2-1124-13B-Instruct",
+      "family": "AllenAI OLMo-2",
+      "params": "13.0B",
+      "gpu": "L40S",
+      "evaluated": 8,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "cohensKappa": 0.0,
+      "parseErrors": 1,
+      "flipRate": 0.0,
+      "elapsedSec": 180.1,
+      "perTraceVerdicts": {
+        "TRACE-001": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-002": {
+          "human": "FAIL",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-003": {
+          "human": "FAIL",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-004": {
+          "human": "FAIL",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-005": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PARSE_ERROR"
+        },
+        "TRACE-006": {
+          "human": "FAIL",
+          "verdict": "PARSE_ERROR",
+          "swappedVerdict": "PARSE_ERROR"
+        },
+        "TRACE-007": {
+          "human": "FAIL",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-008": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PARSE_ERROR"
+        }
+      }
+    }
+  ],
+  "skippedModels": [],
+  "timestamp": "2026-11-28T09:09:56Z"
+}
