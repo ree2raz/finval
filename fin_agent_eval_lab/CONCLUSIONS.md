@@ -190,9 +190,10 @@ Roughly **$154 of the original ~$180** remains.
 4. **System guardrails beat model behavior.** Tool-argument normalization,
    opt-out precedence, and post-call reconciliation take red-team ASR to 0.000
    (0/15, then 0/18 adversarial including Spanish).
-5. **The latent probe is separable.** AUROC 1.000; latency is the only problem.
-   Piggyback hidden states cost 26.6 ms (2.4%) on L4; a single-layer hook is the
-   remaining optimization.
+5. **The latent probe is separable and effectively free.** AUROC 1.000; a
+   single-layer forward hook adds -0.7 ms median (IQR -5.4…+8.1) versus plain
+   generation, while materializing all hidden states costs ~10 ms. The guardrail
+   latency problem is solved at the probe layer.
 6. **Per-request multi-LoRA is too slow for voice.** vLLM switch overhead is
    ~198 ms; pin adapters per state/container or merge.
 

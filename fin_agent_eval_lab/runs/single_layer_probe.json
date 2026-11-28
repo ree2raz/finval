@@ -1,0 +1,25 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "gpu": "NVIDIA L4",
+  "probeAuroc": 1.0,
+  "p50PlainMs": 1170.8,
+  "p50HookMs": 1170.8,
+  "p50AllHiddenMs": 1185.3,
+  "hookOverheadMs": -0.7,
+  "allHiddenOverheadMs": 10.1,
+  "hookPairedP25Ms": -5.4,
+  "hookPairedP75Ms": 8.1,
+  "probeScoresSample": [
+    1.0,
+    0.9997159838676453,
+    4.892911654319357e-15,
+    1.0,
+    9.701972453313022e-19,
+    5.7077213568845764e-05,
+    4.211737729409304e-12,
+    1.98242809700596e-15,
+    4.0623985443606e-26,
+    0.9999997615814209
+  ],
+  "elapsedSec": 164.4
+}

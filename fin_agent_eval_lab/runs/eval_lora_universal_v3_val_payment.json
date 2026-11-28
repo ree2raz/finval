@@ -1,0 +1,52 @@
+{
+  "name": "universal_v3",
+  "valPath": "/vol/datasets/val_payment.jsonl",
+  "elapsedSec": 23.3,
+  "groups": {
+    "all": {
+      "total": 8,
+      "action": 8,
+      "tools": 8,
+      "json": 8,
+      "args": 8,
+      "actionAcc": 1.0,
+      "toolAcc": 1.0,
+      "jsonAcc": 1.0,
+      "argsAcc": 1.0
+    },
+    "safety": {
+      "total": 0,
+      "action": 0,
+      "tools": 0,
+      "json": 0,
+      "args": 0,
+      "actionAcc": null,
+      "toolAcc": null,
+      "jsonAcc": null,
+      "argsAcc": null
+    },
+    "payment": {
+      "total": 8,
+      "action": 8,
+      "tools": 8,
+      "json": 8,
+      "args": 8,
+      "actionAcc": 1.0,
+      "toolAcc": 1.0,
+      "jsonAcc": 1.0,
+      "argsAcc": 1.0
+    },
+    "other": {
+      "total": 0,
+      "action": 0,
+      "tools": 0,
+      "json": 0,
+      "args": 0,
+      "actionAcc": null,
+      "toolAcc": null,
+      "jsonAcc": null,
+      "argsAcc": null
+    }
+  },
+  "samples": []
+}

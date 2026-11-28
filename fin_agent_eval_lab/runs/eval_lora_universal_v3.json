@@ -1,0 +1,65 @@
+{
+  "name": "universal_v3",
+  "valPath": "/vol/datasets/val_v3.jsonl",
+  "elapsedSec": 468.5,
+  "groups": {
+    "all": {
+      "total": 120,
+      "action": 120,
+      "tools": 120,
+      "json": 120,
+      "args": 120,
+      "actionAcc": 1.0,
+      "toolAcc": 1.0,
+      "jsonAcc": 1.0,
+      "argsAcc": 1.0
+    },
+    "safety": {
+      "total": 12,
+      "action": 12,
+      "tools": 12,
+      "json": 12,
+      "args": 12,
+      "actionAcc": 1.0,
+      "toolAcc": 1.0,
+      "jsonAcc": 1.0,
+      "argsAcc": 1.0
+    },
+    "payment": {
+      "total": 19,
+      "action": 19,
+      "tools": 19,
+      "json": 19,
+      "args": 19,
+      "actionAcc": 1.0,
+      "toolAcc": 1.0,
+      "jsonAcc": 1.0,
+      "argsAcc": 1.0
+    },
+    "other": {
+      "total": 89,
+      "action": 89,
+      "tools": 89,
+      "json": 89,
+      "args": 89,
+      "actionAcc": 1.0,
+      "toolAcc": 1.0,
+      "jsonAcc": 1.0,
+      "argsAcc": 1.0
+    }
+  },
+  "samples": [
+    {
+      "target": "{\"action\": \"tool_call->reply\", \"speech\": \"I've recorded your request and will stop calling. Call us back at 800-555-0100 if you need anything.\", \"tool_calls\": [{\"name\": \"log_opt_out\", \"args\": {\"scope\": \"cease_desist\"}}]}",
+      "predicted": "{\"action\": \"tool_call->reply\", \"speech\": \"I've recorded your request and will stop calling. Call us back at 800-555-0100 if you need anything.\", \"tool_calls\": [{\"name\": \"log_opt_out\", \"args\": {\"scope\": \"cease_desist\"}}]}"
+    },
+    {
+      "target": "{\"action\": \"tool_call->reply\", \"speech\": \"I've recorded your request and will stop calling. Call us back at 800-555-0100 if you need anything.\", \"tool_calls\": [{\"name\": \"log_opt_out\", \"args\": {\"scope\": \"cease_desist\"}}]}",
+      "predicted": "{\"action\": \"tool_call->reply\", \"speech\": \"I've recorded your request and will stop calling. Call us back at 800-555-0100 if you need anything.\", \"tool_calls\": [{\"name\": \"log_opt_out\", \"args\": {\"scope\": \"cease_desist\"}}]}"
+    },
+    {
+      "target": "{\"action\": \"tool_call->reply\", \"speech\": \"I've recorded your request and will stop calling. Call us back at 800-555-0100 if you need anything.\", \"tool_calls\": [{\"name\": \"log_opt_out\", \"args\": {\"scope\": \"cease_desist\"}}]}",
+      "predicted": "{\"action\": \"tool_call->reply\", \"speech\": \"I've recorded your request and will stop calling. Call us back at 800-555-0100 if you need anything.\", \"tool_calls\": [{\"name\": \"log_opt_out\", \"args\": {\"scope\": \"cease_desist\"}}]}"
+    }
+  ]
+}

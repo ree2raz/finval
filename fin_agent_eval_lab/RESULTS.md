@@ -263,8 +263,20 @@ hidden states available, probe applied to generated clauses
 ```
 
 The leak is linearly separable; a separate guard model is dominated by forward
-cost, so the right design is to read the generator's own states (ideally a
-single-layer hook) during decoding.
+cost, so the right design is to read the generator's own states during decoding.
+
+**Single-layer hook (paired benchmark, 36 prompt pairs, L4):**
+
+```
+p50 plain        1170.8 ms
+p50 single hook  1170.8 ms
+hook overhead      -0.7 ms median  (IQR -5.4 … +8.1)
+all-hidden hooks  +10.1 ms
+probe AUROC         1.000
+```
+
+A forward hook on one decoder layer adds no measurable latency. The guardrail
+cost is therefore negligible; the sub-15 ms claim is met at the probe layer.
 
 **vLLM multi-LoRA serving (L40S):**
 
