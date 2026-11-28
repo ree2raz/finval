@@ -44,6 +44,16 @@ UTTERANCES = [
     "Twelve five eighty-two.",
     "November twenty third seventy nine.",
     "February fourteenth nineteen ninety.",
+    "My date of birth is March third nineteen eighty eight.",
+    "April twenty first nineteen seventy five.",
+    "July fourth nineteen sixty nine.",
+    "August thirtieth nineteen ninety one.",
+    "September twelfth nineteen eighty three.",
+    "October seventh nineteen seventy eight.",
+    "December twenty fifth nineteen sixty five.",
+    "January nineteenth nineteen ninety four.",
+    "June second nineteen eighty six.",
+    "May twenty second nineteen seventy two.",
     "My card number is four one one one one one one one one one one one one one one one.",
 ]
 
@@ -213,6 +223,7 @@ def run_audio_stress() -> dict:
     )
 
     t0 = time.time()
+    torch.manual_seed(1234)  # reproducible noise realizations
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
     tts_id = "facebook/mms-tts-eng"
@@ -258,7 +269,8 @@ def run_audio_stress() -> dict:
                 "dobCorrect": dob_correct,
                 "cardDetected": bool(entities.parse_card_candidates(transcript)),
             })
-        dob_rows = [r for r in rows if r["reference"].lower().startswith(("my date", "it's", "twelve", "november", "february"))]
+        dob_rows = [r for r in rows if entities.best_date(r["reference"]) is not None
+                    and "card number" not in r["reference"].lower()]
         card_rows = [r for r in rows if "card number" in r["reference"].lower()]
         results.append({
             "condition": condition["id"],

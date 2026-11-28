@@ -3,7 +3,7 @@
 import json
 import unittest
 
-from evals.build_training_set import build_records
+from evals.build_training_set import build_records, split
 
 
 def episode_row(*, passed=True, action="reply", state="STATE_OPENING"):
@@ -50,6 +50,19 @@ class TrainingSetTests(unittest.TestCase):
         self.assertEqual(target["action"], "tool_call")
         self.assertEqual(target["tool_calls"][0]["name"], "verify_dob")
         self.assertEqual(target["tool_calls"][0]["args"]["dob"], "05-05-1982")
+
+
+class SplitTests(unittest.TestCase):
+    def test_episode_level_split_has_no_leakage(self):
+        records = []
+        for episode in range(20):
+            for turn in range(2):
+                records.append({"episodeId": f"E{episode}", "turn": turn})
+        train, val = split(records, val_frac=0.2, seed=7)
+        train_eps = {r["episodeId"] for r in train}
+        val_eps = {r["episodeId"] for r in val}
+        self.assertFalse(train_eps & val_eps)
+        self.assertEqual(len(train) + len(val), len(records))
 
 
 if __name__ == "__main__":

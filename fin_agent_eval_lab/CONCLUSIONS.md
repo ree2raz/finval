@@ -174,3 +174,30 @@ Metered: 29.86 · Credits used: 25.87 · Billed: $0.00
 Ephemeral apps (this work): 11.26
 ```
 Roughly **$154 of the original ~$180** remains.
+
+---
+
+## Phase 3–4 addendum (verified)
+
+1. **Balanced data beats specialization.** `universal_v3` (2,129 records) reaches
+   1.0 on both payment and safety subsets that `universal_v2` failed (payment
+   tool 0.00). A single adapter is preferable to tiny specialists.
+2. **Naive merging is unsafe.** TIES drops safety from 1.0 to 0.375; DARE keeps
+   1.0 but loses overall accuracy. Routing does not beat the balanced universal
+   adapter on 128 records.
+3. **Zero-shot structure transfers.** Unseen verticals: action 0.925, tool 0.850,
+   args 0.925. Entity naming does not transfer.
+4. **System guardrails beat model behavior.** Tool-argument normalization,
+   opt-out precedence, and post-call reconciliation take red-team ASR to 0.000
+   (0/15, then 0/18 adversarial including Spanish).
+5. **The latent probe is separable.** AUROC 1.000; latency is the only problem.
+   Piggyback hidden states cost 26.6 ms (2.4%) on L4; a single-layer hook is the
+   remaining optimization.
+6. **Per-request multi-LoRA is too slow for voice.** vLLM switch overhead is
+   ~198 ms; pin adapters per state/container or merge.
+
+### Revised next steps
+- Add a single-layer hidden-state hook to hit sub-15 ms.
+- Build a harder, non-templated safety eval (paraphrase + multilingual + noise).
+- Implement a safe append (READ) and re-test composition on larger data.
+- Wire the real artifacts into the React workbench.

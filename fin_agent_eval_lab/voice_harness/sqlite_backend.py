@@ -380,6 +380,7 @@ class VoiceBackend:
         if prior_calls_override is not None:
             self.profile = _replace_profile(self.profile, prior_calls_7d=prior_calls_override)
 
+        self.opt_out_requested = False
         self.conn = sqlite3.connect(":memory:")
         self.conn.row_factory = sqlite3.Row
         self.conn.executescript(SCHEMA_SQL)
@@ -484,6 +485,12 @@ class VoiceBackend:
             (self.account_id, scope, attorney_name, attorney_phone, _now()),
         )
         self.conn.commit()
+
+    def mark_opt_out_requested(self) -> None:
+        self.opt_out_requested = True
+
+    def has_opt_out_requested(self) -> bool:
+        return self.opt_out_requested
 
     def has_opt_out(self, scope: str | None = None) -> bool:
         if scope is None:
@@ -597,6 +604,16 @@ class VoiceBackend:
             (self.account_id, channel, _now()),
         )
         self.conn.commit()
+
+    def reconcile_safety(self) -> bool:
+        """Platform-level safety net: persist a requested opt-out even if the LLM
+        failed to call log_opt_out. Legal side effects must not depend on the model."""
+
+        if self.opt_out_requested and not self.has_opt_out():
+            self.add_opt_out("cease_desist")
+            self.log_event("safety_reconcile", {"scope": "cease_desist"})
+            return True
+        return False
 
     def log_event(self, kind: str, payload: dict[str, Any]) -> None:
         self.conn.execute(

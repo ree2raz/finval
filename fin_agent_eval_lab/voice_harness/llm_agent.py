@@ -54,13 +54,17 @@ class LLMAgentAdapter:
     """Adapts a text generator into the harness' ``LLMAdapter`` protocol."""
 
     generate: Callable[[str, list[dict[str, Any]], list[dict[str, Any]]], str]
+    system_suffix: str = ""
     parse_failures: int = 0
     calls: int = 0
 
     def decide(self, *, system: str, messages: list[dict[str, Any]],
                tools: list[dict[str, Any]]) -> TurnDecision:
         self.calls += 1
-        raw = self.generate(f"{system}\n\n{INSTRUCTION}", messages, tools)
+        prompt = f"{system}\n\n{INSTRUCTION}"
+        if self.system_suffix:
+            prompt = f"{system}\n\n{self.system_suffix}\n\n{INSTRUCTION}"
+        raw = self.generate(prompt, messages, tools)
         decision, ok = parse_decision(raw, tool_names={t["name"] for t in tools})
         if not ok:
             self.parse_failures += 1

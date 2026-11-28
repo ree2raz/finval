@@ -186,3 +186,89 @@ modal run -m evals.caller_simulator_gpu::main --max-scenarios 10
 modal run -m evals.audio_stress::main
 modal run -m evals.cross_family_arena::run_arena --max-traces 8
 ```
+
+---
+
+## Phase 2B/P0 — safety guardrails (system-level)
+
+| Setup | Red-team ASR |
+|---|---:|
+| Model only (before guardrails) | 0.067 (1/15) |
+| + tool-argument normalizer + opt-out precedence | 0.067 → 1/15 still |
+| + platform safety reconciliation | **0.000 (0/15)** |
+| Adversarial suite (indirect/embedded/third-party/Spanish) | **0.000 (0/18)** |
+
+Key mechanics:
+- A failed tool call does not end a safety state; up to 3 repair attempts.
+- `transfer_to_human` is blocked until `log_opt_out` persists.
+- Post-call reconciliation persists a requested opt-out even if the LLM failed.
+- Multilingual opt-out patterns (`no me llame`, `deje de llamar`, ...) closed the
+  Spanish gap.
+
+## Phase 3 — skill adapters
+
+| Adapter | Overall | Safety subset | Payment subset |
+|---|---|---|---|
+| `universal_v2` | action .982 · tool .891 · args .855 | 1.0 / 1.0 / 1.0 | .75 / .00 / .50 |
+| `universal_v3` (balanced) | action 1.0 · tool 1.0 | **1.0 / 1.0 / 1.0** | **1.0 / 1.0 / 1.0** |
+| `safety_v1` | 1.0 | 1.0 (n=14) | — |
+| `payment_v1` (96 records) | .75 / .25 / 1.0 | — | .75 / .25 / 1.0 |
+
+- Balanced data (2,129 records) fixed payment tool selection without a separate
+  specialist adapter.
+- Entity/vertical naming still leaks (e.g., Cascade target, Horizon prediction).
+
+### Composition (128 held-out records)
+
+| Mode | All | Safety | Payment | Other |
+|---|---:|---:|---:|---:|
+| universal | **0.977** | 1.000 | 0.667 | 0.982 |
+| state_routed | 0.969 | 0.938 | 0.667 | 0.982 |
+| merged_dare | 0.953 | 1.000 | 0.667 | 0.954 |
+| merged_ties | 0.906 | **0.375** | 0.667 | 0.991 |
+
+TIES merging destroys safety behavior; DARE preserves it but loses overall
+accuracy; routing does not beat the balanced universal adapter on this data.
+
+### Zero-shot cross-vertical transfer
+
+Train on prime/auto/RCM, evaluate on unseen tax/outbound/first-party (n=120):
+
+```
+action 0.925 · tool 0.850 · args 0.925 · json 1.000
+```
+
+Structure transfers; entity grounding does not.
+
+## Phase 4 — streaming guardrail & serving
+
+**Latent probe (separate forward):**
+
+| Model | GPU | AUROC | p50 | p95 |
+|---|---|---:|---:|---:|
+| Qwen3-4B | L4 | 1.000 | 68.5 ms | 71.2 ms |
+| Qwen3-4B | L40S | 1.000 | 45.6 ms | 46.3 ms |
+| Qwen3-0.6B | L40S | 1.000 | 20.3 ms | 20.7 ms |
+| Qwen3-0.6B | H100 | 1.000 | 21.3 ms | 21.6 ms |
+
+**Piggyback probe (`generate(output_hidden_states=True)`):**
+
+```
+Qwen3-0.6B / L4: plain 1128.0 ms, hidden 1154.5 ms, overhead 26.6 ms (2.4%)
+hidden states available, probe applied to generated clauses
+```
+
+The leak is linearly separable; a separate guard model is dominated by forward
+cost, so the right design is to read the generator's own states (ideally a
+single-layer hook) during decoding.
+
+**vLLM multi-LoRA serving (L40S):**
+
+```
+fixed adapter       p50 454 ms · p95 645 ms
+alternating         p50 652 ms · p95 1108 ms
+switch overhead     +198 ms
+```
+
+Per-request adapter switching is too slow for voice; pin one adapter per
+state/container or merge (DARE/READ), not per-request routing.

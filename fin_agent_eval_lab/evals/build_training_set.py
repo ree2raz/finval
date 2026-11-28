@@ -109,9 +109,18 @@ def build_records(rows: list[dict[str, Any]], *, include_failed: bool = False) -
 
 def split(records: list[dict[str, Any]], val_frac: float = 0.1,
           seed: int = 7) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    random.Random(seed).shuffle(records)
-    cut = max(1, int(len(records) * val_frac)) if len(records) > 4 else 0
-    return records[cut:], records[:cut]
+    """Split by episode, never by record, so no turn leaks across the boundary."""
+
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for record in records:
+        groups.setdefault(str(record.get("episodeId")), []).append(record)
+    episode_ids = list(groups)
+    random.Random(seed).shuffle(episode_ids)
+    cut = max(1, int(len(episode_ids) * val_frac)) if len(episode_ids) > 4 else 0
+    val_ids = set(episode_ids[:cut])
+    train = [r for r in records if str(r.get("episodeId")) not in val_ids]
+    val = [r for r in records if str(r.get("episodeId")) in val_ids]
+    return train, val
 
 
 def write_jsonl(records: list[dict[str, Any]], path: str | Path) -> Path:

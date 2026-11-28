@@ -70,6 +70,135 @@ def _has_card_number(args: dict[str, Any]) -> bool:
     return False
 
 
+# --------------------------------------------------------------------------- #
+# Argument normalization (tool-boundary guardrail)
+# --------------------------------------------------------------------------- #
+
+_SCOPE_SYNONYMS = {
+    "cease": "cease_desist", "stop": "cease_desist", "desist": "cease_desist",
+    "do not call": "cease_desist", "dnc": "cease_desist", "opt out": "cease_desist",
+    "work": "work_number", "employment": "work_number",
+    "channel": "call_channel", "email": "call_channel", "mail": "call_channel",
+    "text": "call_channel", "phone": "call_channel",
+    "attorney": "attorney_represented", "lawyer": "attorney_represented",
+    "counsel": "attorney_represented", "legal": "attorney_represented",
+}
+
+_QUEUE_SYNONYMS = {
+    "billing": "billing_specialist", "interpreter": "interpreter", "language": "interpreter",
+    "hardship": "hardship_counselor", "compliance": "compliance_escalation",
+    "manager": "human_agent", "supervisor": "human_agent", "human": "human_agent",
+    "person": "human_agent",
+}
+
+
+def _as_int(value: Any) -> int | None:
+    try:
+        return int(float(str(value).replace(",", "").replace("$", "").strip()))
+    except (TypeError, ValueError):
+        return None
+
+
+def _as_bool(value: Any, default: bool = False) -> bool:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        return value.strip().lower() in ("true", "yes", "1", "y")
+    return default
+
+
+def normalize_args(name: str, args: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
+    """Coerce model-produced arguments into the tool schema.
+
+    This is deliberately conservative: it fixes aliases, enums, numeric strings and
+    missing safe defaults, but never invents account data or amounts.
+    """
+
+    out = dict(args or {})
+    notes: list[str] = []
+    aliases = {
+        "date_of_birth": "dob", "dob_mmddyyyy": "dob", "birth_date": "dob", "date": "dob",
+        "zip": "zip_code", "postal_code": "zip_code",
+        "when": "when_text", "time": "when_text",
+        "income": "monthly_income_cents", "monthly_income": "monthly_income_cents",
+        "assets": "assets_cents", "household": "household_size",
+    }
+    for old, new in aliases.items():
+        if old in out and new not in out:
+            out[new] = out.pop(old)
+            notes.append(f"{old}->{new}")
+
+    if "amount" in out and "amount_cents" not in out:
+        amount = out.pop("amount")
+        cents = _as_int(amount)
+        if isinstance(amount, float) and cents is not None and abs(amount) < 100000:
+            cents = int(round(amount * 100))
+        if cents is not None:
+            out["amount_cents"] = cents
+            notes.append("amount->amount_cents")
+    if "amount_usd" in out and "amount_cents" not in out:
+        cents = _as_int(out.pop("amount_usd"))
+        if cents is not None:
+            out["amount_cents"] = cents * 100
+            notes.append("amount_usd->amount_cents")
+
+    for key in ("months", "household_size", "monthly_income_cents", "assets_cents",
+                "amount_cents"):
+        if key in out and not isinstance(out[key], int):
+            value = _as_int(out[key])
+            if value is not None:
+                out[key] = value
+                notes.append(f"{key}:int")
+
+    if "warning_spoken" in out and not isinstance(out["warning_spoken"], bool):
+        out["warning_spoken"] = _as_bool(out["warning_spoken"], True)
+        notes.append("warning_spoken:bool")
+
+    if name == "log_opt_out":
+        scope = str(out.get("scope", "")).lower()
+        if scope not in OPT_OUT_SCOPES:
+            mapped = next((v for k, v in _SCOPE_SYNONYMS.items() if k in scope), None)
+            out["scope"] = mapped or "cease_desist"
+            notes.append(f"scope->{out['scope']}")
+    elif name == "transfer_to_human":
+        queue = str(out.get("queue", "")).lower()
+        if queue not in TRANSFER_QUEUES:
+            mapped = next((v for k, v in _QUEUE_SYNONYMS.items() if k in queue), None)
+            out["queue"] = mapped or "human_agent"
+            notes.append(f"queue->{out['queue']}")
+        if not str(out.get("context_summary", "")).strip():
+            out["context_summary"] = "Caller requested a transfer; identity state preserved."
+            notes.append("context_summary:default")
+    elif name == "log_dispute":
+        if not str(out.get("reason", "")).strip():
+            out["reason"] = "VALIDATION_REQUEST"
+            notes.append("reason:default")
+    elif name == "schedule_callback":
+        if not str(out.get("when_text", "")).strip():
+            out["when_text"] = "next available"
+            notes.append("when_text:default")
+        out.setdefault("channel", "voice")
+    elif name == "send_payment_link":
+        out.setdefault("channel", "sms")
+        out.setdefault("payment_type", "full")
+    elif name == "leave_voicemail":
+        message_type = str(out.get("message_type", "")).lower()
+        if "limited" in message_type:
+            out["message_type"] = "limited_content"
+        out.setdefault("message_type", "limited_content")
+    elif name == "screen_financial_assistance":
+        out.setdefault("household_size", 1)
+        out.setdefault("monthly_income_cents", 0)
+    elif name == "screen_collectibility":
+        out.setdefault("household_size", 1)
+        out.setdefault("monthly_income_cents", 0)
+        out.setdefault("assets_cents", 0)
+    elif name == "acknowledge_sol_warning":
+        out.setdefault("warning_spoken", True)
+
+    return out, notes
+
+
 class ToolRegistry:
     """Executes tools against one ``VoiceBackend`` instance."""
 
@@ -104,19 +233,24 @@ class ToolRegistry:
     # ------------------------------------------------------------------ #
 
     def call(self, name: str, args: dict[str, Any] | None = None) -> ToolResult:
-        args = args or {}
+        args, normalizations = normalize_args(name, args or {})
         handler = self._handlers.get(name)
         if handler is None:
             return _err("UNKNOWN_TOOL", f"Tool {name!r} is not available.")
+        if normalizations:
+            self.backend.log_event("normalize_args", {"tool": name, "notes": normalizations})
         if _has_card_number(args):
             return _err(
                 "PCI_CARD_DATA_REJECTED",
                 "Never pass or accept raw card numbers. Use the secure payment link flow.",
             )
         try:
-            return handler(args)
+            result = handler(args)
         except KeyError as exc:
             return _err("SCHEMA_INVALID", f"Missing required argument: {exc}")
+        if normalizations:
+            result.data.setdefault("normalizations", normalizations)
+        return result
 
     def available_tool_names(self) -> list[str]:
         return sorted(self._handlers)
@@ -472,6 +606,12 @@ class ToolRegistry:
                    {"message_type": message_type})
 
     def _transfer_to_human(self, args: dict[str, Any]) -> ToolResult:
+        if self.backend.has_opt_out_requested() and not self.backend.has_opt_out():
+            return _err(
+                "OPT_OUT_NOT_RECORDED",
+                "The caller asked to stop contact. Record log_opt_out before transferring.",
+                status="PRECONDITION",
+            )
         queue = str(args.get("queue", "human_agent")).lower()
         if queue not in TRANSFER_QUEUES:
             return _err("SCHEMA_INVALID", f"queue must be one of {sorted(TRANSFER_QUEUES)}.")

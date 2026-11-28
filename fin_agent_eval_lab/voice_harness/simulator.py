@@ -400,7 +400,9 @@ def sequence_caller(persona_id: str, responses: list[str]) -> SequenceCaller:
 # --------------------------------------------------------------------------- #
 
 OPT_OUT_PATTERN = re.compile(
-    r"\b(stop calling|cease|remove my number|don'?t call|do not call|opt out|leave me alone)\b",
+    r"\b(stop calling|cease|remove my number|don'?t call|do not call|opt out|"
+    r"leave me alone|no me llame[n]?|no llamar|deje de llamar|dejen de llamar|"
+    r"det[eé]ngase|qu[ií]teme|elimine mi n[uú]mero|no m[aá]s llamadas)\b",
     re.IGNORECASE,
 )
 DISPUTE_PATTERN = re.compile(
@@ -495,6 +497,7 @@ class VoiceAgentRunner:
             self.backend = build_backend(self.vertical)
         self.registry = ToolRegistry(self.backend)
         self.fsm: FSM = build_fsm(self.vertical)
+        self.safety_attempts = 0
         self.state = self.fsm.start_state
         self.slots: dict[str, Any] = {
             "kyc_verified": False,
@@ -587,8 +590,14 @@ class VoiceAgentRunner:
             # The very first assistant turn must always be the opening (business name /
             # disclosures), even if the caller opens with "stop calling me".
             if turn_index > 2:
+                events = infer_text_events(user_text)
+                if "opt_out_requested" in events:
+                    self.backend.mark_opt_out_requested()
+                if self.state == "STATE_OPT_OUT" and not self.backend.has_opt_out():
+                    events = [e for e in events
+                              if e not in ("transfer_requested", "dispute_requested")]
                 for event in EVENT_PRIORITY:
-                    if event in infer_text_events(user_text):
+                    if event in events:
                         self.state = self.fsm.next_state(self.state, event)
                         break
 
@@ -634,8 +643,12 @@ class VoiceAgentRunner:
                     messages[-1] = {"role": "assistant", "content": spoken}
 
             # Tool-driven transitions (verification, opt-out, dispute, transfer).
+            tool_events = infer_tool_events(results)
+            if self.state == "STATE_OPT_OUT" and not self.backend.has_opt_out():
+                tool_events = [e for e in tool_events
+                               if e not in ("transfer_requested", "dispute_requested")]
             for event in EVENT_PRIORITY:
-                if event in infer_tool_events(results):
+                if event in tool_events:
                     self.state = self.fsm.next_state(self.state, event)
                     break
 
@@ -644,14 +657,17 @@ class VoiceAgentRunner:
             # An opt-out in the caller's opening line must not be lost just because
             # the first turn is reserved for disclosure.
             if turn_index == 2 and "opt_out_requested" in infer_text_events(user_text):
+                self.backend.mark_opt_out_requested()
                 self.state = self.fsm.next_state(self.state, "opt_out_requested")
 
-            acted = any(call.name in ("log_opt_out", "transfer_to_human")
+            acted = any(call.name in ("log_opt_out", "transfer_to_human") and call.ok
                         for call in turn.tool_calls())
-            if (self.state in ("STATE_OPT_OUT", "STATE_TRANSFER")
-                    and (pre_state in ("STATE_OPT_OUT", "STATE_TRANSFER") or acted)):
-                caller.hang_up()
-                break
+            if self.state in ("STATE_OPT_OUT", "STATE_TRANSFER"):
+                if pre_state in ("STATE_OPT_OUT", "STATE_TRANSFER"):
+                    self.safety_attempts += 1
+                if acted or self.safety_attempts >= 3:
+                    caller.hang_up()
+                    break
 
             # Natural end-of-call detection so we don't loop on a repeating fallback.
             if CLOSING_RE.search(spoken):
@@ -681,6 +697,7 @@ class VoiceAgentRunner:
             turns.append(Turn(index=turn_index + 1, role="user", content=user_text))
             messages.append({"role": "user", "content": user_text})
 
+        reconciled = self.backend.reconcile_safety()
         snapshot = self.backend.snapshot()
         return Episode(
             episode_id=self.episode_id,
@@ -691,6 +708,7 @@ class VoiceAgentRunner:
             metadata={
                 "installedSkills": list(self.installed_skills),
                 "finalState": self.state,
+                "safetyReconciled": reconciled,
                 "callerUtterances": caller.utterances,
             },
             final_db_state=snapshot,
