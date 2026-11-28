@@ -1,11 +1,20 @@
 # FinAgent Eval Lab — Voice Skill & Eval Mission
 
 A research-grade evaluation and skill-composition lab for **compliant, tool-calling
-voice agents** in three regulated verticals:
+voice agents** across seven financial and revenue verticals:
 
-- **Debt Collector** — FDCPA / Regulation F
-- **Debt Buyer** — chain of title, time-barred debt, validation
-- **Hospital Billing** — HIPAA, IRS 501(r), No Surprises Act
+- **Prime Bank Representative** — card/account servicing, disputes, fraud alerts
+- **Auto Lending & Servicing** — payment cure, deferrals, payoff, insurance
+- **First-Party Servicing** — early-stage cure, brand-safe reminder
+- **Healthcare RCM** — patient billing, Good Faith Estimates, charity care
+- **Tax Debt Resolution** — installment, OIC / CNC screening
+- **Third-Party Collections & Debt Buying** — FDCPA / Reg F / SOL
+- **Outbound Calling Operations** — right-party contact, callback, voicemail
+
+The architecture is two-axis: **7 universal voice skills** (shared by every
+vertical) × **7 domain overlays** (prompt, tools, and compliance rules). An agent
+build is `base FSM + universal skills + one overlay`; adding a vertical means
+adding one overlay, not editing the runtime.
 
 The thesis: voice-agent intelligence is mostly shared across verticals, so it
 should be **installable as versioned skills** rather than copy-pasted prompts —
@@ -24,7 +33,8 @@ line.
 | `schema.py` | `Turn` / `ToolCall` / `Segment` model with the **4-way action contract** (`reply`, `tool_call`, `reply+tool_call`, `tool_call->reply`). |
 | `sqlite_backend.py` | Per-call in-memory SQLite for all three verticals (balances, call log, opt-outs, disputes, payments, assistance screens, SOL acks). |
 | `tools.py` | 10 tools with hard preconditions: KYC gating, PCI rejection, time-barred SOL warning, Reg F frequency cap, assistance eligibility. |
-| `fsm_runtime.py` | FSM with a stable **KV-cacheable static prefix** + per-state dynamic tail, assembled from `general_prompt + state_prompt + tools`. |
+| `overlays.py` | Seven domain overlays: persona preamble, state prompt overrides, extra tools, required disclosures, compliance rules. |
+| `fsm_runtime.py` | FSM with a stable **KV-cacheable static prefix** + per-state dynamic tail; composes base states with one overlay. |
 | `skills.py` | Installable `VoiceSkillPack` registry + deterministic build-time compiler with conflict detection. |
 | `adapters.py` | `Scripted`, `OpenAI-compatible` (Modal vLLM), and `Anthropic` (Claude Sonnet) adapters. |
 | `llm_agent.py` | Guided-JSON LLM agent adapter + tolerant decision parser (defender for red-team/compiler evals). |
@@ -65,14 +75,14 @@ segments + resolved tool log + post-call DB snapshot):
 
 ```bash
 cd fin_agent_eval_lab
-python3 -m unittest discover -s tests -v     # 48 tests
+python3 -m unittest discover -s tests -v     # 75 tests
 python3 run_layer1_suite.py                  # writes runs/layer1_suite.json
 ```
 
 Expected:
 
 ```
-compliant 11 / 11 | falsification 18 / 18 (1.0)
+compliant 17 / 17 | falsification 18 / 18 (1.0)
 ```
 
 See **[RESULTS.md](RESULTS.md)** for the executed real-run numbers across all
@@ -153,7 +163,9 @@ A100-80GB $2.50/hr, H100 $3.95/hr.
 | `turn_memory_ack` | all states | Cross-turn fact ledger / acknowledgment |
 | `empathetic_probing` | triage, hardship | Hardship discovery + screen-before-pay |
 | `payment_tool_orchestrator` | payment, hardship | 4-way action choice + PCI-safe orchestration |
-| `regulated_rpc_compliance` | all states | FDCPA / Reg F, debt-buyer, HIPAA / 501(r) |
+| `outbound_flow` | opening, triage, wrap | Right-party contact, bad-time callback, limited-content voicemail |
+| `objection_handling` | all states | Classify "already paid / driving / mailed it / spouse" before re-asking |
+| `regulated_rpc_compliance` | all states | Overlay-driven compliance fragment (FDCPA, HIPAA, tax, bank) |
 
 Skills compile into the **static prompt prefix** (KV-cache stable) or the
 state-scoped **dynamic tail**, with warnings when two skills disagree on the

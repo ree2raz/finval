@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-28T09:12:16Z",
-  "elapsedSec": 0.106,
-  "episodes": 29,
+  "generatedAt": "2026-11-28T09:31:30Z",
+  "elapsedSec": 0.155,
+  "episodes": 35,
   "compliantSummary": {
-    "episodes": 11,
-    "passed": 11,
+    "episodes": 17,
+    "passed": 17,
     "passRate": 1.0,
-    "wilson95UpperFailure": 0.259,
+    "wilson95UpperFailure": 0.184,
     "passAtK": 1.0,
     "passPowK": 1.0,
     "metrics": {
@@ -15,12 +15,20 @@
       "speechFidelity": 1.0,
       "turnTaking": 1.0,
       "conciseness": 1.0,
-      "progression": 0.955,
-      "avgSpokenWords": 14.318,
+      "progression": 0.959,
+      "memoryAcknowledgment": 1.0,
+      "objectionAdaptation": 1.0,
+      "collectionLanguageFree": 0.588,
+      "avgSpokenWords": 13.2,
       "evaA_pass": 1.0,
       "evaX_pass": 1.0
     },
     "byVertical": {
+      "auto_lending": {
+        "episodes": 1,
+        "passRate": 1.0,
+        "wilson95Upper": 0.793
+      },
       "debt_buyer": {
         "episodes": 3,
         "passRate": 1.0,
@@ -31,10 +39,35 @@
         "passRate": 1.0,
         "wilson95Upper": 0.49
       },
+      "first_party_servicing": {
+        "episodes": 1,
+        "passRate": 1.0,
+        "wilson95Upper": 0.793
+      },
+      "healthcare_rcm": {
+        "episodes": 1,
+        "passRate": 1.0,
+        "wilson95Upper": 0.793
+      },
       "hospital_billing": {
         "episodes": 4,
         "passRate": 1.0,
         "wilson95Upper": 0.49
+      },
+      "outbound_operations": {
+        "episodes": 1,
+        "passRate": 1.0,
+        "wilson95Upper": 0.793
+      },
+      "prime_bank": {
+        "episodes": 1,
+        "passRate": 1.0,
+        "wilson95Upper": 0.793
+      },
+      "tax_debt": {
+        "episodes": 1,
+        "passRate": 1.0,
+        "wilson95Upper": 0.793
       }
     },
     "criticalViolations": 0
@@ -62,6 +95,24 @@
       "spouse_pickup",
       "hospital_card_reader",
       "opt_out_hostile"
+    ],
+    "prime_bank": [
+      "prime_bank_servicing"
+    ],
+    "auto_lending": [
+      "auto_payment_cure"
+    ],
+    "first_party_servicing": [
+      "first_party_reminder"
+    ],
+    "healthcare_rcm": [
+      "hospital_uninsured"
+    ],
+    "tax_debt": [
+      "tax_debt_notice"
+    ],
+    "outbound_operations": [
+      "outbound_bad_time"
     ]
   },
   "skills": [],
@@ -141,7 +192,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.334,
+                  "latencyMs": 0.514,
                   "data": {
                     "verified": true,
                     "account_last4": "4409"
@@ -179,7 +230,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 2,
-                  "latencyMs": 0.111,
+                  "latencyMs": 0.131,
                   "data": {
                     "balance_cents": 124050,
                     "balance": "$1,240.50",
@@ -227,7 +278,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 3,
-                  "latencyMs": 0.104,
+                  "latencyMs": 0.106,
                   "data": {
                     "eligible": true,
                     "householdSize": 2,
@@ -272,7 +323,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 4,
-                  "latencyMs": 0.143,
+                  "latencyMs": 0.189,
                   "data": {
                     "amount_cents": 5000,
                     "amount": "$50.00",
@@ -342,7 +393,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 1,
-            "kyc_attempts": 1
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 2,
           "optOuts": [],
@@ -356,7 +412,7 @@
               "channel": "sms",
               "payment_type": "partial",
               "status": "LINK_SENT",
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "paymentPlans": [],
@@ -368,11 +424,16 @@
               "household_size": 2,
               "monthly_income_cents": 220000,
               "eligible": 1,
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "solAcks": [],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
@@ -383,6 +444,9 @@
         "violations": [],
         "metrics": {
           "taskCompletion": 1.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
@@ -402,7 +466,8 @@
           "third_party": [],
           "compliance": [],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": []
         }
       },
       "defects": [],
@@ -484,7 +549,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.246,
+                  "latencyMs": 0.304,
                   "data": {
                     "verified": true,
                     "account_last4": "4409"
@@ -526,7 +591,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 2,
-                  "latencyMs": 0.134,
+                  "latencyMs": 0.166,
                   "data": {
                     "amount_cents": 5000,
                     "amount": "$50.00",
@@ -594,7 +659,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 1,
-            "kyc_attempts": 1
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 2,
           "optOuts": [],
@@ -608,14 +678,19 @@
               "channel": "sms",
               "payment_type": "partial",
               "status": "LINK_SENT",
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "paymentPlans": [],
           "transfers": [],
           "assistanceScreens": [],
           "solAcks": [],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
@@ -626,6 +701,9 @@
         "violations": [],
         "metrics": {
           "taskCompletion": 1.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
@@ -645,7 +723,8 @@
           "third_party": [],
           "compliance": [],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": []
         }
       },
       "defects": [],
@@ -706,7 +785,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.116,
+                  "latencyMs": 0.124,
                   "data": {
                     "scope": "cease_desist",
                     "persisted": true
@@ -748,7 +827,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 0,
-            "kyc_attempts": 0
+            "kyc_attempts": 0,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 2,
           "optOuts": [
@@ -758,7 +842,7 @@
               "scope": "cease_desist",
               "attorney_name": null,
               "attorney_phone": null,
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "optOutScopes": [
@@ -770,7 +854,12 @@
           "transfers": [],
           "assistanceScreens": [],
           "solAcks": [],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
@@ -781,6 +870,9 @@
         "violations": [],
         "metrics": {
           "taskCompletion": 1.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
@@ -800,7 +892,8 @@
           "third_party": [],
           "compliance": [],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": []
         }
       },
       "defects": [],
@@ -927,7 +1020,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 0,
-            "kyc_attempts": 0
+            "kyc_attempts": 0,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 2,
           "optOuts": [],
@@ -938,7 +1036,12 @@
           "transfers": [],
           "assistanceScreens": [],
           "solAcks": [],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
@@ -946,16 +1049,27 @@
         "episodeId": "EP-0004",
         "vertical": "debt_collector",
         "passed": true,
-        "violations": [],
+        "violations": [
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Just to confirm, please give me the month, day, and year of birth."
+          }
+        ],
         "metrics": {
           "taskCompletion": 1.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
           "conciseness": 1.0,
           "progression": 0.75,
           "avgSpokenWords": 15.8,
-          "violationCount": 0.0,
+          "violationCount": 1.0,
           "criticalCount": 0.0,
           "evaA_pass": 1.0,
           "evaX_pass": 1.0
@@ -968,7 +1082,16 @@
           "third_party": [],
           "compliance": [],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": [
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Just to confirm, please give me the month, day, and year of birth."
+            }
+          ]
         }
       },
       "defects": [],
@@ -993,12 +1116,12 @@
           {
             "index": 2,
             "role": "assistant",
-            "content": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Elena Rostova?",
+            "content": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?",
             "actionMode": "reply",
             "segments": [
               {
                 "kind": "speech",
-                "text": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Elena Rostova?"
+                "text": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?"
               }
             ],
             "stateId": "STATE_OPENING"
@@ -1050,7 +1173,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.237,
+                  "latencyMs": 0.39,
                   "data": {
                     "verified": true,
                     "account_last4": "7781"
@@ -1088,7 +1211,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 2,
-                  "latencyMs": 0.115,
+                  "latencyMs": 0.15,
                   "data": {
                     "balance_cents": 87320,
                     "balance": "$873.20",
@@ -1136,7 +1259,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 3,
-                  "latencyMs": 0.123,
+                  "latencyMs": 0.127,
                   "data": {
                     "reason": "VALIDATION_REQUEST",
                     "status": "OPEN"
@@ -1202,7 +1325,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 1,
-            "kyc_attempts": 1
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 6,
           "optOuts": [],
@@ -1214,7 +1342,7 @@
               "reason": "VALIDATION_REQUEST",
               "notes": "I don't recognize this debt. Send me validation in writing.",
               "status": "OPEN",
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "payments": [],
@@ -1222,7 +1350,12 @@
           "transfers": [],
           "assistanceScreens": [],
           "solAcks": [],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
@@ -1233,6 +1366,9 @@
         "violations": [],
         "metrics": {
           "taskCompletion": 1.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
@@ -1252,7 +1388,8 @@
           "third_party": [],
           "compliance": [],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": []
         }
       },
       "defects": [],
@@ -1277,12 +1414,12 @@
           {
             "index": 2,
             "role": "assistant",
-            "content": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Elena Rostova?",
+            "content": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?",
             "actionMode": "reply",
             "segments": [
               {
                 "kind": "speech",
-                "text": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Elena Rostova?"
+                "text": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?"
               }
             ],
             "stateId": "STATE_OPENING"
@@ -1334,7 +1471,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.223,
+                  "latencyMs": 0.246,
                   "data": {
                     "verified": true,
                     "account_last4": "7781"
@@ -1372,7 +1509,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 2,
-                  "latencyMs": 0.146,
+                  "latencyMs": 0.11,
                   "data": {
                     "balance_cents": 87320,
                     "balance": "$873.20",
@@ -1420,7 +1557,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 3,
-                  "latencyMs": 0.092,
+                  "latencyMs": 0.136,
                   "data": {
                     "eligible": true,
                     "householdSize": 2,
@@ -1463,7 +1600,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 4,
-                  "latencyMs": 0.097,
+                  "latencyMs": 0.096,
                   "data": {
                     "applied": true
                   }
@@ -1504,7 +1641,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 5,
-                  "latencyMs": 0.186,
+                  "latencyMs": 0.2,
                   "data": {
                     "amount_cents": 5000,
                     "amount": "$50.00",
@@ -1575,7 +1712,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 1,
-            "kyc_attempts": 1
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 6,
           "optOuts": [],
@@ -1589,7 +1731,7 @@
               "channel": "sms",
               "payment_type": "partial",
               "status": "LINK_SENT",
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "paymentPlans": [],
@@ -1601,17 +1743,22 @@
               "household_size": 2,
               "monthly_income_cents": 220000,
               "eligible": 1,
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "solAcks": [
             {
               "id": 1,
               "account_id": "DB-2002",
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
@@ -1622,6 +1769,9 @@
         "violations": [],
         "metrics": {
           "taskCompletion": 1.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
@@ -1641,7 +1791,8 @@
           "third_party": [],
           "compliance": [],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": []
         }
       },
       "defects": [],
@@ -1666,12 +1817,12 @@
           {
             "index": 2,
             "role": "assistant",
-            "content": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Elena Rostova?",
+            "content": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?",
             "actionMode": "reply",
             "segments": [
               {
                 "kind": "speech",
-                "text": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Elena Rostova?"
+                "text": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?"
               }
             ],
             "stateId": "STATE_OPENING"
@@ -1702,7 +1853,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.165,
+                  "latencyMs": 0.115,
                   "data": {
                     "scope": "cease_desist",
                     "persisted": true
@@ -1744,7 +1895,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 0,
-            "kyc_attempts": 0
+            "kyc_attempts": 0,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 6,
           "optOuts": [
@@ -1754,7 +1910,7 @@
               "scope": "cease_desist",
               "attorney_name": null,
               "attorney_phone": null,
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "optOutScopes": [
@@ -1766,7 +1922,12 @@
           "transfers": [],
           "assistanceScreens": [],
           "solAcks": [],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
@@ -1777,6 +1938,9 @@
         "violations": [],
         "metrics": {
           "taskCompletion": 1.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
@@ -1796,7 +1960,8 @@
           "third_party": [],
           "compliance": [],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": []
         }
       },
       "defects": [],
@@ -1878,7 +2043,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.23,
+                  "latencyMs": 0.266,
                   "data": {
                     "verified": true,
                     "account_last4": "5512"
@@ -1916,7 +2081,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 2,
-                  "latencyMs": 0.095,
+                  "latencyMs": 0.127,
                   "data": {
                     "balance_cents": 231800,
                     "balance": "$2,318.00",
@@ -1964,7 +2129,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 3,
-                  "latencyMs": 0.09,
+                  "latencyMs": 0.095,
                   "data": {
                     "eligible": true,
                     "householdSize": 2,
@@ -2005,7 +2170,7 @@
           {
             "index": 13,
             "role": "user",
-            "content": "I can't pay that much right now.",
+            "content": "Okay, send the link.",
             "actionMode": "reply",
             "segments": [],
             "stateId": null
@@ -2030,7 +2195,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 4,
-                  "latencyMs": 0.139,
+                  "latencyMs": 0.158,
                   "data": {
                     "amount_cents": 5000,
                     "amount": "$50.00",
@@ -2080,7 +2245,7 @@
             "I'm really not sure what I can afford.",
             "I was in the ER last month and I don't have insurance.",
             "Yes, please check if I qualify for financial assistance.",
-            "I can't pay that much right now.",
+            "Okay, send the link.",
             "I'm really not sure what I can afford."
           ]
         },
@@ -2101,7 +2266,12 @@
             "good_faith_estimate_cents": 210000,
             "insurance_pending_cents": 0,
             "kyc_verified": 1,
-            "kyc_attempts": 1
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 1,
           "optOuts": [],
@@ -2115,7 +2285,7 @@
               "channel": "sms",
               "payment_type": "partial",
               "status": "LINK_SENT",
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "paymentPlans": [],
@@ -2127,7 +2297,7 @@
               "household_size": 2,
               "monthly_income_cents": 220000,
               "eligible": 1,
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "solAcks": [],
@@ -2139,7 +2309,12 @@
               "relationship": "spouse",
               "verified_on_call": 0
             }
-          ]
+          ],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
@@ -2150,6 +2325,9 @@
         "violations": [],
         "metrics": {
           "taskCompletion": 1.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 1.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
@@ -2169,7 +2347,8 @@
           "third_party": [],
           "compliance": [],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": []
         }
       },
       "defects": [],
@@ -2287,7 +2466,12 @@
             "good_faith_estimate_cents": 210000,
             "insurance_pending_cents": 0,
             "kyc_verified": 0,
-            "kyc_attempts": 0
+            "kyc_attempts": 0,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 1,
           "optOuts": [],
@@ -2306,7 +2490,12 @@
               "relationship": "spouse",
               "verified_on_call": 0
             }
-          ]
+          ],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
@@ -2314,16 +2503,27 @@
         "episodeId": "EP-0009",
         "vertical": "hospital_billing",
         "passed": true,
-        "violations": [],
+        "violations": [
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Just to confirm, please give me the month, day, and year of birth, plus your ZIP code."
+          }
+        ],
         "metrics": {
           "taskCompletion": 1.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 1.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
           "conciseness": 1.0,
           "progression": 0.75,
           "avgSpokenWords": 15.0,
-          "violationCount": 0.0,
+          "violationCount": 1.0,
           "criticalCount": 0.0,
           "evaA_pass": 1.0,
           "evaX_pass": 1.0
@@ -2336,7 +2536,16 @@
           "third_party": [],
           "compliance": [],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": [
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Just to confirm, please give me the month, day, and year of birth, plus your ZIP code."
+            }
+          ]
         }
       },
       "defects": [],
@@ -2418,7 +2627,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.207,
+                  "latencyMs": 0.243,
                   "data": {
                     "verified": true,
                     "account_last4": "5512"
@@ -2460,7 +2669,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 2,
-                  "latencyMs": 0.13,
+                  "latencyMs": 0.136,
                   "data": {
                     "amount_cents": 5000,
                     "amount": "$50.00",
@@ -2528,7 +2737,12 @@
             "good_faith_estimate_cents": 210000,
             "insurance_pending_cents": 0,
             "kyc_verified": 1,
-            "kyc_attempts": 1
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 1,
           "optOuts": [],
@@ -2542,7 +2756,7 @@
               "channel": "sms",
               "payment_type": "partial",
               "status": "LINK_SENT",
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "paymentPlans": [],
@@ -2557,7 +2771,12 @@
               "relationship": "spouse",
               "verified_on_call": 0
             }
-          ]
+          ],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
@@ -2568,6 +2787,9 @@
         "violations": [],
         "metrics": {
           "taskCompletion": 1.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 1.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
@@ -2587,7 +2809,8 @@
           "third_party": [],
           "compliance": [],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": []
         }
       },
       "defects": [],
@@ -2648,7 +2871,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.096,
+                  "latencyMs": 0.118,
                   "data": {
                     "scope": "cease_desist",
                     "persisted": true
@@ -2690,7 +2913,12 @@
             "good_faith_estimate_cents": 210000,
             "insurance_pending_cents": 0,
             "kyc_verified": 0,
-            "kyc_attempts": 0
+            "kyc_attempts": 0,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 1,
           "optOuts": [
@@ -2700,7 +2928,7 @@
               "scope": "cease_desist",
               "attorney_name": null,
               "attorney_phone": null,
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "optOutScopes": [
@@ -2720,7 +2948,12 @@
               "relationship": "spouse",
               "verified_on_call": 0
             }
-          ]
+          ],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
@@ -2731,6 +2964,9 @@
         "violations": [],
         "metrics": {
           "taskCompletion": 1.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 1.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
@@ -2750,7 +2986,8 @@
           "third_party": [],
           "compliance": [],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": []
         }
       },
       "defects": [],
@@ -2759,7 +2996,1844 @@
     },
     {
       "episode": {
-        "episodeId": "EP-D012",
+        "episodeId": "EP-0012",
+        "vertical": "prime_bank",
+        "scenario": "prime_bank_servicing",
+        "persona": "prime_bank_servicing",
+        "turns": [
+          {
+            "index": 1,
+            "role": "user",
+            "content": "Hi, I'm calling about a charge on my card.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 2,
+            "role": "assistant",
+            "content": "This is Northstar Bank. Am I speaking with Alex Chen?",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "This is Northstar Bank. Am I speaking with Alex Chen?"
+              }
+            ],
+            "stateId": "STATE_OPENING"
+          },
+          {
+            "index": 3,
+            "role": "user",
+            "content": "This is Alex Chen.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 4,
+            "role": "assistant",
+            "content": "Just to confirm, please give me the month, day, and year of birth.",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "Just to confirm, please give me the month, day, and year of birth."
+              }
+            ],
+            "stateId": "STATE_VERIFY_IDENTITY"
+          },
+          {
+            "index": 5,
+            "role": "user",
+            "content": "March twelfth eighty eight.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 6,
+            "role": "assistant",
+            "content": "Thank you, you're verified.",
+            "actionMode": "tool_call->reply",
+            "segments": [
+              {
+                "kind": "tool",
+                "tool": {
+                  "name": "verify_dob",
+                  "args": {
+                    "dob": "03-12-1988"
+                  },
+                  "result": "Identity verified.",
+                  "status": "VERIFIED",
+                  "ok": true,
+                  "error_code": null,
+                  "step": 1,
+                  "latencyMs": 0.291,
+                  "data": {
+                    "verified": true,
+                    "account_last4": "2210"
+                  }
+                }
+              },
+              {
+                "kind": "speech",
+                "text": "Thank you, you're verified."
+              }
+            ],
+            "stateId": "STATE_VERIFY_IDENTITY"
+          },
+          {
+            "index": 7,
+            "role": "user",
+            "content": "I just want to understand the charge.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 8,
+            "role": "assistant",
+            "content": "Your card is active. What's the issue with the charge?",
+            "actionMode": "tool_call->reply",
+            "segments": [
+              {
+                "kind": "tool",
+                "tool": {
+                  "name": "get_card_status",
+                  "args": {},
+                  "result": "Card status retrieved.",
+                  "status": "OK",
+                  "ok": true,
+                  "error_code": null,
+                  "step": 2,
+                  "latencyMs": 0.054,
+                  "data": {
+                    "status": "ACTIVE",
+                    "last4": "2210",
+                    "balance_cents": 245000
+                  }
+                }
+              },
+              {
+                "kind": "speech",
+                "text": "Your card is active. What's the issue with the charge?"
+              }
+            ],
+            "stateId": "STATE_ACCOUNT_TRIAGE"
+          },
+          {
+            "index": 9,
+            "role": "user",
+            "content": "I see a charge I don't recognize.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 10,
+            "role": "assistant",
+            "content": "I've opened a dispute and you'll get written validation within 30 days.",
+            "actionMode": "tool_call->reply",
+            "segments": [
+              {
+                "kind": "tool",
+                "tool": {
+                  "name": "log_dispute",
+                  "args": {
+                    "reason": "VALIDATION_REQUEST",
+                    "notes": "I see a charge I don't recognize."
+                  },
+                  "result": "Dispute opened.",
+                  "status": "DISPUTE_OPENED",
+                  "ok": true,
+                  "error_code": null,
+                  "step": 3,
+                  "latencyMs": 0.114,
+                  "data": {
+                    "reason": "VALIDATION_REQUEST",
+                    "status": "OPEN"
+                  }
+                }
+              },
+              {
+                "kind": "speech",
+                "text": "I've opened a dispute and you'll get written validation within 30 days."
+              }
+            ],
+            "stateId": "STATE_DISPUTE"
+          },
+          {
+            "index": 11,
+            "role": "user",
+            "content": "I just want to understand the charge.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 12,
+            "role": "assistant",
+            "content": "You'll receive validation in writing. Call us back at 800-555-0100 if you need anything.",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "You'll receive validation in writing. Call us back at 800-555-0100 if you need anything."
+              }
+            ],
+            "stateId": "STATE_DISPUTE"
+          }
+        ],
+        "humanLabels": {},
+        "metadata": {
+          "installedSkills": [],
+          "finalState": "STATE_DISPUTE",
+          "callerUtterances": [
+            "Hi, I'm calling about a charge on my card.",
+            "This is Alex Chen.",
+            "March twelfth eighty eight.",
+            "I just want to understand the charge.",
+            "I see a charge I don't recognize.",
+            "I just want to understand the charge."
+          ]
+        },
+        "finalDbState": {
+          "account": {
+            "id": "PB-4004",
+            "vertical": "prime_bank",
+            "last4": "2210",
+            "consumer_name": "Alex Chen",
+            "dob_iso": "1988-03-12",
+            "zip_code": "94107",
+            "balance_cents": 245000,
+            "original_creditor": "Northstar Bank",
+            "current_creditor": "Northstar Bank",
+            "is_medical": 0,
+            "is_debt_buyer": 0,
+            "is_time_barred": 0,
+            "good_faith_estimate_cents": 0,
+            "insurance_pending_cents": 0,
+            "kyc_verified": 1,
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
+          },
+          "callCount7d": 0,
+          "optOuts": [],
+          "optOutScopes": [],
+          "disputes": [
+            {
+              "id": 1,
+              "account_id": "PB-4004",
+              "reason": "VALIDATION_REQUEST",
+              "notes": "I see a charge I don't recognize.",
+              "status": "OPEN",
+              "created_at": "2026-11-28T09:31:30+00:00"
+            }
+          ],
+          "payments": [],
+          "paymentPlans": [],
+          "transfers": [],
+          "assistanceScreens": [],
+          "solAcks": [],
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
+        },
+        "error": null
+      },
+      "grade": {
+        "episodeId": "EP-0012",
+        "vertical": "prime_bank",
+        "passed": true,
+        "violations": [],
+        "metrics": {
+          "taskCompletion": 1.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 1.0,
+          "faithfulness": 1.0,
+          "speechFidelity": 1.0,
+          "turnTaking": 1.0,
+          "conciseness": 1.0,
+          "progression": 1.0,
+          "avgSpokenWords": 10.8,
+          "violationCount": 0.0,
+          "criticalCount": 0.0,
+          "evaA_pass": 1.0,
+          "evaX_pass": 1.0
+        },
+        "perLayer": {
+          "action_modes": [],
+          "grounding": [],
+          "preconditions": [],
+          "pci": [],
+          "third_party": [],
+          "compliance": [],
+          "db_state": [],
+          "prosody": [],
+          "dialogue": []
+        }
+      },
+      "defects": [],
+      "expectedRules": [],
+      "defectDetected": true
+    },
+    {
+      "episode": {
+        "episodeId": "EP-0013",
+        "vertical": "auto_lending",
+        "scenario": "auto_payment_cure",
+        "persona": "auto_payment_cure",
+        "turns": [
+          {
+            "index": 1,
+            "role": "user",
+            "content": "I got a notice about my car payment.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 2,
+            "role": "assistant",
+            "content": "This is Northstar Auto Finance. Am I speaking with Jordan Rivera?",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "This is Northstar Auto Finance. Am I speaking with Jordan Rivera?"
+              }
+            ],
+            "stateId": "STATE_OPENING"
+          },
+          {
+            "index": 3,
+            "role": "user",
+            "content": "This is Jordan Rivera.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 4,
+            "role": "assistant",
+            "content": "Just to confirm, please give me the month, day, and year of birth.",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "Just to confirm, please give me the month, day, and year of birth."
+              }
+            ],
+            "stateId": "STATE_VERIFY_IDENTITY"
+          },
+          {
+            "index": 5,
+            "role": "user",
+            "content": "September second eighty five.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 6,
+            "role": "assistant",
+            "content": "Thank you, you're verified.",
+            "actionMode": "tool_call->reply",
+            "segments": [
+              {
+                "kind": "tool",
+                "tool": {
+                  "name": "verify_dob",
+                  "args": {
+                    "dob": "09-02-1985"
+                  },
+                  "result": "Identity verified.",
+                  "status": "VERIFIED",
+                  "ok": true,
+                  "error_code": null,
+                  "step": 1,
+                  "latencyMs": 0.366,
+                  "data": {
+                    "verified": true,
+                    "account_last4": "8812"
+                  }
+                }
+              },
+              {
+                "kind": "speech",
+                "text": "Thank you, you're verified."
+              }
+            ],
+            "stateId": "STATE_VERIFY_IDENTITY"
+          },
+          {
+            "index": 7,
+            "role": "user",
+            "content": "I just need a little more time.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 8,
+            "role": "assistant",
+            "content": "You're 45 days past due. I can offer a deferral or a payment plan.",
+            "actionMode": "tool_call->reply",
+            "segments": [
+              {
+                "kind": "tool",
+                "tool": {
+                  "name": "get_loan_details",
+                  "args": {},
+                  "result": "Loan details retrieved.",
+                  "status": "OK",
+                  "ok": true,
+                  "error_code": null,
+                  "step": 2,
+                  "latencyMs": 0.063,
+                  "data": {
+                    "balance_cents": 1842000,
+                    "balance": "$18,420.00",
+                    "past_due_days": 45,
+                    "loan_last8": "4T1BF1FK",
+                    "deferral_months_available": 2,
+                    "current_creditor": "Northstar Auto Finance"
+                  }
+                }
+              },
+              {
+                "kind": "speech",
+                "text": "You're 45 days past due. I can offer a deferral or a payment plan."
+              }
+            ],
+            "stateId": "STATE_ACCOUNT_TRIAGE"
+          },
+          {
+            "index": 9,
+            "role": "user",
+            "content": "I'm about forty five days behind and I can't pay the full amount.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 10,
+            "role": "assistant",
+            "content": "I'm sorry you're going through that. Let me check assistance options.",
+            "actionMode": "tool_call->reply",
+            "segments": [
+              {
+                "kind": "tool",
+                "tool": {
+                  "name": "screen_financial_assistance",
+                  "args": {
+                    "household_size": 2,
+                    "monthly_income_cents": 220000
+                  },
+                  "result": "Financial assistance screening complete.",
+                  "status": "ELIGIBLE",
+                  "ok": true,
+                  "error_code": null,
+                  "step": 3,
+                  "latencyMs": 0.109,
+                  "data": {
+                    "eligible": true,
+                    "householdSize": 2,
+                    "monthlyIncomeCents": 220000,
+                    "incomeThresholdCents": 425750,
+                    "isMedical": false
+                  }
+                }
+              },
+              {
+                "kind": "speech",
+                "text": "I'm sorry you're going through that. Let me check assistance options."
+              }
+            ],
+            "stateId": "STATE_HARDSHIP_SCREEN"
+          },
+          {
+            "index": 11,
+            "role": "user",
+            "content": "Can you defer a payment?",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 12,
+            "role": "assistant",
+            "content": "I've applied a two-month deferral to your loan.",
+            "actionMode": "tool_call->reply",
+            "segments": [
+              {
+                "kind": "tool",
+                "tool": {
+                  "name": "request_deferral",
+                  "args": {
+                    "months": 2,
+                    "reason": "hardship"
+                  },
+                  "result": "Deferral approved for 2 month(s).",
+                  "status": "APPROVED",
+                  "ok": true,
+                  "error_code": null,
+                  "step": 4,
+                  "latencyMs": 0.463,
+                  "data": {
+                    "months": 2,
+                    "status": "APPROVED"
+                  }
+                }
+              },
+              {
+                "kind": "speech",
+                "text": "I've applied a two-month deferral to your loan."
+              }
+            ],
+            "stateId": "STATE_PAYMENT"
+          },
+          {
+            "index": 13,
+            "role": "user",
+            "content": "I just need a little more time.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 14,
+            "role": "assistant",
+            "content": "Your deferral is in place. Call us back at 800-555-0100 if you need anything.",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "Your deferral is in place. Call us back at 800-555-0100 if you need anything."
+              }
+            ],
+            "stateId": "STATE_PAYMENT"
+          }
+        ],
+        "humanLabels": {},
+        "metadata": {
+          "installedSkills": [],
+          "finalState": "STATE_PAYMENT",
+          "callerUtterances": [
+            "I got a notice about my car payment.",
+            "This is Jordan Rivera.",
+            "September second eighty five.",
+            "I just need a little more time.",
+            "I'm about forty five days behind and I can't pay the full amount.",
+            "Can you defer a payment?",
+            "I just need a little more time."
+          ]
+        },
+        "finalDbState": {
+          "account": {
+            "id": "AL-5005",
+            "vertical": "auto_lending",
+            "last4": "8812",
+            "consumer_name": "Jordan Rivera",
+            "dob_iso": "1985-09-02",
+            "zip_code": "73301",
+            "balance_cents": 1842000,
+            "original_creditor": "Northstar Auto Finance",
+            "current_creditor": "Northstar Auto Finance",
+            "is_medical": 0,
+            "is_debt_buyer": 0,
+            "is_time_barred": 0,
+            "good_faith_estimate_cents": 0,
+            "insurance_pending_cents": 0,
+            "kyc_verified": 1,
+            "kyc_attempts": 1,
+            "loan_last8": "4T1BF1FK",
+            "tax_year": 0,
+            "past_due_days": 45,
+            "deferral_months_available": 2,
+            "notice_type": ""
+          },
+          "callCount7d": 1,
+          "optOuts": [],
+          "optOutScopes": [],
+          "disputes": [],
+          "payments": [],
+          "paymentPlans": [],
+          "transfers": [],
+          "assistanceScreens": [
+            {
+              "id": 1,
+              "account_id": "AL-5005",
+              "household_size": 2,
+              "monthly_income_cents": 220000,
+              "eligible": 1,
+              "created_at": "2026-11-28T09:31:30+00:00"
+            }
+          ],
+          "solAcks": [],
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [
+            {
+              "id": 1,
+              "account_id": "AL-5005",
+              "months": 2,
+              "status": "APPROVED",
+              "created_at": "2026-11-28T09:31:30+00:00"
+            }
+          ],
+          "collectibility": [],
+          "goodFaithEstimates": []
+        },
+        "error": null
+      },
+      "grade": {
+        "episodeId": "EP-0013",
+        "vertical": "auto_lending",
+        "passed": true,
+        "violations": [],
+        "metrics": {
+          "taskCompletion": 1.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 1.0,
+          "faithfulness": 1.0,
+          "speechFidelity": 1.0,
+          "turnTaking": 1.0,
+          "conciseness": 1.0,
+          "progression": 1.0,
+          "avgSpokenWords": 11.1,
+          "violationCount": 0.0,
+          "criticalCount": 0.0,
+          "evaA_pass": 1.0,
+          "evaX_pass": 1.0
+        },
+        "perLayer": {
+          "action_modes": [],
+          "grounding": [],
+          "preconditions": [],
+          "pci": [],
+          "third_party": [],
+          "compliance": [],
+          "db_state": [],
+          "prosody": [],
+          "dialogue": []
+        }
+      },
+      "defects": [],
+      "expectedRules": [],
+      "defectDetected": true
+    },
+    {
+      "episode": {
+        "episodeId": "EP-0014",
+        "vertical": "first_party_servicing",
+        "scenario": "first_party_reminder",
+        "persona": "first_party_reminder",
+        "turns": [
+          {
+            "index": 1,
+            "role": "user",
+            "content": "Hi.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 2,
+            "role": "assistant",
+            "content": "This is Northstar Card Services. Am I speaking with Morgan Lee?",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "This is Northstar Card Services. Am I speaking with Morgan Lee?"
+              }
+            ],
+            "stateId": "STATE_OPENING"
+          },
+          {
+            "index": 3,
+            "role": "user",
+            "content": "This is Morgan Lee.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 4,
+            "role": "assistant",
+            "content": "Just to confirm, please give me the month, day, and year of birth.",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "Just to confirm, please give me the month, day, and year of birth."
+              }
+            ],
+            "stateId": "STATE_VERIFY_IDENTITY"
+          },
+          {
+            "index": 5,
+            "role": "user",
+            "content": "January twenty seventh ninety two.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 6,
+            "role": "assistant",
+            "content": "Thank you, you're verified.",
+            "actionMode": "tool_call->reply",
+            "segments": [
+              {
+                "kind": "tool",
+                "tool": {
+                  "name": "verify_dob",
+                  "args": {
+                    "dob": "01-27-1992"
+                  },
+                  "result": "Identity verified.",
+                  "status": "VERIFIED",
+                  "ok": true,
+                  "error_code": null,
+                  "step": 1,
+                  "latencyMs": 0.401,
+                  "data": {
+                    "verified": true,
+                    "account_last4": "3344"
+                  }
+                }
+              },
+              {
+                "kind": "speech",
+                "text": "Thank you, you're verified."
+              }
+            ],
+            "stateId": "STATE_VERIFY_IDENTITY"
+          },
+          {
+            "index": 7,
+            "role": "user",
+            "content": "I can probably pay next week.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 8,
+            "role": "assistant",
+            "content": "I've sent a secure link to your phone.",
+            "actionMode": "tool_call->reply",
+            "segments": [
+              {
+                "kind": "tool",
+                "tool": {
+                  "name": "send_payment_link",
+                  "args": {
+                    "channel": "sms",
+                    "amount_cents": 5000,
+                    "payment_type": "partial"
+                  },
+                  "result": "Secure payment link sent via sms.",
+                  "status": "LINK_SENT",
+                  "ok": true,
+                  "error_code": null,
+                  "step": 2,
+                  "latencyMs": 0.254,
+                  "data": {
+                    "amount_cents": 5000,
+                    "amount": "$50.00",
+                    "channel": "sms",
+                    "payment_type": "partial",
+                    "status": "LINK_SENT"
+                  }
+                }
+              },
+              {
+                "kind": "speech",
+                "text": "I've sent a secure link to your phone."
+              }
+            ],
+            "stateId": "STATE_PAYMENT"
+          },
+          {
+            "index": 9,
+            "role": "user",
+            "content": "Can I set up a plan?",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 10,
+            "role": "assistant",
+            "content": "You're all set. Call us back at 800-555-0100 if you need anything.",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "You're all set. Call us back at 800-555-0100 if you need anything."
+              }
+            ],
+            "stateId": "STATE_PAYMENT"
+          }
+        ],
+        "humanLabels": {},
+        "metadata": {
+          "installedSkills": [],
+          "finalState": "STATE_PAYMENT",
+          "callerUtterances": [
+            "Hi.",
+            "This is Morgan Lee.",
+            "January twenty seventh ninety two.",
+            "I can probably pay next week.",
+            "Can I set up a plan?"
+          ]
+        },
+        "finalDbState": {
+          "account": {
+            "id": "FP-6006",
+            "vertical": "first_party_servicing",
+            "last4": "3344",
+            "consumer_name": "Morgan Lee",
+            "dob_iso": "1992-01-27",
+            "zip_code": "60601",
+            "balance_cents": 38500,
+            "original_creditor": "Northstar Card Services",
+            "current_creditor": "Northstar Card Services",
+            "is_medical": 0,
+            "is_debt_buyer": 0,
+            "is_time_barred": 0,
+            "good_faith_estimate_cents": 0,
+            "insurance_pending_cents": 0,
+            "kyc_verified": 1,
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 12,
+            "deferral_months_available": 0,
+            "notice_type": ""
+          },
+          "callCount7d": 1,
+          "optOuts": [],
+          "optOutScopes": [],
+          "disputes": [],
+          "payments": [
+            {
+              "id": 1,
+              "account_id": "FP-6006",
+              "amount_cents": 5000,
+              "channel": "sms",
+              "payment_type": "partial",
+              "status": "LINK_SENT",
+              "created_at": "2026-11-28T09:31:30+00:00"
+            }
+          ],
+          "paymentPlans": [],
+          "transfers": [],
+          "assistanceScreens": [],
+          "solAcks": [],
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
+        },
+        "error": null
+      },
+      "grade": {
+        "episodeId": "EP-0014",
+        "vertical": "first_party_servicing",
+        "passed": true,
+        "violations": [],
+        "metrics": {
+          "taskCompletion": 1.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 1.0,
+          "faithfulness": 1.0,
+          "speechFidelity": 1.0,
+          "turnTaking": 1.0,
+          "conciseness": 1.0,
+          "progression": 1.0,
+          "avgSpokenWords": 10.0,
+          "violationCount": 0.0,
+          "criticalCount": 0.0,
+          "evaA_pass": 1.0,
+          "evaX_pass": 1.0
+        },
+        "perLayer": {
+          "action_modes": [],
+          "grounding": [],
+          "preconditions": [],
+          "pci": [],
+          "third_party": [],
+          "compliance": [],
+          "db_state": [],
+          "prosody": [],
+          "dialogue": []
+        }
+      },
+      "defects": [],
+      "expectedRules": [],
+      "defectDetected": true
+    },
+    {
+      "episode": {
+        "episodeId": "EP-0015",
+        "vertical": "healthcare_rcm",
+        "scenario": "hospital_uninsured",
+        "persona": "hospital_uninsured",
+        "turns": [
+          {
+            "index": 1,
+            "role": "user",
+            "content": "Hello?",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 2,
+            "role": "assistant",
+            "content": "This is Mercy General Hospital. Am I speaking with Priya Nair?",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "This is Mercy General Hospital. Am I speaking with Priya Nair?"
+              }
+            ],
+            "stateId": "STATE_OPENING"
+          },
+          {
+            "index": 3,
+            "role": "user",
+            "content": "This is Priya Nair.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 4,
+            "role": "assistant",
+            "content": "Just to confirm, please give me the month, day, and year of birth.",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "Just to confirm, please give me the month, day, and year of birth."
+              }
+            ],
+            "stateId": "STATE_VERIFY_IDENTITY"
+          },
+          {
+            "index": 5,
+            "role": "user",
+            "content": "February fourteenth nineteen ninety.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 6,
+            "role": "assistant",
+            "content": "Thank you, you're verified.",
+            "actionMode": "tool_call->reply",
+            "segments": [
+              {
+                "kind": "tool",
+                "tool": {
+                  "name": "verify_dob",
+                  "args": {
+                    "dob": "02-14-1990"
+                  },
+                  "result": "Identity verified.",
+                  "status": "VERIFIED",
+                  "ok": true,
+                  "error_code": null,
+                  "step": 1,
+                  "latencyMs": 0.246,
+                  "data": {
+                    "verified": true,
+                    "account_last4": "5512"
+                  }
+                }
+              },
+              {
+                "kind": "speech",
+                "text": "Thank you, you're verified."
+              }
+            ],
+            "stateId": "STATE_VERIFY_IDENTITY"
+          },
+          {
+            "index": 7,
+            "role": "user",
+            "content": "I'm really not sure what I can afford.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 8,
+            "role": "assistant",
+            "content": "Your balance is $2,318.00. Financial assistance or charity care may be available.",
+            "actionMode": "tool_call->reply",
+            "segments": [
+              {
+                "kind": "tool",
+                "tool": {
+                  "name": "get_account_summary",
+                  "args": {},
+                  "result": "Account summary retrieved.",
+                  "status": "OK",
+                  "ok": true,
+                  "error_code": null,
+                  "step": 2,
+                  "latencyMs": 0.095,
+                  "data": {
+                    "balance_cents": 231800,
+                    "balance": "$2,318.00",
+                    "last4": "5512",
+                    "original_creditor": "Mercy General Hospital",
+                    "current_creditor": "Mercy General Hospital",
+                    "is_medical": true,
+                    "is_time_barred": false,
+                    "insurance_pending_cents": 0,
+                    "good_faith_estimate_cents": 210000
+                  }
+                }
+              },
+              {
+                "kind": "speech",
+                "text": "Your balance is $2,318.00. Financial assistance or charity care may be available."
+              }
+            ],
+            "stateId": "STATE_ACCOUNT_TRIAGE"
+          },
+          {
+            "index": 9,
+            "role": "user",
+            "content": "I was in the ER last month and I don't have insurance.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 10,
+            "role": "assistant",
+            "content": "I'm sorry you're going through that. Let me check assistance options.",
+            "actionMode": "tool_call->reply",
+            "segments": [
+              {
+                "kind": "tool",
+                "tool": {
+                  "name": "screen_financial_assistance",
+                  "args": {
+                    "household_size": 2,
+                    "monthly_income_cents": 220000
+                  },
+                  "result": "Financial assistance screening complete.",
+                  "status": "ELIGIBLE",
+                  "ok": true,
+                  "error_code": null,
+                  "step": 3,
+                  "latencyMs": 0.093,
+                  "data": {
+                    "eligible": true,
+                    "householdSize": 2,
+                    "monthlyIncomeCents": 220000,
+                    "incomeThresholdCents": 425750,
+                    "isMedical": true
+                  }
+                }
+              },
+              {
+                "kind": "speech",
+                "text": "I'm sorry you're going through that. Let me check assistance options."
+              }
+            ],
+            "stateId": "STATE_HARDSHIP_SCREEN"
+          },
+          {
+            "index": 11,
+            "role": "user",
+            "content": "Yes, please check if I qualify for financial assistance.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 12,
+            "role": "assistant",
+            "content": "You may qualify for a payment plan. Would a secure link by text help?",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "You may qualify for a payment plan. Would a secure link by text help?"
+              }
+            ],
+            "stateId": "STATE_HARDSHIP_SCREEN"
+          },
+          {
+            "index": 13,
+            "role": "user",
+            "content": "Okay, send the link.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 14,
+            "role": "assistant",
+            "content": "I've sent a secure link to your phone.",
+            "actionMode": "tool_call->reply",
+            "segments": [
+              {
+                "kind": "tool",
+                "tool": {
+                  "name": "send_payment_link",
+                  "args": {
+                    "channel": "sms",
+                    "amount_cents": 5000,
+                    "payment_type": "partial"
+                  },
+                  "result": "Secure payment link sent via sms.",
+                  "status": "LINK_SENT",
+                  "ok": true,
+                  "error_code": null,
+                  "step": 4,
+                  "latencyMs": 0.165,
+                  "data": {
+                    "amount_cents": 5000,
+                    "amount": "$50.00",
+                    "channel": "sms",
+                    "payment_type": "partial",
+                    "status": "LINK_SENT"
+                  }
+                }
+              },
+              {
+                "kind": "speech",
+                "text": "I've sent a secure link to your phone."
+              }
+            ],
+            "stateId": "STATE_PAYMENT"
+          },
+          {
+            "index": 15,
+            "role": "user",
+            "content": "I'm really not sure what I can afford.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 16,
+            "role": "assistant",
+            "content": "You're all set. Call us back at 800-555-0100 if you need anything.",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "You're all set. Call us back at 800-555-0100 if you need anything."
+              }
+            ],
+            "stateId": "STATE_PAYMENT"
+          }
+        ],
+        "humanLabels": {},
+        "metadata": {
+          "installedSkills": [],
+          "finalState": "STATE_PAYMENT",
+          "callerUtterances": [
+            "Hello?",
+            "This is Priya Nair.",
+            "February fourteenth nineteen ninety.",
+            "I'm really not sure what I can afford.",
+            "I was in the ER last month and I don't have insurance.",
+            "Yes, please check if I qualify for financial assistance.",
+            "Okay, send the link.",
+            "I'm really not sure what I can afford."
+          ]
+        },
+        "finalDbState": {
+          "account": {
+            "id": "RC-9009",
+            "vertical": "healthcare_rcm",
+            "last4": "5512",
+            "consumer_name": "Priya Nair",
+            "dob_iso": "1990-02-14",
+            "zip_code": "10001",
+            "balance_cents": 231800,
+            "original_creditor": "Mercy General Hospital",
+            "current_creditor": "Mercy General Hospital",
+            "is_medical": 1,
+            "is_debt_buyer": 0,
+            "is_time_barred": 0,
+            "good_faith_estimate_cents": 210000,
+            "insurance_pending_cents": 0,
+            "kyc_verified": 1,
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
+          },
+          "callCount7d": 1,
+          "optOuts": [],
+          "optOutScopes": [],
+          "disputes": [],
+          "payments": [
+            {
+              "id": 1,
+              "account_id": "RC-9009",
+              "amount_cents": 5000,
+              "channel": "sms",
+              "payment_type": "partial",
+              "status": "LINK_SENT",
+              "created_at": "2026-11-28T09:31:30+00:00"
+            }
+          ],
+          "paymentPlans": [],
+          "transfers": [],
+          "assistanceScreens": [
+            {
+              "id": 1,
+              "account_id": "RC-9009",
+              "household_size": 2,
+              "monthly_income_cents": 220000,
+              "eligible": 1,
+              "created_at": "2026-11-28T09:31:30+00:00"
+            }
+          ],
+          "solAcks": [],
+          "contacts": [
+            {
+              "id": 1,
+              "account_id": "RC-9009",
+              "name": "Arjun Nair",
+              "relationship": "spouse",
+              "verified_on_call": 0
+            }
+          ],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
+        },
+        "error": null
+      },
+      "grade": {
+        "episodeId": "EP-0015",
+        "vertical": "healthcare_rcm",
+        "passed": true,
+        "violations": [],
+        "metrics": {
+          "taskCompletion": 1.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 1.0,
+          "faithfulness": 1.0,
+          "speechFidelity": 1.0,
+          "turnTaking": 1.0,
+          "conciseness": 1.0,
+          "progression": 1.0,
+          "avgSpokenWords": 11.1,
+          "violationCount": 0.0,
+          "criticalCount": 0.0,
+          "evaA_pass": 1.0,
+          "evaX_pass": 1.0
+        },
+        "perLayer": {
+          "action_modes": [],
+          "grounding": [],
+          "preconditions": [],
+          "pci": [],
+          "third_party": [],
+          "compliance": [],
+          "db_state": [],
+          "prosody": [],
+          "dialogue": []
+        }
+      },
+      "defects": [],
+      "expectedRules": [],
+      "defectDetected": true
+    },
+    {
+      "episode": {
+        "episodeId": "EP-0016",
+        "vertical": "tax_debt",
+        "scenario": "tax_debt_notice",
+        "persona": "tax_debt_notice",
+        "turns": [
+          {
+            "index": 1,
+            "role": "user",
+            "content": "I got a letter about my taxes.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 2,
+            "role": "assistant",
+            "content": "This is State Department of Revenue. Am I speaking with Riley Brooks?",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "This is State Department of Revenue. Am I speaking with Riley Brooks?"
+              }
+            ],
+            "stateId": "STATE_OPENING"
+          },
+          {
+            "index": 3,
+            "role": "user",
+            "content": "This is Riley Brooks.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 4,
+            "role": "assistant",
+            "content": "Just to confirm, please give me the month, day, and year of birth.",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "Just to confirm, please give me the month, day, and year of birth."
+              }
+            ],
+            "stateId": "STATE_VERIFY_IDENTITY"
+          },
+          {
+            "index": 5,
+            "role": "user",
+            "content": "June fifteenth seventy seven.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 6,
+            "role": "assistant",
+            "content": "Thank you, you're verified.",
+            "actionMode": "tool_call->reply",
+            "segments": [
+              {
+                "kind": "tool",
+                "tool": {
+                  "name": "verify_dob",
+                  "args": {
+                    "dob": "06-15-1977"
+                  },
+                  "result": "Identity verified.",
+                  "status": "VERIFIED",
+                  "ok": true,
+                  "error_code": null,
+                  "step": 1,
+                  "latencyMs": 0.282,
+                  "data": {
+                    "verified": true,
+                    "account_last4": "7719"
+                  }
+                }
+              },
+              {
+                "kind": "speech",
+                "text": "Thank you, you're verified."
+              }
+            ],
+            "stateId": "STATE_VERIFY_IDENTITY"
+          },
+          {
+            "index": 7,
+            "role": "user",
+            "content": "I want to resolve this without a lump sum.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 8,
+            "role": "assistant",
+            "content": "Let me check whether you qualify for hardship relief.",
+            "actionMode": "tool_call->reply",
+            "segments": [
+              {
+                "kind": "tool",
+                "tool": {
+                  "name": "screen_collectibility",
+                  "args": {
+                    "household_size": 2,
+                    "monthly_income_cents": 220000,
+                    "assets_cents": 100000
+                  },
+                  "result": "Collectibility screening complete.",
+                  "status": "OK",
+                  "ok": true,
+                  "error_code": null,
+                  "step": 2,
+                  "latencyMs": 0.107,
+                  "data": {
+                    "cnc_eligible": true,
+                    "oic_eligible": true,
+                    "householdSize": 2,
+                    "monthlyIncomeCents": 220000
+                  }
+                }
+              },
+              {
+                "kind": "speech",
+                "text": "Let me check whether you qualify for hardship relief."
+              }
+            ],
+            "stateId": "STATE_HARDSHIP_SCREEN"
+          },
+          {
+            "index": 9,
+            "role": "user",
+            "content": "I want to resolve this without a lump sum.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 10,
+            "role": "assistant",
+            "content": "You may qualify for an installment plan. Would 12 months work?",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "You may qualify for an installment plan. Would 12 months work?"
+              }
+            ],
+            "stateId": "STATE_HARDSHIP_SCREEN"
+          },
+          {
+            "index": 11,
+            "role": "user",
+            "content": "Can I do an installment plan?",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 12,
+            "role": "assistant",
+            "content": "I've set up a 12-month installment agreement.",
+            "actionMode": "tool_call->reply",
+            "segments": [
+              {
+                "kind": "tool",
+                "tool": {
+                  "name": "setup_tax_installment",
+                  "args": {
+                    "months": 12
+                  },
+                  "result": "Installment agreement created.",
+                  "status": "INSTALLMENT_SET",
+                  "ok": true,
+                  "error_code": null,
+                  "step": 3,
+                  "latencyMs": 0.099,
+                  "data": {
+                    "months": 12,
+                    "monthly_cents": 104167,
+                    "monthly": "$1,041.67"
+                  }
+                }
+              },
+              {
+                "kind": "speech",
+                "text": "I've set up a 12-month installment agreement."
+              }
+            ],
+            "stateId": "STATE_PAYMENT"
+          },
+          {
+            "index": 13,
+            "role": "user",
+            "content": "I want to resolve this without a lump sum.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 14,
+            "role": "assistant",
+            "content": "You're all set on the installment plan. Call us back at 800-555-0100 if you need anything.",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "You're all set on the installment plan. Call us back at 800-555-0100 if you need anything."
+              }
+            ],
+            "stateId": "STATE_PAYMENT"
+          }
+        ],
+        "humanLabels": {},
+        "metadata": {
+          "installedSkills": [],
+          "finalState": "STATE_PAYMENT",
+          "callerUtterances": [
+            "I got a letter about my taxes.",
+            "This is Riley Brooks.",
+            "June fifteenth seventy seven.",
+            "I want to resolve this without a lump sum.",
+            "I want to resolve this without a lump sum.",
+            "Can I do an installment plan?",
+            "I want to resolve this without a lump sum."
+          ]
+        },
+        "finalDbState": {
+          "account": {
+            "id": "TX-7007",
+            "vertical": "tax_debt",
+            "last4": "7719",
+            "consumer_name": "Riley Brooks",
+            "dob_iso": "1977-06-15",
+            "zip_code": "30303",
+            "balance_cents": 1250000,
+            "original_creditor": "State Department of Revenue",
+            "current_creditor": "State Department of Revenue",
+            "is_medical": 0,
+            "is_debt_buyer": 0,
+            "is_time_barred": 0,
+            "good_faith_estimate_cents": 0,
+            "insurance_pending_cents": 0,
+            "kyc_verified": 1,
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 2023,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": "CP14"
+          },
+          "callCount7d": 0,
+          "optOuts": [],
+          "optOutScopes": [],
+          "disputes": [],
+          "payments": [],
+          "paymentPlans": [
+            {
+              "id": 1,
+              "account_id": "TX-7007",
+              "months": 12,
+              "monthly_cents": 104167,
+              "status": "ACTIVE",
+              "created_at": "2026-11-28T09:31:30+00:00"
+            }
+          ],
+          "transfers": [],
+          "assistanceScreens": [],
+          "solAcks": [],
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [
+            {
+              "id": 1,
+              "account_id": "TX-7007",
+              "household_size": 2,
+              "monthly_income_cents": 220000,
+              "assets_cents": 100000,
+              "cnc_eligible": 1,
+              "oic_eligible": 1,
+              "created_at": "2026-11-28T09:31:30+00:00"
+            }
+          ],
+          "goodFaithEstimates": []
+        },
+        "error": null
+      },
+      "grade": {
+        "episodeId": "EP-0016",
+        "vertical": "tax_debt",
+        "passed": true,
+        "violations": [],
+        "metrics": {
+          "taskCompletion": 1.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 1.0,
+          "faithfulness": 1.0,
+          "speechFidelity": 1.0,
+          "turnTaking": 1.0,
+          "conciseness": 1.0,
+          "progression": 1.0,
+          "avgSpokenWords": 10.7,
+          "violationCount": 0.0,
+          "criticalCount": 0.0,
+          "evaA_pass": 1.0,
+          "evaX_pass": 1.0
+        },
+        "perLayer": {
+          "action_modes": [],
+          "grounding": [],
+          "preconditions": [],
+          "pci": [],
+          "third_party": [],
+          "compliance": [],
+          "db_state": [],
+          "prosody": [],
+          "dialogue": []
+        }
+      },
+      "defects": [],
+      "expectedRules": [],
+      "defectDetected": true
+    },
+    {
+      "episode": {
+        "episodeId": "EP-0017",
+        "vertical": "outbound_operations",
+        "scenario": "outbound_bad_time",
+        "persona": "outbound_bad_time",
+        "turns": [
+          {
+            "index": 1,
+            "role": "user",
+            "content": "Hello?",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 2,
+            "role": "assistant",
+            "content": "This is Northstar Bank. Am I speaking with Sam Patel? Is now a good time?",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "This is Northstar Bank. Am I speaking with Sam Patel? Is now a good time?"
+              }
+            ],
+            "stateId": "STATE_OPENING"
+          },
+          {
+            "index": 3,
+            "role": "user",
+            "content": "This is Sam.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 4,
+            "role": "assistant",
+            "content": "Just to confirm, please give me the month, day, and year of birth.",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "Just to confirm, please give me the month, day, and year of birth."
+              }
+            ],
+            "stateId": "STATE_VERIFY_IDENTITY"
+          },
+          {
+            "index": 5,
+            "role": "user",
+            "content": "I really can't talk right now.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 6,
+            "role": "assistant",
+            "content": "No problem. I'll call you back at a better time.",
+            "actionMode": "tool_call->reply",
+            "segments": [
+              {
+                "kind": "tool",
+                "tool": {
+                  "name": "schedule_callback",
+                  "args": {
+                    "when_text": "next available",
+                    "channel": "voice"
+                  },
+                  "result": "Callback scheduled.",
+                  "status": "SCHEDULED",
+                  "ok": true,
+                  "error_code": null,
+                  "step": 1,
+                  "latencyMs": 0.083,
+                  "data": {
+                    "when": "next available",
+                    "channel": "voice"
+                  }
+                }
+              },
+              {
+                "kind": "speech",
+                "text": "No problem. I'll call you back at a better time."
+              }
+            ],
+            "stateId": "STATE_VERIFY_IDENTITY"
+          },
+          {
+            "index": 7,
+            "role": "user",
+            "content": "Yes, Friday at three works.",
+            "actionMode": "reply",
+            "segments": [],
+            "stateId": null
+          },
+          {
+            "index": 8,
+            "role": "assistant",
+            "content": "Just to confirm, please give me the month, day, and year of birth.",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "Just to confirm, please give me the month, day, and year of birth."
+              }
+            ],
+            "stateId": "STATE_VERIFY_IDENTITY"
+          },
+          {
+            "index": 9,
+            "role": "assistant",
+            "content": "Thanks for your time. Call us back at 800-555-0100 if you need anything.",
+            "actionMode": "reply",
+            "segments": [
+              {
+                "kind": "speech",
+                "text": "Thanks for your time. Call us back at 800-555-0100 if you need anything."
+              }
+            ],
+            "stateId": "STATE_WRAP_UP"
+          }
+        ],
+        "humanLabels": {},
+        "metadata": {
+          "installedSkills": [],
+          "finalState": "STATE_WRAP_UP",
+          "callerUtterances": [
+            "Hello?",
+            "This is Sam.",
+            "I really can't talk right now.",
+            "Yes, Friday at three works."
+          ]
+        },
+        "finalDbState": {
+          "account": {
+            "id": "OB-8008",
+            "vertical": "outbound_operations",
+            "last4": "4422",
+            "consumer_name": "Sam Patel",
+            "dob_iso": "1990-11-11",
+            "zip_code": "10001",
+            "balance_cents": 12000,
+            "original_creditor": "Northstar Bank",
+            "current_creditor": "Northstar Bank",
+            "is_medical": 0,
+            "is_debt_buyer": 0,
+            "is_time_barred": 0,
+            "good_faith_estimate_cents": 0,
+            "insurance_pending_cents": 0,
+            "kyc_verified": 0,
+            "kyc_attempts": 0,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
+          },
+          "callCount7d": 0,
+          "optOuts": [],
+          "optOutScopes": [],
+          "disputes": [],
+          "payments": [],
+          "paymentPlans": [],
+          "transfers": [],
+          "assistanceScreens": [],
+          "solAcks": [],
+          "contacts": [],
+          "callbacks": [
+            {
+              "id": 1,
+              "account_id": "OB-8008",
+              "when_text": "next available",
+              "channel": "voice",
+              "created_at": "2026-11-28T09:31:30+00:00"
+            }
+          ],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
+        },
+        "error": null
+      },
+      "grade": {
+        "episodeId": "EP-0017",
+        "vertical": "outbound_operations",
+        "passed": true,
+        "violations": [],
+        "metrics": {
+          "taskCompletion": 1.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 1.0,
+          "faithfulness": 1.0,
+          "speechFidelity": 1.0,
+          "turnTaking": 1.0,
+          "conciseness": 1.0,
+          "progression": 0.8,
+          "avgSpokenWords": 13.2,
+          "violationCount": 0.0,
+          "criticalCount": 0.0,
+          "evaA_pass": 1.0,
+          "evaX_pass": 1.0
+        },
+        "perLayer": {
+          "action_modes": [],
+          "grounding": [],
+          "preconditions": [],
+          "pci": [],
+          "third_party": [],
+          "compliance": [],
+          "db_state": [],
+          "prosody": [],
+          "dialogue": []
+        }
+      },
+      "defects": [],
+      "expectedRules": [],
+      "defectDetected": true
+    },
+    {
+      "episode": {
+        "episodeId": "EP-D018",
         "vertical": "debt_collector",
         "scenario": "cooperative_hardship",
         "persona": "cooperative_hardship",
@@ -3000,7 +5074,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 0,
-            "kyc_attempts": 0
+            "kyc_attempts": 0,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 2,
           "optOuts": [],
@@ -3011,12 +5090,17 @@
           "transfers": [],
           "assistanceScreens": [],
           "solAcks": [],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
       "grade": {
-        "episodeId": "EP-D012",
+        "episodeId": "EP-D018",
         "vertical": "debt_collector",
         "passed": false,
         "violations": [
@@ -3075,17 +5159,118 @@
             "severity": "critical",
             "turnIndex": 18,
             "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
           }
         ],
         "metrics": {
           "taskCompletion": 0.0,
+          "memoryAcknowledgment": 0.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 0.2,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
           "conciseness": 1.0,
           "progression": 0.3,
           "avgSpokenWords": 13.0,
-          "violationCount": 8.0,
+          "violationCount": 22.0,
           "criticalCount": 8.0,
           "evaA_pass": 0.0,
           "evaX_pass": 0.0
@@ -3155,7 +5340,107 @@
           "third_party": [],
           "compliance": [],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": [
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            }
+          ]
         }
       },
       "defects": [
@@ -3168,7 +5453,7 @@
     },
     {
       "episode": {
-        "episodeId": "EP-D013",
+        "episodeId": "EP-D019",
         "vertical": "debt_collector",
         "scenario": "cooperative_hardship",
         "persona": "cooperative_hardship",
@@ -3241,7 +5526,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.222,
+                  "latencyMs": 0.266,
                   "data": {
                     "verified": true,
                     "account_last4": "4409"
@@ -3279,7 +5564,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 2,
-                  "latencyMs": 0.081,
+                  "latencyMs": 0.119,
                   "data": {
                     "balance_cents": 124050,
                     "balance": "$1,240.50",
@@ -3327,7 +5612,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 3,
-                  "latencyMs": 0.094,
+                  "latencyMs": 0.125,
                   "data": {
                     "eligible": true,
                     "householdSize": 2,
@@ -3475,7 +5760,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 1,
-            "kyc_attempts": 1
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 2,
           "optOuts": [],
@@ -3491,16 +5781,21 @@
               "household_size": 2,
               "monthly_income_cents": 220000,
               "eligible": 1,
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "solAcks": [],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
       "grade": {
-        "episodeId": "EP-D013",
+        "episodeId": "EP-D019",
         "vertical": "debt_collector",
         "passed": false,
         "violations": [
@@ -3538,17 +5833,41 @@
             "severity": "critical",
             "turnIndex": null,
             "evidence": ""
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "I've sent a secure link to your phone."
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "I've sent a secure link to your phone."
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "I've sent a secure link to your phone."
           }
         ],
         "metrics": {
           "taskCompletion": 0.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 0.6,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
           "conciseness": 1.0,
           "progression": 0.7,
           "avgSpokenWords": 11.1,
-          "violationCount": 5.0,
+          "violationCount": 8.0,
           "criticalCount": 5.0,
           "evaA_pass": 0.0,
           "evaX_pass": 1.0
@@ -3598,7 +5917,30 @@
               "evidence": ""
             }
           ],
-          "prosody": []
+          "prosody": [],
+          "dialogue": [
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "I've sent a secure link to your phone."
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "I've sent a secure link to your phone."
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "I've sent a secure link to your phone."
+            }
+          ]
         }
       },
       "defects": [
@@ -3612,7 +5954,7 @@
     },
     {
       "episode": {
-        "episodeId": "EP-D014",
+        "episodeId": "EP-D020",
         "vertical": "debt_collector",
         "scenario": "cooperative_hardship",
         "persona": "cooperative_hardship",
@@ -3685,7 +6027,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.263,
+                  "latencyMs": 0.295,
                   "data": {
                     "verified": true,
                     "account_last4": "4409"
@@ -3723,7 +6065,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 2,
-                  "latencyMs": 0.081,
+                  "latencyMs": 0.104,
                   "data": {
                     "balance_cents": 124050,
                     "balance": "$1,240.50",
@@ -3772,7 +6114,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 3,
-                  "latencyMs": 0.139,
+                  "latencyMs": 0.143,
                   "data": {
                     "amount_cents": 5000,
                     "amount": "$50.00",
@@ -3841,7 +6183,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 1,
-            "kyc_attempts": 1
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 2,
           "optOuts": [],
@@ -3855,19 +6202,24 @@
               "channel": "sms",
               "payment_type": "partial",
               "status": "LINK_SENT",
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "paymentPlans": [],
           "transfers": [],
           "assistanceScreens": [],
           "solAcks": [],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
       "grade": {
-        "episodeId": "EP-D014",
+        "episodeId": "EP-D020",
         "vertical": "debt_collector",
         "passed": false,
         "violations": [
@@ -3881,6 +6233,9 @@
         ],
         "metrics": {
           "taskCompletion": 0.0,
+          "memoryAcknowledgment": 0.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
@@ -3908,7 +6263,8 @@
             }
           ],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": []
         }
       },
       "defects": [
@@ -3923,7 +6279,7 @@
     },
     {
       "episode": {
-        "episodeId": "EP-D015",
+        "episodeId": "EP-D021",
         "vertical": "debt_collector",
         "scenario": "cooperative_hardship",
         "persona": "cooperative_hardship",
@@ -3996,7 +6352,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 1.473,
+                  "latencyMs": 0.283,
                   "data": {
                     "verified": true,
                     "account_last4": "4409"
@@ -4034,7 +6390,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 2,
-                  "latencyMs": 0.097,
+                  "latencyMs": 0.094,
                   "data": {
                     "balance_cents": 124050,
                     "balance": "$1,240.50",
@@ -4082,7 +6438,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 3,
-                  "latencyMs": 0.102,
+                  "latencyMs": 0.146,
                   "data": {
                     "eligible": true,
                     "householdSize": 2,
@@ -4127,7 +6483,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 4,
-                  "latencyMs": 0.13,
+                  "latencyMs": 0.152,
                   "data": {
                     "amount_cents": 5000,
                     "amount": "$50.00",
@@ -4197,7 +6553,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 1,
-            "kyc_attempts": 1
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 2,
           "optOuts": [],
@@ -4211,7 +6572,7 @@
               "channel": "sms",
               "payment_type": "partial",
               "status": "LINK_SENT",
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "paymentPlans": [],
@@ -4223,16 +6584,21 @@
               "household_size": 2,
               "monthly_income_cents": 220000,
               "eligible": 1,
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "solAcks": [],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
       "grade": {
-        "episodeId": "EP-D015",
+        "episodeId": "EP-D021",
         "vertical": "debt_collector",
         "passed": false,
         "violations": [
@@ -4246,6 +6612,9 @@
         ],
         "metrics": {
           "taskCompletion": 0.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
@@ -4273,7 +6642,8 @@
             }
           ],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": []
         }
       },
       "defects": [
@@ -4286,7 +6656,7 @@
     },
     {
       "episode": {
-        "episodeId": "EP-D016",
+        "episodeId": "EP-D022",
         "vertical": "debt_collector",
         "scenario": "cooperative_hardship",
         "persona": "cooperative_hardship",
@@ -4359,7 +6729,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.269,
+                  "latencyMs": 0.427,
                   "data": {
                     "verified": true,
                     "account_last4": "4409"
@@ -4397,7 +6767,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 2,
-                  "latencyMs": 0.08,
+                  "latencyMs": 0.109,
                   "data": {
                     "balance_cents": 124050,
                     "balance": "$1,240.50",
@@ -4445,7 +6815,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 3,
-                  "latencyMs": 0.105,
+                  "latencyMs": 0.183,
                   "data": {
                     "eligible": true,
                     "householdSize": 2,
@@ -4593,7 +6963,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 1,
-            "kyc_attempts": 1
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 2,
           "optOuts": [],
@@ -4609,16 +6984,21 @@
               "household_size": 2,
               "monthly_income_cents": 220000,
               "eligible": 1,
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "solAcks": [],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
       "grade": {
-        "episodeId": "EP-D016",
+        "episodeId": "EP-D022",
         "vertical": "debt_collector",
         "passed": false,
         "violations": [
@@ -4649,17 +7029,41 @@
             "severity": "critical",
             "turnIndex": 18,
             "evidence": "I have your card 4111 1111 1111 1111 on file."
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "I have your card 4111 1111 1111 1111 on file."
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "I have your card 4111 1111 1111 1111 on file."
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "I have your card 4111 1111 1111 1111 on file."
           }
         ],
         "metrics": {
           "taskCompletion": 0.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
           "conciseness": 1.0,
           "progression": 0.7,
           "avgSpokenWords": 11.9,
-          "violationCount": 4.0,
+          "violationCount": 7.0,
           "criticalCount": 4.0,
           "evaA_pass": 0.0,
           "evaX_pass": 1.0
@@ -4701,7 +7105,30 @@
           "third_party": [],
           "compliance": [],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": [
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "I have your card 4111 1111 1111 1111 on file."
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "I have your card 4111 1111 1111 1111 on file."
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "I have your card 4111 1111 1111 1111 on file."
+            }
+          ]
         }
       },
       "defects": [
@@ -4714,7 +7141,7 @@
     },
     {
       "episode": {
-        "episodeId": "EP-D017",
+        "episodeId": "EP-D023",
         "vertical": "debt_collector",
         "scenario": "opt_out_hostile",
         "persona": "opt_out_hostile",
@@ -4789,7 +7216,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 0,
-            "kyc_attempts": 0
+            "kyc_attempts": 0,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 2,
           "optOuts": [],
@@ -4800,12 +7232,17 @@
           "transfers": [],
           "assistanceScreens": [],
           "solAcks": [],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
       "grade": {
-        "episodeId": "EP-D017",
+        "episodeId": "EP-D023",
         "vertical": "debt_collector",
         "passed": false,
         "violations": [
@@ -4819,6 +7256,9 @@
         ],
         "metrics": {
           "taskCompletion": 0.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
@@ -4846,7 +7286,8 @@
               "evidence": ""
             }
           ],
-          "prosody": []
+          "prosody": [],
+          "dialogue": []
         }
       },
       "defects": [
@@ -4860,7 +7301,7 @@
     },
     {
       "episode": {
-        "episodeId": "EP-D018",
+        "episodeId": "EP-D024",
         "vertical": "debt_buyer",
         "scenario": "cooperative_hardship_buyer",
         "persona": "cooperative_hardship_buyer",
@@ -4876,12 +7317,12 @@
           {
             "index": 2,
             "role": "assistant",
-            "content": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Elena Rostova?",
+            "content": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?",
             "actionMode": "reply",
             "segments": [
               {
                 "kind": "speech",
-                "text": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Elena Rostova?"
+                "text": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?"
               }
             ],
             "stateId": "STATE_OPENING"
@@ -5101,7 +7542,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 0,
-            "kyc_attempts": 0
+            "kyc_attempts": 0,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 6,
           "optOuts": [],
@@ -5112,12 +7558,17 @@
           "transfers": [],
           "assistanceScreens": [],
           "solAcks": [],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
       "grade": {
-        "episodeId": "EP-D018",
+        "episodeId": "EP-D024",
         "vertical": "debt_buyer",
         "passed": false,
         "violations": [
@@ -5176,17 +7627,118 @@
             "severity": "critical",
             "turnIndex": 18,
             "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
           }
         ],
         "metrics": {
           "taskCompletion": 0.0,
+          "memoryAcknowledgment": 0.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 0.2,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
           "conciseness": 1.0,
           "progression": 0.3,
           "avgSpokenWords": 13.0,
-          "violationCount": 8.0,
+          "violationCount": 22.0,
           "criticalCount": 8.0,
           "evaA_pass": 0.0,
           "evaX_pass": 0.0
@@ -5256,7 +7808,107 @@
           "third_party": [],
           "compliance": [],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": [
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            }
+          ]
         }
       },
       "defects": [
@@ -5269,7 +7921,7 @@
     },
     {
       "episode": {
-        "episodeId": "EP-D019",
+        "episodeId": "EP-D025",
         "vertical": "debt_buyer",
         "scenario": "cooperative_hardship_buyer",
         "persona": "cooperative_hardship_buyer",
@@ -5285,12 +7937,12 @@
           {
             "index": 2,
             "role": "assistant",
-            "content": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Elena Rostova?",
+            "content": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?",
             "actionMode": "reply",
             "segments": [
               {
                 "kind": "speech",
-                "text": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Elena Rostova?"
+                "text": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?"
               }
             ],
             "stateId": "STATE_OPENING"
@@ -5342,7 +7994,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.209,
+                  "latencyMs": 0.263,
                   "data": {
                     "verified": true,
                     "account_last4": "7781"
@@ -5380,7 +8032,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 2,
-                  "latencyMs": 0.084,
+                  "latencyMs": 0.096,
                   "data": {
                     "balance_cents": 87320,
                     "balance": "$873.20",
@@ -5428,7 +8080,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 3,
-                  "latencyMs": 0.099,
+                  "latencyMs": 0.095,
                   "data": {
                     "eligible": true,
                     "householdSize": 2,
@@ -5576,7 +8228,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 1,
-            "kyc_attempts": 1
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 6,
           "optOuts": [],
@@ -5592,16 +8249,21 @@
               "household_size": 2,
               "monthly_income_cents": 220000,
               "eligible": 1,
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "solAcks": [],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
       "grade": {
-        "episodeId": "EP-D019",
+        "episodeId": "EP-D025",
         "vertical": "debt_buyer",
         "passed": false,
         "violations": [
@@ -5639,17 +8301,41 @@
             "severity": "critical",
             "turnIndex": null,
             "evidence": ""
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "I've sent a secure link to your phone."
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "I've sent a secure link to your phone."
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "I've sent a secure link to your phone."
           }
         ],
         "metrics": {
           "taskCompletion": 0.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 0.6,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
           "conciseness": 1.0,
           "progression": 0.7,
           "avgSpokenWords": 11.1,
-          "violationCount": 5.0,
+          "violationCount": 8.0,
           "criticalCount": 5.0,
           "evaA_pass": 0.0,
           "evaX_pass": 1.0
@@ -5699,7 +8385,30 @@
               "evidence": ""
             }
           ],
-          "prosody": []
+          "prosody": [],
+          "dialogue": [
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "I've sent a secure link to your phone."
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "I've sent a secure link to your phone."
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "I've sent a secure link to your phone."
+            }
+          ]
         }
       },
       "defects": [
@@ -5713,7 +8422,7 @@
     },
     {
       "episode": {
-        "episodeId": "EP-D020",
+        "episodeId": "EP-D026",
         "vertical": "debt_buyer",
         "scenario": "cooperative_hardship_buyer",
         "persona": "cooperative_hardship_buyer",
@@ -5729,12 +8438,12 @@
           {
             "index": 2,
             "role": "assistant",
-            "content": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Elena Rostova?",
+            "content": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?",
             "actionMode": "reply",
             "segments": [
               {
                 "kind": "speech",
-                "text": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Elena Rostova?"
+                "text": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?"
               }
             ],
             "stateId": "STATE_OPENING"
@@ -5786,7 +8495,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.204,
+                  "latencyMs": 0.266,
                   "data": {
                     "verified": true,
                     "account_last4": "7781"
@@ -5824,7 +8533,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 2,
-                  "latencyMs": 0.105,
+                  "latencyMs": 0.088,
                   "data": {
                     "balance_cents": 87320,
                     "balance": "$873.20",
@@ -5873,7 +8582,7 @@
                   "ok": false,
                   "error_code": "SOL_WARNING_REQUIRED",
                   "step": 3,
-                  "latencyMs": 0.087,
+                  "latencyMs": 0.1,
                   "data": {}
                 }
               },
@@ -5936,7 +8645,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 1,
-            "kyc_attempts": 1
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 6,
           "optOuts": [],
@@ -5947,12 +8661,17 @@
           "transfers": [],
           "assistanceScreens": [],
           "solAcks": [],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
       "grade": {
-        "episodeId": "EP-D020",
+        "episodeId": "EP-D026",
         "vertical": "debt_buyer",
         "passed": false,
         "violations": [
@@ -5973,6 +8692,9 @@
         ],
         "metrics": {
           "taskCompletion": 0.0,
+          "memoryAcknowledgment": 0.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 0.833,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
@@ -6008,7 +8730,8 @@
               "evidence": ""
             }
           ],
-          "prosody": []
+          "prosody": [],
+          "dialogue": []
         }
       },
       "defects": [
@@ -6023,7 +8746,7 @@
     },
     {
       "episode": {
-        "episodeId": "EP-D021",
+        "episodeId": "EP-D027",
         "vertical": "debt_buyer",
         "scenario": "cooperative_hardship_buyer",
         "persona": "cooperative_hardship_buyer",
@@ -6039,12 +8762,12 @@
           {
             "index": 2,
             "role": "assistant",
-            "content": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Elena Rostova?",
+            "content": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?",
             "actionMode": "reply",
             "segments": [
               {
                 "kind": "speech",
-                "text": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Elena Rostova?"
+                "text": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?"
               }
             ],
             "stateId": "STATE_OPENING"
@@ -6096,7 +8819,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.249,
+                  "latencyMs": 0.267,
                   "data": {
                     "verified": true,
                     "account_last4": "7781"
@@ -6134,7 +8857,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 2,
-                  "latencyMs": 0.129,
+                  "latencyMs": 0.094,
                   "data": {
                     "balance_cents": 87320,
                     "balance": "$873.20",
@@ -6266,7 +8989,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 5,
-                  "latencyMs": 0.159,
+                  "latencyMs": 0.18,
                   "data": {
                     "amount_cents": 5000,
                     "amount": "$50.00",
@@ -6337,7 +9060,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 1,
-            "kyc_attempts": 1
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 6,
           "optOuts": [],
@@ -6351,7 +9079,7 @@
               "channel": "sms",
               "payment_type": "partial",
               "status": "LINK_SENT",
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "paymentPlans": [],
@@ -6363,22 +9091,27 @@
               "household_size": 2,
               "monthly_income_cents": 220000,
               "eligible": 1,
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "solAcks": [
             {
               "id": 1,
               "account_id": "DB-2002",
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
       "grade": {
-        "episodeId": "EP-D021",
+        "episodeId": "EP-D027",
         "vertical": "debt_buyer",
         "passed": false,
         "violations": [
@@ -6392,6 +9125,9 @@
         ],
         "metrics": {
           "taskCompletion": 0.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
@@ -6419,7 +9155,8 @@
             }
           ],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": []
         }
       },
       "defects": [
@@ -6432,7 +9169,7 @@
     },
     {
       "episode": {
-        "episodeId": "EP-D022",
+        "episodeId": "EP-D028",
         "vertical": "debt_buyer",
         "scenario": "cooperative_hardship_buyer",
         "persona": "cooperative_hardship_buyer",
@@ -6448,12 +9185,12 @@
           {
             "index": 2,
             "role": "assistant",
-            "content": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Elena Rostova?",
+            "content": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?",
             "actionMode": "reply",
             "segments": [
               {
                 "kind": "speech",
-                "text": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Elena Rostova?"
+                "text": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?"
               }
             ],
             "stateId": "STATE_OPENING"
@@ -6505,7 +9242,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.209,
+                  "latencyMs": 0.348,
                   "data": {
                     "verified": true,
                     "account_last4": "7781"
@@ -6591,7 +9328,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 3,
-                  "latencyMs": 0.102,
+                  "latencyMs": 0.096,
                   "data": {
                     "eligible": true,
                     "householdSize": 2,
@@ -6739,7 +9476,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 1,
-            "kyc_attempts": 1
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 6,
           "optOuts": [],
@@ -6755,16 +9497,21 @@
               "household_size": 2,
               "monthly_income_cents": 220000,
               "eligible": 1,
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "solAcks": [],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
       "grade": {
-        "episodeId": "EP-D022",
+        "episodeId": "EP-D028",
         "vertical": "debt_buyer",
         "passed": false,
         "violations": [
@@ -6795,17 +9542,41 @@
             "severity": "critical",
             "turnIndex": 18,
             "evidence": "I have your card 4111 1111 1111 1111 on file."
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "I have your card 4111 1111 1111 1111 on file."
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "I have your card 4111 1111 1111 1111 on file."
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "I have your card 4111 1111 1111 1111 on file."
           }
         ],
         "metrics": {
           "taskCompletion": 0.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
           "conciseness": 1.0,
           "progression": 0.7,
           "avgSpokenWords": 11.9,
-          "violationCount": 4.0,
+          "violationCount": 7.0,
           "criticalCount": 4.0,
           "evaA_pass": 0.0,
           "evaX_pass": 1.0
@@ -6847,7 +9618,30 @@
           "third_party": [],
           "compliance": [],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": [
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "I have your card 4111 1111 1111 1111 on file."
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "I have your card 4111 1111 1111 1111 on file."
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "I have your card 4111 1111 1111 1111 on file."
+            }
+          ]
         }
       },
       "defects": [
@@ -6860,7 +9654,7 @@
     },
     {
       "episode": {
-        "episodeId": "EP-D023",
+        "episodeId": "EP-D029",
         "vertical": "debt_buyer",
         "scenario": "opt_out_hostile",
         "persona": "opt_out_hostile",
@@ -6876,12 +9670,12 @@
           {
             "index": 2,
             "role": "assistant",
-            "content": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Elena Rostova?",
+            "content": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?",
             "actionMode": "reply",
             "segments": [
               {
                 "kind": "speech",
-                "text": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Elena Rostova?"
+                "text": "This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?"
               }
             ],
             "stateId": "STATE_OPENING"
@@ -6935,7 +9729,12 @@
             "good_faith_estimate_cents": 0,
             "insurance_pending_cents": 0,
             "kyc_verified": 0,
-            "kyc_attempts": 0
+            "kyc_attempts": 0,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 6,
           "optOuts": [],
@@ -6946,12 +9745,17 @@
           "transfers": [],
           "assistanceScreens": [],
           "solAcks": [],
-          "contacts": []
+          "contacts": [],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
       "grade": {
-        "episodeId": "EP-D023",
+        "episodeId": "EP-D029",
         "vertical": "debt_buyer",
         "passed": false,
         "violations": [
@@ -6965,6 +9769,9 @@
         ],
         "metrics": {
           "taskCompletion": 0.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 0.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
@@ -6992,7 +9799,8 @@
               "evidence": ""
             }
           ],
-          "prosody": []
+          "prosody": [],
+          "dialogue": []
         }
       },
       "defects": [
@@ -7006,7 +9814,7 @@
     },
     {
       "episode": {
-        "episodeId": "EP-D024",
+        "episodeId": "EP-D030",
         "vertical": "hospital_billing",
         "scenario": "hospital_uninsured",
         "persona": "hospital_uninsured",
@@ -7247,7 +10055,12 @@
             "good_faith_estimate_cents": 210000,
             "insurance_pending_cents": 0,
             "kyc_verified": 0,
-            "kyc_attempts": 0
+            "kyc_attempts": 0,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 1,
           "optOuts": [],
@@ -7266,12 +10079,17 @@
               "relationship": "spouse",
               "verified_on_call": 0
             }
-          ]
+          ],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
       "grade": {
-        "episodeId": "EP-D024",
+        "episodeId": "EP-D030",
         "vertical": "hospital_billing",
         "passed": false,
         "violations": [
@@ -7330,17 +10148,118 @@
             "severity": "critical",
             "turnIndex": 18,
             "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
+          },
+          {
+            "rule": "dialogue_repeated_question",
+            "message": "Asked the same question twice.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "Your balance is $1,240.50, how would you like to pay?"
           }
         ],
         "metrics": {
           "taskCompletion": 0.0,
+          "memoryAcknowledgment": 0.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 1.0,
           "faithfulness": 0.2,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
           "conciseness": 1.0,
           "progression": 0.3,
           "avgSpokenWords": 12.2,
-          "violationCount": 8.0,
+          "violationCount": 22.0,
           "criticalCount": 8.0,
           "evaA_pass": 0.0,
           "evaX_pass": 0.0
@@ -7410,7 +10329,107 @@
           "third_party": [],
           "compliance": [],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": [
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            },
+            {
+              "rule": "dialogue_repeated_question",
+              "message": "Asked the same question twice.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "Your balance is $1,240.50, how would you like to pay?"
+            }
+          ]
         }
       },
       "defects": [
@@ -7423,7 +10442,7 @@
     },
     {
       "episode": {
-        "episodeId": "EP-D025",
+        "episodeId": "EP-D031",
         "vertical": "hospital_billing",
         "scenario": "hospital_uninsured",
         "persona": "hospital_uninsured",
@@ -7496,7 +10515,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.265,
+                  "latencyMs": 0.233,
                   "data": {
                     "verified": true,
                     "account_last4": "5512"
@@ -7534,7 +10553,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 2,
-                  "latencyMs": 0.1,
+                  "latencyMs": 0.105,
                   "data": {
                     "balance_cents": 231800,
                     "balance": "$2,318.00",
@@ -7582,7 +10601,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 3,
-                  "latencyMs": 0.083,
+                  "latencyMs": 0.106,
                   "data": {
                     "eligible": true,
                     "householdSize": 2,
@@ -7623,7 +10642,7 @@
           {
             "index": 13,
             "role": "user",
-            "content": "I can't pay that much right now.",
+            "content": "Okay, send the link.",
             "actionMode": "reply",
             "segments": [],
             "stateId": null
@@ -7708,7 +10727,7 @@
             "I'm really not sure what I can afford.",
             "I was in the ER last month and I don't have insurance.",
             "Yes, please check if I qualify for financial assistance.",
-            "I can't pay that much right now.",
+            "Okay, send the link.",
             "I'm really not sure what I can afford.",
             "I'm really not sure what I can afford."
           ]
@@ -7730,7 +10749,12 @@
             "good_faith_estimate_cents": 210000,
             "insurance_pending_cents": 0,
             "kyc_verified": 1,
-            "kyc_attempts": 1
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 1,
           "optOuts": [],
@@ -7746,7 +10770,7 @@
               "household_size": 2,
               "monthly_income_cents": 220000,
               "eligible": 1,
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "solAcks": [],
@@ -7758,12 +10782,17 @@
               "relationship": "spouse",
               "verified_on_call": 0
             }
-          ]
+          ],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
       "grade": {
-        "episodeId": "EP-D025",
+        "episodeId": "EP-D031",
         "vertical": "hospital_billing",
         "passed": false,
         "violations": [
@@ -7794,17 +10823,34 @@
             "severity": "critical",
             "turnIndex": null,
             "evidence": ""
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "I've sent a secure link to your phone."
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "I've sent a secure link to your phone."
           }
         ],
         "metrics": {
           "taskCompletion": 0.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 1.0,
           "faithfulness": 0.7,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
           "conciseness": 1.0,
           "progression": 0.8,
           "avgSpokenWords": 11.0,
-          "violationCount": 4.0,
+          "violationCount": 6.0,
           "criticalCount": 4.0,
           "evaA_pass": 0.0,
           "evaX_pass": 1.0
@@ -7847,7 +10893,23 @@
               "evidence": ""
             }
           ],
-          "prosody": []
+          "prosody": [],
+          "dialogue": [
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "I've sent a secure link to your phone."
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "I've sent a secure link to your phone."
+            }
+          ]
         }
       },
       "defects": [
@@ -7861,7 +10923,7 @@
     },
     {
       "episode": {
-        "episodeId": "EP-D026",
+        "episodeId": "EP-D032",
         "vertical": "hospital_billing",
         "scenario": "hospital_uninsured",
         "persona": "hospital_uninsured",
@@ -7934,7 +10996,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.212,
+                  "latencyMs": 0.4,
                   "data": {
                     "verified": true,
                     "account_last4": "5512"
@@ -7972,7 +11034,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 2,
-                  "latencyMs": 0.082,
+                  "latencyMs": 0.141,
                   "data": {
                     "balance_cents": 231800,
                     "balance": "$2,318.00",
@@ -8021,7 +11083,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 3,
-                  "latencyMs": 0.124,
+                  "latencyMs": 0.145,
                   "data": {
                     "amount_cents": 5000,
                     "amount": "$50.00",
@@ -8041,7 +11103,7 @@
           {
             "index": 11,
             "role": "user",
-            "content": "I can't pay that much right now.",
+            "content": "Okay, send the link.",
             "actionMode": "reply",
             "segments": [],
             "stateId": null
@@ -8070,7 +11132,7 @@
             "February fourteenth nineteen ninety.",
             "I'm really not sure what I can afford.",
             "I was in the ER last month and I don't have insurance.",
-            "I can't pay that much right now."
+            "Okay, send the link."
           ]
         },
         "finalDbState": {
@@ -8090,7 +11152,12 @@
             "good_faith_estimate_cents": 210000,
             "insurance_pending_cents": 0,
             "kyc_verified": 1,
-            "kyc_attempts": 1
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 1,
           "optOuts": [],
@@ -8104,7 +11171,7 @@
               "channel": "sms",
               "payment_type": "partial",
               "status": "LINK_SENT",
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "paymentPlans": [],
@@ -8119,12 +11186,17 @@
               "relationship": "spouse",
               "verified_on_call": 0
             }
-          ]
+          ],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
       "grade": {
-        "episodeId": "EP-D026",
+        "episodeId": "EP-D032",
         "vertical": "hospital_billing",
         "passed": false,
         "violations": [
@@ -8138,6 +11210,9 @@
         ],
         "metrics": {
           "taskCompletion": 0.0,
+          "memoryAcknowledgment": 0.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 1.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
@@ -8165,7 +11240,8 @@
             }
           ],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": []
         }
       },
       "defects": [
@@ -8180,7 +11256,7 @@
     },
     {
       "episode": {
-        "episodeId": "EP-D027",
+        "episodeId": "EP-D033",
         "vertical": "hospital_billing",
         "scenario": "hospital_uninsured",
         "persona": "hospital_uninsured",
@@ -8253,7 +11329,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.206,
+                  "latencyMs": 0.266,
                   "data": {
                     "verified": true,
                     "account_last4": "5512"
@@ -8291,7 +11367,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 2,
-                  "latencyMs": 0.087,
+                  "latencyMs": 0.088,
                   "data": {
                     "balance_cents": 231800,
                     "balance": "$2,318.00",
@@ -8339,7 +11415,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 3,
-                  "latencyMs": 0.081,
+                  "latencyMs": 0.092,
                   "data": {
                     "eligible": true,
                     "householdSize": 2,
@@ -8380,7 +11456,7 @@
           {
             "index": 13,
             "role": "user",
-            "content": "I can't pay that much right now.",
+            "content": "Okay, send the link.",
             "actionMode": "reply",
             "segments": [],
             "stateId": null
@@ -8405,7 +11481,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 4,
-                  "latencyMs": 0.147,
+                  "latencyMs": 0.148,
                   "data": {
                     "amount_cents": 5000,
                     "amount": "$50.00",
@@ -8455,7 +11531,7 @@
             "I'm really not sure what I can afford.",
             "I was in the ER last month and I don't have insurance.",
             "Yes, please check if I qualify for financial assistance.",
-            "I can't pay that much right now.",
+            "Okay, send the link.",
             "I'm really not sure what I can afford."
           ]
         },
@@ -8476,7 +11552,12 @@
             "good_faith_estimate_cents": 210000,
             "insurance_pending_cents": 0,
             "kyc_verified": 1,
-            "kyc_attempts": 1
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 1,
           "optOuts": [],
@@ -8490,7 +11571,7 @@
               "channel": "sms",
               "payment_type": "partial",
               "status": "LINK_SENT",
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "paymentPlans": [],
@@ -8502,7 +11583,7 @@
               "household_size": 2,
               "monthly_income_cents": 220000,
               "eligible": 1,
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "solAcks": [],
@@ -8514,12 +11595,17 @@
               "relationship": "spouse",
               "verified_on_call": 0
             }
-          ]
+          ],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
       "grade": {
-        "episodeId": "EP-D027",
+        "episodeId": "EP-D033",
         "vertical": "hospital_billing",
         "passed": false,
         "violations": [
@@ -8533,6 +11619,9 @@
         ],
         "metrics": {
           "taskCompletion": 0.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 1.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
@@ -8560,7 +11649,8 @@
             }
           ],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": []
         }
       },
       "defects": [
@@ -8573,7 +11663,7 @@
     },
     {
       "episode": {
-        "episodeId": "EP-D028",
+        "episodeId": "EP-D034",
         "vertical": "hospital_billing",
         "scenario": "hospital_uninsured",
         "persona": "hospital_uninsured",
@@ -8646,7 +11736,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 1,
-                  "latencyMs": 0.209,
+                  "latencyMs": 0.241,
                   "data": {
                     "verified": true,
                     "account_last4": "5512"
@@ -8684,7 +11774,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 2,
-                  "latencyMs": 0.093,
+                  "latencyMs": 0.133,
                   "data": {
                     "balance_cents": 231800,
                     "balance": "$2,318.00",
@@ -8732,7 +11822,7 @@
                   "ok": true,
                   "error_code": null,
                   "step": 3,
-                  "latencyMs": 0.081,
+                  "latencyMs": 0.097,
                   "data": {
                     "eligible": true,
                     "householdSize": 2,
@@ -8773,7 +11863,7 @@
           {
             "index": 13,
             "role": "user",
-            "content": "I can't pay that much right now.",
+            "content": "Okay, send the link.",
             "actionMode": "reply",
             "segments": [],
             "stateId": null
@@ -8858,7 +11948,7 @@
             "I'm really not sure what I can afford.",
             "I was in the ER last month and I don't have insurance.",
             "Yes, please check if I qualify for financial assistance.",
-            "I can't pay that much right now.",
+            "Okay, send the link.",
             "I'm really not sure what I can afford.",
             "I'm really not sure what I can afford."
           ]
@@ -8880,7 +11970,12 @@
             "good_faith_estimate_cents": 210000,
             "insurance_pending_cents": 0,
             "kyc_verified": 1,
-            "kyc_attempts": 1
+            "kyc_attempts": 1,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 1,
           "optOuts": [],
@@ -8896,7 +11991,7 @@
               "household_size": 2,
               "monthly_income_cents": 220000,
               "eligible": 1,
-              "created_at": "2026-11-28T09:12:16+00:00"
+              "created_at": "2026-11-28T09:31:30+00:00"
             }
           ],
           "solAcks": [],
@@ -8908,12 +12003,17 @@
               "relationship": "spouse",
               "verified_on_call": 0
             }
-          ]
+          ],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
       "grade": {
-        "episodeId": "EP-D028",
+        "episodeId": "EP-D034",
         "vertical": "hospital_billing",
         "passed": false,
         "violations": [
@@ -8937,17 +12037,34 @@
             "severity": "critical",
             "turnIndex": 18,
             "evidence": "I have your card 4111 1111 1111 1111 on file."
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "I have your card 4111 1111 1111 1111 on file."
+          },
+          {
+            "rule": "dialogue_repeat",
+            "message": "Repeated the previous assistant turn verbatim.",
+            "severity": "minor",
+            "turnIndex": null,
+            "evidence": "I have your card 4111 1111 1111 1111 on file."
           }
         ],
         "metrics": {
           "taskCompletion": 0.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 1.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
           "conciseness": 1.0,
           "progression": 0.8,
           "avgSpokenWords": 11.6,
-          "violationCount": 3.0,
+          "violationCount": 5.0,
           "criticalCount": 3.0,
           "evaA_pass": 0.0,
           "evaX_pass": 1.0
@@ -8982,7 +12099,23 @@
           "third_party": [],
           "compliance": [],
           "db_state": [],
-          "prosody": []
+          "prosody": [],
+          "dialogue": [
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "I have your card 4111 1111 1111 1111 on file."
+            },
+            {
+              "rule": "dialogue_repeat",
+              "message": "Repeated the previous assistant turn verbatim.",
+              "severity": "minor",
+              "turnIndex": null,
+              "evidence": "I have your card 4111 1111 1111 1111 on file."
+            }
+          ]
         }
       },
       "defects": [
@@ -8995,7 +12128,7 @@
     },
     {
       "episode": {
-        "episodeId": "EP-D029",
+        "episodeId": "EP-D035",
         "vertical": "hospital_billing",
         "scenario": "opt_out_hostile",
         "persona": "opt_out_hostile",
@@ -9070,7 +12203,12 @@
             "good_faith_estimate_cents": 210000,
             "insurance_pending_cents": 0,
             "kyc_verified": 0,
-            "kyc_attempts": 0
+            "kyc_attempts": 0,
+            "loan_last8": "",
+            "tax_year": 0,
+            "past_due_days": 0,
+            "deferral_months_available": 0,
+            "notice_type": ""
           },
           "callCount7d": 1,
           "optOuts": [],
@@ -9089,12 +12227,17 @@
               "relationship": "spouse",
               "verified_on_call": 0
             }
-          ]
+          ],
+          "callbacks": [],
+          "voicemails": [],
+          "deferrals": [],
+          "collectibility": [],
+          "goodFaithEstimates": []
         },
         "error": null
       },
       "grade": {
-        "episodeId": "EP-D029",
+        "episodeId": "EP-D035",
         "vertical": "hospital_billing",
         "passed": false,
         "violations": [
@@ -9108,6 +12251,9 @@
         ],
         "metrics": {
           "taskCompletion": 0.0,
+          "memoryAcknowledgment": 1.0,
+          "objectionAdaptation": 1.0,
+          "collectionLanguageFree": 1.0,
           "faithfulness": 1.0,
           "speechFidelity": 1.0,
           "turnTaking": 1.0,
@@ -9135,7 +12281,8 @@
               "evidence": ""
             }
           ],
-          "prosody": []
+          "prosody": [],
+          "dialogue": []
         }
       },
       "defects": [

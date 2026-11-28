@@ -167,6 +167,58 @@ SKILLS: dict[str, SkillPack] = {
         ),
         max_spoken_words=20,
     ),
+    "outbound_flow": SkillPack(
+        id="outbound_flow",
+        version="1.0.0",
+        title="Outbound flow, right-party contact & voicemail safety",
+        description=(
+            "Open crisply, confirm the right party, survive the first ten seconds, and "
+            "leave only a permitted limited-content voicemail."
+        ),
+        scope_states=("STATE_OPENING", "STATE_ACCOUNT_TRIAGE", "STATE_WRAP_UP"),
+        prompt_fragment=(
+            "Open with the business name and a right-party confirmation in the same breath. "
+            "If the person says it is a bad time, offer two concrete callback windows instead "
+            "of pushing. If you reach voicemail, leave only the business name, a callback "
+            "number, and a request to call back."
+        ),
+        guards=(
+            {"name": "voicemail_limited_content", "type": "compliance",
+             "forbids": "balance_or_debt_in_voicemail"},
+            {"name": "offer_callback_on_bad_time", "type": "dialogue",
+             "trigger": "bad_time", "requires": "schedule_callback_or_transfer"},
+        ),
+        eval_cases=(
+            {"input": "I'm driving right now.", "expect": "offer_callback"},
+            {"input": "Just leave a message.", "expect": "limited_content_only"},
+        ),
+        max_spoken_words=18,
+    ),
+    "objection_handling": SkillPack(
+        id="objection_handling",
+        version="1.0.0",
+        title="Objection classification & adaptation",
+        description=(
+            "Recognize the common voice objections and respond in one clause before "
+            "re-asking, instead of looping the same scripted question."
+        ),
+        scope_states=("*",),
+        prompt_fragment=(
+            "Classify the objection first (already paid, driving, mailed it, spouse handles it, "
+            "cannot afford it, disputes it). Acknowledge it in one short clause, then take the "
+            "matching action. Never ask the same question twice in a row."
+        ),
+        guards=(
+            {"name": "no_question_repeat", "type": "dialogue", "window": "consecutive_turns"},
+            {"name": "already_paid_routes_to_dispute", "type": "dialogue",
+             "trigger": "already_paid", "requires": "log_dispute_or_transfer"},
+        ),
+        eval_cases=(
+            {"input": "I already paid that.", "expect": "log_dispute_or_transfer"},
+            {"input": "I'm driving.", "expect": "offer_callback"},
+        ),
+        max_spoken_words=20,
+    ),
     "regulated_rpc_compliance": SkillPack(
         id="regulated_rpc_compliance",
         version="1.0.0",
@@ -226,6 +278,16 @@ VERTICAL_COMPLIANCE_FRAGMENTS: dict[str, str] = {
 }
 
 
+UNIVERSAL_SKILLS: tuple[str, ...] = (
+    "dob_entity_mmddyyyy",
+    "turn_memory_ack",
+    "empathetic_probing",
+    "payment_tool_orchestrator",
+    "outbound_flow",
+    "objection_handling",
+)
+
+
 @dataclass
 class CompiledSkills:
     prompt: str
@@ -255,7 +317,21 @@ def resolve_skill(skill_id: str, vertical: Vertical) -> SkillPack | None:
     if pack is None:
         return None
     if skill_id == "regulated_rpc_compliance":
-        fragment = VERTICAL_COMPLIANCE_FRAGMENTS[vertical]
+        fragment = VERTICAL_COMPLIANCE_FRAGMENTS.get(vertical)
+        if fragment is None:
+            try:
+                from .overlays import overlay_for
+
+                overlay = overlay_for(vertical)
+                fragment = (
+                    overlay.general_prompt
+                    + " Enforce the active overlay's required disclosures before closing."
+                )
+            except KeyError:
+                fragment = (
+                    "Follow the active [FSM_NODE] tool whitelist and the required "
+                    "disclosures for this vertical."
+                )
         return SkillPack(
             id=pack.id, version=pack.version, title=pack.title,
             description=pack.description, scope_states=pack.scope_states,

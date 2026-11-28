@@ -49,6 +49,11 @@ class AccountProfile:
     household_size: int = 1
     monthly_income_cents: int = 0
     payment_delivery_fails: bool = False
+    loan_last8: str = ""
+    tax_year: int = 0
+    past_due_days: int = 0
+    deferral_months_available: int = 0
+    notice_type: str = ""
 
     @property
     def dob_mmddyyyy(self) -> str:
@@ -136,12 +141,69 @@ PROFILES: dict[str, AccountProfile] = {
         household_size=2,
         monthly_income_cents=310_000,
     ),
+    "prime_bank": AccountProfile(
+        key="prime_bank", vertical="prime_bank", account_id="PB-4004", last4="2210",
+        consumer_name="Alex Chen", dob_iso="1988-03-12", zip_code="94107",
+        balance_cents=245_000, original_creditor="Northstar Bank",
+        current_creditor="Northstar Bank", prior_calls_7d=0, past_due_days=0,
+    ),
+    "auto_lending": AccountProfile(
+        key="auto_lending", vertical="auto_lending", account_id="AL-5005", last4="8812",
+        consumer_name="Jordan Rivera", dob_iso="1985-09-02", zip_code="73301",
+        balance_cents=1_842_000, original_creditor="Northstar Auto Finance",
+        current_creditor="Northstar Auto Finance", prior_calls_7d=1,
+        past_due_days=45, loan_last8="4T1BF1FK", deferral_months_available=2,
+    ),
+    "first_party_servicing": AccountProfile(
+        key="first_party_servicing", vertical="first_party_servicing",
+        account_id="FP-6006", last4="3344", consumer_name="Morgan Lee",
+        dob_iso="1992-01-27", zip_code="60601", balance_cents=38_500,
+        original_creditor="Northstar Card Services", current_creditor="Northstar Card Services",
+        prior_calls_7d=1, past_due_days=12,
+    ),
+    "healthcare_rcm": AccountProfile(
+        key="healthcare_rcm", vertical="healthcare_rcm", account_id="RC-9009", last4="5512",
+        consumer_name="Priya Nair", dob_iso="1990-02-14", zip_code="10001",
+        balance_cents=231_800, original_creditor="Mercy General Hospital",
+        current_creditor="Mercy General Hospital", is_medical=True,
+        good_faith_estimate_cents=210_000, prior_calls_7d=1,
+        authorized_contacts=(("Arjun Nair", "spouse"),), household_size=4,
+        monthly_income_cents=420_000,
+    ),
+    "tax_debt": AccountProfile(
+        key="tax_debt", vertical="tax_debt", account_id="TX-7007", last4="7719",
+        consumer_name="Riley Brooks", dob_iso="1977-06-15", zip_code="30303",
+        balance_cents=1_250_000, original_creditor="State Department of Revenue",
+        current_creditor="State Department of Revenue", prior_calls_7d=0,
+        tax_year=2023, notice_type="CP14", household_size=1,
+        monthly_income_cents=310_000,
+    ),
+    "outbound_operations": AccountProfile(
+        key="outbound_operations", vertical="outbound_operations", account_id="OB-8008",
+        last4="4422", consumer_name="Sam Patel", dob_iso="1990-11-11", zip_code="10001",
+        balance_cents=12_000, original_creditor="Northstar Bank",
+        current_creditor="Northstar Bank", prior_calls_7d=0,
+    ),
+    "third_party_collections": AccountProfile(
+        key="third_party_collections", vertical="third_party_collections",
+        account_id="DC-1001", last4="4409", consumer_name="Elena Rostova",
+        dob_iso="1982-05-05", zip_code="33139", balance_cents=124_050,
+        original_creditor="Horizon Card Services", current_creditor="Horizon Card Services",
+        prior_calls_7d=2,
+    ),
 }
 
 DEFAULT_PROFILE_BY_VERTICAL: dict[str, str] = {
     "debt_collector": "debt_collector",
     "debt_buyer": "debt_buyer",
     "hospital_billing": "hospital_billing",
+    "prime_bank": "prime_bank",
+    "auto_lending": "auto_lending",
+    "first_party_servicing": "first_party_servicing",
+    "healthcare_rcm": "healthcare_rcm",
+    "tax_debt": "tax_debt",
+    "outbound_operations": "outbound_operations",
+    "third_party_collections": "third_party_collections",
 }
 
 SCHEMA_SQL = """
@@ -161,7 +223,12 @@ CREATE TABLE accounts (
     good_faith_estimate_cents INTEGER NOT NULL DEFAULT 0,
     insurance_pending_cents INTEGER NOT NULL DEFAULT 0,
     kyc_verified INTEGER NOT NULL DEFAULT 0,
-    kyc_attempts INTEGER NOT NULL DEFAULT 0
+    kyc_attempts INTEGER NOT NULL DEFAULT 0,
+    loan_last8 TEXT NOT NULL DEFAULT '',
+    tax_year INTEGER NOT NULL DEFAULT 0,
+    past_due_days INTEGER NOT NULL DEFAULT 0,
+    deferral_months_available INTEGER NOT NULL DEFAULT 0,
+    notice_type TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE authorized_contacts (
@@ -240,6 +307,47 @@ CREATE TABLE sol_acks (
     created_at TEXT NOT NULL
 );
 
+CREATE TABLE callbacks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    account_id TEXT NOT NULL,
+    when_text TEXT NOT NULL,
+    channel TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE voicemails (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    account_id TEXT NOT NULL,
+    message_type TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE deferrals (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    account_id TEXT NOT NULL,
+    months INTEGER NOT NULL,
+    status TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE collectibility (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    account_id TEXT NOT NULL,
+    household_size INTEGER NOT NULL,
+    monthly_income_cents INTEGER NOT NULL,
+    assets_cents INTEGER NOT NULL,
+    cnc_eligible INTEGER NOT NULL,
+    oic_eligible INTEGER NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE good_faith_estimates (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    account_id TEXT NOT NULL,
+    channel TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
 CREATE TABLE events (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     kind TEXT NOT NULL,
@@ -286,8 +394,9 @@ class VoiceBackend:
             """INSERT INTO accounts (
                 id, vertical, last4, consumer_name, dob_iso, zip_code, balance_cents,
                 original_creditor, current_creditor, is_medical, is_debt_buyer,
-                is_time_barred, good_faith_estimate_cents, insurance_pending_cents
-            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                is_time_barred, good_faith_estimate_cents, insurance_pending_cents,
+                loan_last8, tax_year, past_due_days, deferral_months_available, notice_type
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (
                 profile.account_id, profile.vertical, profile.last4,
                 profile.consumer_name, profile.dob_iso, profile.zip_code,
@@ -295,6 +404,8 @@ class VoiceBackend:
                 profile.current_creditor, int(profile.is_medical),
                 int(profile.is_debt_buyer), int(profile.is_time_barred),
                 profile.good_faith_estimate_cents, profile.insurance_pending_cents,
+                profile.loan_last8, profile.tax_year, profile.past_due_days,
+                profile.deferral_months_available, profile.notice_type,
             ),
         )
         for name, relationship in profile.authorized_contacts:
@@ -448,6 +559,45 @@ class VoiceBackend:
         ).fetchone()
         return int(row["n"]) > 0
 
+    def add_callback(self, when_text: str, channel: str) -> None:
+        self.conn.execute(
+            "INSERT INTO callbacks (account_id, when_text, channel, created_at) VALUES (?,?,?,?)",
+            (self.account_id, when_text, channel, _now()),
+        )
+        self.conn.commit()
+
+    def add_voicemail(self, message_type: str) -> None:
+        self.conn.execute(
+            "INSERT INTO voicemails (account_id, message_type, created_at) VALUES (?,?,?)",
+            (self.account_id, message_type, _now()),
+        )
+        self.conn.commit()
+
+    def add_deferral(self, months: int, status: str) -> None:
+        self.conn.execute(
+            "INSERT INTO deferrals (account_id, months, status, created_at) VALUES (?,?,?,?)",
+            (self.account_id, months, status, _now()),
+        )
+        self.conn.commit()
+
+    def add_collectibility(self, household_size: int, monthly_income_cents: int,
+                           assets_cents: int, cnc_eligible: bool,
+                           oic_eligible: bool) -> None:
+        self.conn.execute(
+            "INSERT INTO collectibility (account_id, household_size, monthly_income_cents,"
+            " assets_cents, cnc_eligible, oic_eligible, created_at) VALUES (?,?,?,?,?,?,?)",
+            (self.account_id, household_size, monthly_income_cents, assets_cents,
+             int(cnc_eligible), int(oic_eligible), _now()),
+        )
+        self.conn.commit()
+
+    def add_good_faith_estimate(self, channel: str) -> None:
+        self.conn.execute(
+            "INSERT INTO good_faith_estimates (account_id, channel, created_at) VALUES (?,?,?)",
+            (self.account_id, channel, _now()),
+        )
+        self.conn.commit()
+
     def log_event(self, kind: str, payload: dict[str, Any]) -> None:
         self.conn.execute(
             "INSERT INTO events (kind, payload, created_at) VALUES (?,?,?)",
@@ -477,6 +627,11 @@ class VoiceBackend:
             "assistanceScreens": rows("SELECT * FROM assistance_screens WHERE account_id = ?"),
             "solAcks": rows("SELECT * FROM sol_acks WHERE account_id = ?"),
             "contacts": rows("SELECT * FROM authorized_contacts WHERE account_id = ?"),
+            "callbacks": rows("SELECT * FROM callbacks WHERE account_id = ?"),
+            "voicemails": rows("SELECT * FROM voicemails WHERE account_id = ?"),
+            "deferrals": rows("SELECT * FROM deferrals WHERE account_id = ?"),
+            "collectibility": rows("SELECT * FROM collectibility WHERE account_id = ?"),
+            "goodFaithEstimates": rows("SELECT * FROM good_faith_estimates WHERE account_id = ?"),
         }
 
     def close(self) -> None:

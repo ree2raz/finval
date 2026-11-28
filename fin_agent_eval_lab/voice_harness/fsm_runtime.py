@@ -15,6 +15,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
+from .overlays import overlay_for
 from .schema import Vertical
 from .skills import SKILLS, CompiledSkills  # noqa: F401
 from .skills import compile_skills, estimate_tokens, resolve_skill
@@ -338,12 +339,35 @@ class FSM:
 
 
 def build_fsm(vertical: Vertical) -> FSM:
-    if vertical not in GENERAL_PROMPTS:
-        raise KeyError(f"unknown vertical {vertical!r}")
+    """Compose base FSM + one domain overlay.
+
+    Overlays may override a state's prompt, add tools, add forbidden outputs, and
+    declare required disclosures. Unknown verticals raise immediately.
+    """
+
+    overlay = overlay_for(vertical)
     states = _common_states()
-    if vertical == "hospital_billing":
-        states = _hospital_overrides(states)
-    return FSM(vertical=vertical, states=states, general_prompt=GENERAL_PROMPTS[vertical])
+
+    state_ids = set(states) | set(overlay.prompts) | set(overlay.extra_tools)
+    for state_id in state_ids:
+        if state_id not in states:
+            continue
+        base = states[state_id]
+        extra_tools = overlay.extra_tools.get(state_id, ())
+        extra_forbidden = overlay.forbidden.get(state_id, ())
+        prompt = overlay.prompts.get(state_id, base.prompt)
+        states[state_id] = FSMState(
+            id=base.id,
+            label=base.label,
+            prompt=prompt,
+            allowed_tools=tuple(dict.fromkeys((*base.allowed_tools, *extra_tools))),
+            forbidden_outputs=tuple(dict.fromkeys((*base.forbidden_outputs, *extra_forbidden))),
+            entry_preconditions=base.entry_preconditions,
+            required_disclosures=tuple(dict.fromkeys(
+                (*base.required_disclosures, *overlay.required_disclosures))),
+        )
+
+    return FSM(vertical=vertical, states=states, general_prompt=overlay.general_prompt)
 
 
 def list_states(vertical: Vertical) -> list[dict[str, Any]]:

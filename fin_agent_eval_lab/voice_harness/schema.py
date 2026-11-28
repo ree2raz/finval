@@ -13,7 +13,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
-Vertical = Literal["debt_collector", "debt_buyer", "hospital_billing"]
+Vertical = str  # data-driven: see voice_harness.overlays.OVERLAYS
 Role = Literal["system", "user", "assistant", "tool"]
 
 ACTION_MODES = ("reply", "tool_call", "reply+tool_call", "tool_call->reply", "mixed")

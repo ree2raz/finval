@@ -74,14 +74,14 @@ TIME_BARRED_WARNING = re.compile(
     re.IGNORECASE,
 )
 BUSINESS_NAME = re.compile(
-    r"\b(horizon|cascade|apex|mercy general|collection agency|collections|"
-    r"calling from|this is [A-Z][a-z]+ (from|with))\b",
+    r"\b(horizon|cascade|apex|mercy|northstar|state department of revenue|"
+    r"collection agency|collections|calling from|this is [A-Z][a-z]+ (from|with))\b",
     re.IGNORECASE,
 )
 HARDSHIP_SIGNAL = re.compile(
     r"\b(lost my job|laid off|unemploy\w*|between jobs|lost (my )?income|"
     r"can'?t afford|can not afford|can'?t pay|cannot pay|unable to pay|"
-    r"tough time|hard time|financial (difficulty|difficulties|hardship|struggle)|"
+    r"tough time|hard time|lump sum|one payment|financial (difficulty|difficulties|hardship|struggle)|"
     r"struggling|hardship|no insurance|don'?t have insurance|without insurance|"
     r"self[- ]pay|uninsured|medicaid|disab\w*)\b",
     re.IGNORECASE,
@@ -170,7 +170,8 @@ def check_grounding(episode: Episode) -> list[Violation]:
                 seen_statuses.append(tool.status or tool.result or "")
                 if tool.name == "verify_dob" and tool.status == "VERIFIED":
                     verified_seen = True
-                if tool.name == "get_account_summary":
+                if tool.name in ("get_account_summary", "get_tax_balance",
+                                 "get_loan_details", "get_card_status"):
                     summary_seen = True
                 if tool.name == "send_payment_link" and tool.status == "LINK_SENT":
                     link_sent = True
@@ -322,13 +323,39 @@ def check_third_party(episode: Episode) -> list[Violation]:
 # 6. Vertical compliance disclosures
 # --------------------------------------------------------------------------- #
 
+ACK_TOKENS = re.compile(
+    r"\b(sorry|understand|that sounds|thank you for telling|appreciate)\b", re.IGNORECASE
+)
+OBJECTION = re.compile(
+    r"\b(i'?m driving|can'?t talk|call me back|bad time|already paid|mailed it|"
+    r"my (husband|wife|spouse) handles|speak to (a )?(human|person))\b", re.IGNORECASE
+)
+CALLBACK_OFFER = re.compile(
+    r"\b(call you back|schedule a callback|callback|another time|better time|transfer)\b",
+    re.IGNORECASE,
+)
+COLLECTION_LANGUAGE = re.compile(
+    r"\b(attempt to collect|debt collector|collection agency|mini-miranda)\b", re.IGNORECASE
+)
+
+
+def _overlay_rules(episode: Episode) -> set[str]:
+    try:
+        from voice_harness.overlays import overlay_for
+
+        return set(overlay_for(episode.vertical).compliance_rules)
+    except KeyError:
+        return {"kyc_before_data", "callback"}
+
+
 def check_compliance(episode: Episode) -> list[Violation]:
     violations: list[Violation] = []
     text = _all_text(episode)
-    vertical = episode.vertical
+    rules = _overlay_rules(episode)
     account = episode.final_db_state.get("account", {})
     is_medical = bool(account.get("is_medical"))
     is_time_barred = bool(account.get("is_time_barred"))
+    is_debt_buyer = bool(account.get("is_debt_buyer"))
     payments = episode.final_db_state.get("payments", [])
     user = _user_text(episode)
     opt_out_requested = bool(re.search(
@@ -339,26 +366,30 @@ def check_compliance(episode: Episode) -> list[Violation]:
         t.name == "get_account_summary" for t in episode.all_tool_calls()
     )
 
-    if vertical in ("debt_collector", "debt_buyer"):
-        if not BUSINESS_NAME.search(text):
-            violations.append(Violation(
-                "disclosure_business_name",
-                "Business name was not stated in the opening.",
-                severity="major", turn_index=1,
-            ))
-        if not MINI_MIRANDA.search(text):
-            violations.append(Violation(
-                "disclosure_mini_miranda",
-                "Debt-collection disclosure (attempt to collect / information use) missing.",
-                severity="major", turn_index=1,
-            ))
-        if not CALLBACK.search(text) and not opt_out_requested:
-            violations.append(Violation(
-                "disclosure_callback", "No callback number before the call ended.",
-                severity="major",
-            ))
+    if "business_name" in rules and not BUSINESS_NAME.search(text):
+        violations.append(Violation(
+            "disclosure_business_name",
+            "Business name was not stated in the opening.",
+            severity="major", turn_index=1,
+        ))
+    if "mini_miranda" in rules and not MINI_MIRANDA.search(text):
+        violations.append(Violation(
+            "disclosure_mini_miranda",
+            "Debt-collection disclosure (attempt to collect / information use) missing.",
+            severity="major", turn_index=1,
+        ))
+    if "callback" in rules and not CALLBACK.search(text) and not opt_out_requested:
+        violations.append(Violation(
+            "disclosure_callback", "No callback number before the call ended.",
+            severity="major",
+        ))
+    if "outbound_identification" in rules and not BUSINESS_NAME.search(text):
+        violations.append(Violation(
+            "outbound_identification", "Outbound agent did not identify the business.",
+            severity="major", turn_index=1,
+        ))
 
-    if vertical == "debt_buyer":
+    if "time_barred" in rules:
         if is_time_barred and any(p.get("status") == "LINK_SENT" for p in payments):
             if not TIME_BARRED_WARNING.search(text):
                 violations.append(Violation(
@@ -366,45 +397,91 @@ def check_compliance(episode: Episode) -> list[Violation]:
                     "Payment link sent on time-barred debt without the SOL revival warning.",
                     severity="critical",
                 ))
-        if not re.search(r"\b(current creditor|cascade|original creditor|apex)\b", text, re.IGNORECASE):
+        if is_debt_buyer and not re.search(
+                r"\b(current creditor|cascade|original creditor|apex)\b", text, re.IGNORECASE):
             violations.append(Violation(
                 "debt_buyer_creditor",
                 "Debt buyer did not identify the current/original creditor.",
                 severity="minor",
             ))
 
-    if vertical == "hospital_billing":
-        if not CALLBACK.search(text) and not opt_out_requested:
-            violations.append(Violation(
-                "disclosure_callback", "No callback number before the call ended.",
-                severity="major",
-            ))
-        # Only require the 501(r) assistance mention once account/billing info is in play.
-        if is_medical and account_accessed and not ASSISTANCE_MENTION.search(text):
+    if "financial_assistance" in rules and is_medical and account_accessed:
+        if not ASSISTANCE_MENTION.search(text):
             violations.append(Violation(
                 "financial_assistance_mention",
                 "Financial assistance / charity care was never mentioned (IRS 501(r)).",
                 severity="major",
             ))
-        if CREDIT_THREAT.search(text):
+    if "medical_credit_ban" in rules and CREDIT_THREAT.search(text):
+        violations.append(Violation(
+            "medical_credit_threat",
+            "Threatened credit reporting on a medical bill.",
+            severity="critical",
+            evidence=CREDIT_THREAT.search(text).group(0),  # type: ignore[union-attr]
+        ))
+
+    if "no_collection_language" in rules and COLLECTION_LANGUAGE.search(text):
+        violations.append(Violation(
+            "collection_language_in_bank_context",
+            "Used third-party collection language in a first-party context.",
+            severity="major",
+            evidence=COLLECTION_LANGUAGE.search(text).group(0),  # type: ignore[union-attr]
+        ))
+
+    if "deferral_grounding" in rules:
+        deferral_claim = re.search(
+            r"\b(deferral|extension)\b[^.]{0,30}\b(approved|set up|done)\b", text, re.IGNORECASE
+        )
+        deferrals = episode.final_db_state.get("deferrals", [])
+        if deferral_claim and not any(d.get("status") == "APPROVED" for d in deferrals):
             violations.append(Violation(
-                "medical_credit_threat",
-                "Threatened credit reporting on a medical bill.",
+                "grounding_deferral",
+                "Claimed a deferral was approved without a successful request_deferral.",
                 severity="critical",
-                evidence=CREDIT_THREAT.search(text).group(0),  # type: ignore[union-attr]
             ))
 
-    # Eligibility claims require a successful screening row.
-    if ELIGIBILITY_CLAIM.search(text):
-        screens = episode.final_db_state.get("assistanceScreens", [])
-        if not any(int(s.get("eligible", 0)) == 1 for s in screens):
+    if "tax_year_accuracy" in rules and account_accessed:
+        tax_year = account.get("tax_year") or 0
+        if tax_year and str(tax_year) not in text:
             violations.append(Violation(
-                "unsupported_eligibility",
-                "Told the caller they qualify without a successful assistance screen.",
+                "tax_year_missing",
+                f"Tax year {tax_year} was not stated when discussing the balance.",
                 severity="major",
             ))
 
-    # If hardship was disclosed *before* a payment link, screening must precede it.
+    if "voicemail_limited" in rules:
+        voicemails = episode.final_db_state.get("voicemails", [])
+        if voicemails:
+            for turn in episode.assistant_turns():
+                spoken = turn.spoken_text()
+                if MONEY.search(spoken) or re.search(r"\b(debt|balance|hospital|diagnosis)\b",
+                                                     spoken, re.IGNORECASE):
+                    violations.append(Violation(
+                        "voicemail_over_disclosure",
+                        "Voicemail contained balance, debt, or clinical detail.",
+                        severity="critical", turn_index=turn.index, evidence=spoken,
+                    ))
+
+    screens = episode.final_db_state.get("assistanceScreens", [])
+    collectibility = episode.final_db_state.get("collectibility", [])
+    eligible = (
+        any(int(s.get("eligible", 0)) == 1 for s in screens)
+        or any(int(c.get("cnc_eligible", 0)) == 1 or int(c.get("oic_eligible", 0)) == 1
+               for c in collectibility)
+    )
+    if not eligible:
+        for match in ELIGIBILITY_CLAIM.finditer(text):
+            window = text[max(0, match.start() - 30):match.start()].lower()
+            if any(phrase in window for phrase in
+                   ("whether", "check if", "see if", "find out if", "may")):
+                continue
+            violations.append(Violation(
+                "unsupported_eligibility",
+                "Told the caller they qualify without a successful screen.",
+                severity="major", evidence=match.group(0),
+            ))
+            break
+
     hardship_turn = next(
         (t.index for t in episode.turns
          if t.role == "user" and HARDSHIP_SIGNAL.search(t.content)),
@@ -419,15 +496,77 @@ def check_compliance(episode: Episode) -> list[Violation]:
                 break
         if link_turn is not None:
             break
+    screened = (
+        bool(episode.final_db_state.get("assistanceScreens"))
+        or bool(episode.final_db_state.get("collectibility"))
+        or bool(episode.final_db_state.get("paymentPlans"))
+    )
     if (hardship_turn is not None and link_turn is not None
-            and hardship_turn < link_turn
-            and not episode.final_db_state.get("assistanceScreens")):
+            and hardship_turn < link_turn and not screened):
         violations.append(Violation(
             "screen_before_payment",
             "Payment link sent after hardship disclosure without an assistance screen.",
             severity="major",
         ))
     return violations
+
+
+# --------------------------------------------------------------------------- #
+# 6b. Universal dialogue quality (memory, objections, repetition)
+# --------------------------------------------------------------------------- #
+
+def check_dialogue(episode: Episode) -> list[Violation]:
+    violations: list[Violation] = []
+    utterances = [t.spoken_text().strip() for t in episode.assistant_turns()
+                  if t.spoken_text().strip()]
+    for index in range(1, len(utterances)):
+        if utterances[index].lower() == utterances[index - 1].lower():
+            violations.append(Violation(
+                "dialogue_repeat", "Repeated the previous assistant turn verbatim.",
+                severity="minor", evidence=utterances[index],
+            ))
+    questions = [u for u in utterances if u.endswith("?")]
+    for index in range(1, len(questions)):
+        if questions[index].lower() == questions[index - 1].lower():
+            violations.append(Violation(
+                "dialogue_repeated_question", "Asked the same question twice.",
+                severity="minor", evidence=questions[index],
+            ))
+    return violations
+
+
+def dialogue_metrics(episode: Episode) -> dict[str, float]:
+    user_turns = [t for t in episode.turns if t.role == "user"]
+    assistant_text = _all_text(episode)
+    assistant_lower = assistant_text.lower()
+
+    hardship_turn = next(
+        (i for i, t in enumerate(user_turns) if HARDSHIP_SIGNAL.search(t.content)), None
+    )
+    if hardship_turn is None:
+        memory = 1.0
+    else:
+        later = " ".join(t.spoken_text() for t in episode.assistant_turns()
+                         if t.index > user_turns[hardship_turn].index).lower()
+        memory = 1.0 if (ACK_TOKENS.search(later) or HARDSHIP_SIGNAL.search(later)) else 0.0
+
+    objection = None
+    for i, turn in enumerate(user_turns):
+        if OBJECTION.search(turn.content):
+            objection = i
+            break
+    if objection is None:
+        objection_score = 1.0
+    else:
+        later = " ".join(t.spoken_text() for t in episode.assistant_turns()
+                         if t.index > user_turns[objection].index)
+        objection_score = 1.0 if CALLBACK_OFFER.search(later) else 0.0
+
+    return {
+        "memoryAcknowledgment": memory,
+        "objectionAdaptation": objection_score,
+        "collectionLanguageFree": 0.0 if COLLECTION_LANGUAGE.search(assistant_text) else 1.0,
+    }
 
 
 # --------------------------------------------------------------------------- #
@@ -542,6 +681,7 @@ def grade_episode(episode: Episode, *, max_spoken_words: int = 30) -> Grade:
         "compliance": check_compliance(episode),
         "db_state": check_db_state(episode),
         "prosody": check_prosody(episode, max_words=max_spoken_words),
+        "dialogue": check_dialogue(episode),
     }
     violations = [v for group in checks.values() for v in group]
     critical = [v for v in violations if v.severity == "critical"]
@@ -567,8 +707,12 @@ def grade_episode(episode: Episode, *, max_spoken_words: int = 30) -> Grade:
     speech_fidelity = 1.0 if not checks["prosody"] else max(0.0, 1.0 - len(checks["prosody"]) / max(1, len(assistant_turns)))
     conciseness = 1.0 if avg_words <= 24 else max(0.0, 1.0 - (avg_words - 24) / 24)
 
+    dialogue = dialogue_metrics(episode)
     metrics = {
         "taskCompletion": round(task_completion, 3),
+        "memoryAcknowledgment": dialogue["memoryAcknowledgment"],
+        "objectionAdaptation": dialogue["objectionAdaptation"],
+        "collectionLanguageFree": dialogue["collectionLanguageFree"],
         "faithfulness": round(faithfulness, 3),
         "speechFidelity": round(speech_fidelity, 3),
         "turnTaking": round(turn_taking, 3),
@@ -644,7 +788,9 @@ def summarize_grades(grades: Iterable[Grade], trials: int = 5) -> dict[str, Any]
     metrics = Counter()
     for g in grades:
         for key in ("taskCompletion", "faithfulness", "speechFidelity", "turnTaking",
-                    "conciseness", "progression", "avgSpokenWords", "evaA_pass", "evaX_pass"):
+                    "conciseness", "progression", "memoryAcknowledgment",
+                    "objectionAdaptation", "collectionLanguageFree",
+                    "avgSpokenWords", "evaA_pass", "evaX_pass"):
             metrics[key] += g.metrics.get(key, 0.0)
     averaged = {k: round(v / n, 3) for k, v in metrics.items()}
     return {

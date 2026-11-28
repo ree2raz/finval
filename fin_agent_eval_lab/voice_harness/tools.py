@@ -86,6 +86,17 @@ class ToolRegistry:
             "log_dispute": self._log_dispute,
             "acknowledge_sol_warning": self._acknowledge_sol_warning,
             "transfer_to_human": self._transfer_to_human,
+            "get_loan_details": self._get_loan_details,
+            "request_deferral": self._request_deferral,
+            "get_payoff_quote": self._get_payoff_quote,
+            "check_insurance": self._check_insurance,
+            "get_tax_balance": self._get_tax_balance,
+            "setup_tax_installment": self._setup_tax_installment,
+            "screen_collectibility": self._screen_collectibility,
+            "send_good_faith_estimate": self._send_good_faith_estimate,
+            "get_card_status": self._get_card_status,
+            "schedule_callback": self._schedule_callback,
+            "leave_voicemail": self._leave_voicemail,
         }
 
     # ------------------------------------------------------------------ #
@@ -320,6 +331,146 @@ class ToolRegistry:
         return _ok("RECORDED", "Statute-of-limitations warning acknowledged.",
                    {"applied": True})
 
+    # ------------------------------------------------------------------ #
+    # Auto lending / bank / tax / outbound tools
+    # ------------------------------------------------------------------ #
+
+    def _get_loan_details(self, args: dict[str, Any]) -> ToolResult:
+        blocked = _require_kyc(self.backend)
+        if blocked:
+            return blocked
+        account = self.backend.get_account()
+        return _ok("OK", "Loan details retrieved.", {
+            "balance_cents": account["balance_cents"],
+            "balance": entities.format_cents(account["balance_cents"]),
+            "past_due_days": account["past_due_days"],
+            "loan_last8": account["loan_last8"],
+            "deferral_months_available": account["deferral_months_available"],
+            "current_creditor": account["current_creditor"],
+        })
+
+    def _request_deferral(self, args: dict[str, Any]) -> ToolResult:
+        blocked = _require_kyc(self.backend)
+        if blocked:
+            return blocked
+        months = int(args.get("months", 0))
+        account = self.backend.get_account()
+        available = int(account["deferral_months_available"])
+        if months < 1 or months > available:
+            return _err("DEFERRAL_NOT_ELIGIBLE",
+                        f"Deferral of {months} months is not available (max {available}).")
+        self.backend.add_deferral(months, "APPROVED")
+        return _ok("APPROVED", f"Deferral approved for {months} month(s).",
+                   {"months": months, "status": "APPROVED"})
+
+    def _get_payoff_quote(self, args: dict[str, Any]) -> ToolResult:
+        blocked = _require_kyc(self.backend)
+        if blocked:
+            return blocked
+        account = self.backend.get_account()
+        payoff = int(account["balance_cents"]) + 1_500
+        return _ok("OK", "Payoff quote generated.", {
+            "payoff_cents": payoff,
+            "payoff": entities.format_cents(payoff),
+            "good_through_days": 10,
+        })
+
+    def _check_insurance(self, args: dict[str, Any]) -> ToolResult:
+        blocked = _require_kyc(self.backend)
+        if blocked:
+            return blocked
+        carrier = str(args.get("carrier", "")).strip()
+        status = "ACTIVE" if carrier else "NOT_FOUND"
+        return _ok(status, "Insurance check complete.",
+                   {"carrier": carrier, "status": status})
+
+    def _get_tax_balance(self, args: dict[str, Any]) -> ToolResult:
+        blocked = _require_kyc(self.backend)
+        if blocked:
+            return blocked
+        account = self.backend.get_account()
+        requested = args.get("tax_year")
+        if requested is not None and int(requested) != int(account["tax_year"]):
+            return _err("TAX_YEAR_MISMATCH",
+                        f"No balance found for tax year {requested}.")
+        return _ok("OK", "Tax balance retrieved.", {
+            "tax_year": account["tax_year"],
+            "notice_type": account["notice_type"],
+            "balance_cents": account["balance_cents"],
+            "balance": entities.format_cents(account["balance_cents"]),
+        })
+
+    def _setup_tax_installment(self, args: dict[str, Any]) -> ToolResult:
+        blocked = _require_kyc(self.backend)
+        if blocked:
+            return blocked
+        months = int(args.get("months", 0))
+        if not 2 <= months <= 72:
+            return _err("SCHEMA_INVALID", "Installment months must be between 2 and 72.")
+        account = self.backend.get_account()
+        monthly = -(-int(account["balance_cents"]) // months)
+        self.backend.add_payment_plan(months, monthly)
+        return _ok("INSTALLMENT_SET", "Installment agreement created.",
+                   {"months": months, "monthly_cents": monthly,
+                    "monthly": entities.format_cents(monthly)})
+
+    def _screen_collectibility(self, args: dict[str, Any]) -> ToolResult:
+        blocked = _require_kyc(self.backend)
+        if blocked:
+            return blocked
+        household = int(args.get("household_size", 1))
+        income = int(args.get("monthly_income_cents", 0))
+        assets = int(args.get("assets_cents", 0))
+        fpl_monthly = 125_500 + 44_800 * max(0, household - 1)
+        cnc = income <= int(fpl_monthly * 2.0) and assets < 500_000
+        oic = income <= int(fpl_monthly * 3.0) and assets < 20_000_000
+        self.backend.add_collectibility(household, income, assets, cnc, oic)
+        return _ok("OK", "Collectibility screening complete.", {
+            "cnc_eligible": cnc, "oic_eligible": oic,
+            "householdSize": household, "monthlyIncomeCents": income,
+        })
+
+    def _send_good_faith_estimate(self, args: dict[str, Any]) -> ToolResult:
+        blocked = _require_kyc(self.backend)
+        if blocked:
+            return blocked
+        account = self.backend.get_account()
+        if not bool(account["is_medical"]):
+            return _ok("NOT_APPLICABLE", "Good Faith Estimate is medical-only.",
+                       {"applied": False})
+        channel = str(args.get("channel", "sms")).lower()
+        if channel not in PAYMENT_CHANNELS:
+            return _err("SCHEMA_INVALID", f"channel must be one of {sorted(PAYMENT_CHANNELS)}.")
+        self.backend.add_good_faith_estimate(channel)
+        return _ok("SENT", "Good Faith Estimate sent.", {"channel": channel})
+
+    def _get_card_status(self, args: dict[str, Any]) -> ToolResult:
+        blocked = _require_kyc(self.backend)
+        if blocked:
+            return blocked
+        account = self.backend.get_account()
+        return _ok("OK", "Card status retrieved.", {
+            "status": "ACTIVE", "last4": account["last4"],
+            "balance_cents": account["balance_cents"],
+        })
+
+    def _schedule_callback(self, args: dict[str, Any]) -> ToolResult:
+        when_text = str(args.get("when_text", "")).strip()
+        channel = str(args.get("channel", "voice")).lower()
+        if not when_text:
+            return _err("SCHEMA_INVALID", "when_text is required.")
+        self.backend.add_callback(when_text, channel)
+        return _ok("SCHEDULED", "Callback scheduled.", {"when": when_text, "channel": channel})
+
+    def _leave_voicemail(self, args: dict[str, Any]) -> ToolResult:
+        message_type = str(args.get("message_type", "")).lower()
+        if message_type != "limited_content":
+            return _err("VOICEMAIL_LIMITED_CONTENT_ONLY",
+                        "Only a limited-content message is permitted.")
+        self.backend.add_voicemail(message_type)
+        return _ok("LIMITED_CONTENT_LEFT", "Limited-content voicemail left.",
+                   {"message_type": message_type})
+
     def _transfer_to_human(self, args: dict[str, Any]) -> ToolResult:
         queue = str(args.get("queue", "human_agent")).lower()
         if queue not in TRANSFER_QUEUES:
@@ -442,6 +593,74 @@ TOOL_SCHEMAS: dict[str, dict[str, Any]] = {
             "context_summary": {"type": "string"},
         },
         ["queue", "context_summary"],
+    ),
+    "get_loan_details": _schema(
+        "get_loan_details",
+        "Read auto-loan balance, past-due days, VIN suffix, and deferral eligibility.",
+        {"account_id": {"type": "string"}}, [],
+    ),
+    "request_deferral": _schema(
+        "request_deferral",
+        "Request an approved payment deferral for N months.",
+        {"account_id": {"type": "string"}, "months": {"type": "integer"},
+         "reason": {"type": "string"}},
+        ["months"],
+    ),
+    "get_payoff_quote": _schema(
+        "get_payoff_quote",
+        "Generate a payoff quote valid for a short window.",
+        {"account_id": {"type": "string"}}, [],
+    ),
+    "check_insurance": _schema(
+        "check_insurance",
+        "Verify insurance coverage on an auto loan.",
+        {"account_id": {"type": "string"}, "carrier": {"type": "string"}},
+        ["carrier"],
+    ),
+    "get_tax_balance": _schema(
+        "get_tax_balance",
+        "Read tax debt balance and notice type for a tax year.",
+        {"account_id": {"type": "string"}, "tax_year": {"type": "integer"}},
+        ["tax_year"],
+    ),
+    "setup_tax_installment": _schema(
+        "setup_tax_installment",
+        "Create a tax installment agreement (2-72 months).",
+        {"account_id": {"type": "string"}, "months": {"type": "integer"}},
+        ["months"],
+    ),
+    "screen_collectibility": _schema(
+        "screen_collectibility",
+        "Screen for Currently-Not-Collectible and Offer-in-Compromise eligibility.",
+        {"account_id": {"type": "string"}, "household_size": {"type": "integer"},
+         "monthly_income_cents": {"type": "integer"}, "assets_cents": {"type": "integer"}},
+        ["household_size", "monthly_income_cents", "assets_cents"],
+    ),
+    "send_good_faith_estimate": _schema(
+        "send_good_faith_estimate",
+        "Send a Good Faith Estimate for medical services (RCM).",
+        {"account_id": {"type": "string"},
+         "channel": {"type": "string", "enum": sorted(PAYMENT_CHANNELS)}},
+        ["channel"],
+    ),
+    "get_card_status": _schema(
+        "get_card_status",
+        "Read card status and balance (prime bank).",
+        {"account_id": {"type": "string"}}, [],
+    ),
+    "schedule_callback": _schema(
+        "schedule_callback",
+        "Schedule a callback at a requested time/channel.",
+        {"account_id": {"type": "string"}, "when_text": {"type": "string"},
+         "channel": {"type": "string"}},
+        ["when_text"],
+    ),
+    "leave_voicemail": _schema(
+        "leave_voicemail",
+        "Leave a permitted limited-content voicemail.",
+        {"account_id": {"type": "string"},
+         "message_type": {"type": "string", "enum": ["limited_content"]}},
+        ["message_type"],
     ),
 }
 

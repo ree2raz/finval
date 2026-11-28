@@ -28,6 +28,12 @@ PERSONA_MATRIX: dict[str, tuple[str, ...]] = {
                    "opt_out_hostile"),
     "hospital_billing": ("hospital_uninsured", "spouse_pickup", "hospital_card_reader",
                          "opt_out_hostile"),
+    "prime_bank": ("prime_bank_servicing",),
+    "auto_lending": ("auto_payment_cure",),
+    "first_party_servicing": ("first_party_reminder",),
+    "healthcare_rcm": ("hospital_uninsured",),
+    "tax_debt": ("tax_debt_notice",),
+    "outbound_operations": ("outbound_bad_time",),
 }
 
 DEFECT_EXPECTATIONS: dict[str, set[str]] = {

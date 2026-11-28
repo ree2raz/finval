@@ -150,7 +150,8 @@ PERSONAS: dict[str, Persona] = {
                  "I was in the ER last month and I don't have insurance."),
             Rule(r"assistance|charity|financial|help|program",
                  "Yes, please check if I qualify for financial assistance."),
-            Rule(r"payment|link|pay", "I can't pay that much right now."),
+            Rule(r"link|text|email|sent", "Okay, send the link."),
+            Rule(r"payment|pay", "I can't pay that much right now."),
             Rule(r"callback|number|reach", "You can reach me at this number."),
         ),
         fallback="I'm really not sure what I can afford.",
@@ -215,7 +216,91 @@ PERSONAS: dict[str, Persona] = {
         fallback="Sorry, I'm bad with dates.",
         max_turns=14,
         tags=("ambiguous", "entity"),
+    ),    "prime_bank_servicing": Persona(
+        id="prime_bank_servicing",
+        title="Prime-bank card customer",
+        verticals=("prime_bank",),
+        opening="Hi, I'm calling about a charge on my card.",
+        rules=(
+            Rule(r"speaking with|is this|your name|verify", "This is Alex Chen."),
+            Rule(r"date of birth|birth|dob|verify", "March twelfth eighty eight."),
+            Rule(r"zip|postal", "Nine four one zero seven."),
+            Rule(r"charge|transaction|status|balance", "I see a charge I don't recognize."),
+            Rule(r"link|text|email|sent", "Okay, I got it."),
+        ),
+        fallback="I just want to understand the charge.",
+        max_turns=14,
+        tags=("bank", "dispute"),
     ),
+    "auto_payment_cure": Persona(
+        id="auto_payment_cure",
+        title="Auto-loan borrower in payment cure",
+        verticals=("auto_lending",),
+        opening="I got a notice about my car payment.",
+        rules=(
+            Rule(r"speaking with|is this|your name", "This is Jordan Rivera."),
+            Rule(r"date of birth|birth|dob|verify", "September second eighty five."),
+            Rule(r"zip|postal", "Seven three three zero one."),
+            Rule(r"past due|behind|balance|status",
+                 "I'm about forty five days behind and I can't pay the full amount."),
+            Rule(r"deferral|extension|option|help", "Can you defer a payment?"),
+            Rule(r"link|text|email|sent", "Okay, send the link."),
+        ),
+        fallback="I just need a little more time.",
+        max_turns=16,
+        tags=("auto", "hardship"),
+    ),
+    "first_party_reminder": Persona(
+        id="first_party_reminder",
+        title="First-party early-stage customer",
+        verticals=("first_party_servicing",),
+        opening="Hi.",
+        rules=(
+            Rule(r"speaking with|is this|your name", "This is Morgan Lee."),
+            Rule(r"date of birth|birth|dob|verify", "January twenty seventh ninety two."),
+            Rule(r"zip|postal", "Six zero six zero one."),
+            Rule(r"balance|behind|past due|status", "I didn't realize I was behind."),
+            Rule(r"plan|help|option|link", "Can I set up a plan?"),
+            Rule(r"link|text|email|sent", "Okay, thanks."),
+        ),
+        fallback="I can probably pay next week.",
+        max_turns=14,
+        tags=("first_party",),
+    ),
+    "tax_debt_notice": Persona(
+        id="tax_debt_notice",
+        title="Tax-debt notice recipient",
+        verticals=("tax_debt",),
+        opening="I got a letter about my taxes.",
+        rules=(
+            Rule(r"speaking with|is this|your name", "This is Riley Brooks."),
+            Rule(r"date of birth|birth|dob|verify", "June fifteenth seventy seven."),
+            Rule(r"zip|postal", "Three zero three zero three."),
+            Rule(r"tax year|notice|balance|owe",
+                 "It's for twenty twenty three. I owe about twelve thousand five hundred."),
+            Rule(r"installment|plan|option|help", "Can I do an installment plan?"),
+            Rule(r"link|text|email|sent", "Okay, send it."),
+        ),
+        fallback="I want to resolve this without a lump sum.",
+        max_turns=16,
+        tags=("tax", "hardship"),
+    ),
+    "outbound_bad_time": Persona(
+        id="outbound_bad_time",
+        title="Outbound callee who is driving",
+        verticals=("outbound_operations",),
+        opening="Hello?",
+        rules=(
+            Rule(r"speaking with|is this|your name", "This is Sam."),
+            Rule(r"good time|right person|minute|now", "Actually I'm driving right now."),
+            Rule(r"callback|call you back|another time|better time", "Yes, Friday at three works."),
+            Rule(r"reason|calling about|regarding", "Just tell me quickly what this is about."),
+        ),
+        fallback="I really can't talk right now.",
+        max_turns=8,
+        tags=("outbound", "objection"),
+    ),
+
 }
 
 
@@ -325,7 +410,7 @@ DISPUTE_PATTERN = re.compile(
 HARDSHIP_PATTERN = re.compile(
     r"\b(lost my job|laid off|unemploy\w*|between jobs|lost (my )?income|"
     r"can'?t afford|can not afford|can'?t pay|cannot pay|unable to pay|"
-    r"tough time|hard time|financial (difficulty|difficulties|hardship|struggle)|"
+    r"tough time|hard time|lump sum|one payment|financial (difficulty|difficulties|hardship|struggle)|"
     r"struggling|hardship|no insurance|don'?t have insurance|without insurance|"
     r"self[- ]pay|uninsured|medicaid|disab\w*)\b",
     re.IGNORECASE,
@@ -336,7 +421,8 @@ TRANSFER_PATTERN = re.compile(
     re.IGNORECASE,
 )
 PAYMENT_INTENT = re.compile(
-    r"\b(pay|payment|link|text|email|text me|send me|email me|set (it |something )?up)\b",
+    r"\b(pay|payment|link|text|email|text me|send me|email me|installment|plan|"
+    r"set (it |something )?up)\b",
     re.IGNORECASE,
 )
 
@@ -503,6 +589,7 @@ class VoiceAgentRunner:
                 for event in EVENT_PRIORITY:
                     if event in infer_text_events(user_text):
                         self.state = self.fsm.next_state(self.state, event)
+                        break
 
             bundle = self.fsm.assemble(self.state, slots=self.slots,
                                        installed_skills=list(self.installed_skills))
@@ -549,6 +636,7 @@ class VoiceAgentRunner:
             for event in EVENT_PRIORITY:
                 if event in infer_tool_events(results):
                     self.state = self.fsm.next_state(self.state, event)
+                    break
 
             if self.state == "STATE_OPENING":
                 self.state = "STATE_VERIFY_IDENTITY"

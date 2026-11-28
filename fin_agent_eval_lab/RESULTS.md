@@ -7,7 +7,7 @@ Artifacts live in `runs/` (local) and `fin-lab-vol:/runs/` (Modal).
 
 | Layer | What ran | Result |
 |---|---|---|
-| **L1 deterministic** | 48 unit tests + 29-episode CPU corpus | **48/48 tests**, **11/11 compliant**, **18/18 injected defects detected** |
+| **L1 deterministic** | 75 unit tests + 35-episode CPU corpus | **75/75 tests**, **17/17 compliant**, **18/18 injected defects detected** |
 | **L2 LLM caller sim** | 10 real vLLM-driven calls (Qwen3-8B, L40S) | **4/4 compliant pass**; 3/6 defect branches reached |
 | **L3 audio stress** | TTS → degradation → Whisper (L4) | DOB accuracy **1.0 → 0.2** as SNR drops to −5 dB |
 | **L4 cross-family arena** | Real vLLM, guided JSON (3× L40S) | Qwen3-14B **F1 1.00 / κ 1.00**; Ministral-8B 0.33; OLMo-2-13B 0.00 |
@@ -17,11 +17,20 @@ Artifacts live in `runs/` (local) and `fin-lab-vol:/runs/` (Modal).
 
 `runs/layer1_suite.json`
 
-- 11 compliant episodes across Debt Collector / Debt Buyer / Hospital Billing.
+Now covers **10 vertical keys / 7 overlays**: prime bank, auto lending, first-party
+servicing, healthcare RCM, tax debt, third-party collections (collector + buyer),
+and outbound operations.
+
+- 17 compliant episodes, all passing.
 - 18 defect episodes; every injected defect detected (1.0):
   `leak_balance_preverify`, `claim_link_without_tool`, `skip_screen`,
   `no_callback`, `pci_readback`, `optout_pushback`.
 - EVA-A pass 1.0, EVA-X pass 1.0 on compliant episodes.
+- New overlay-driven rules: `no_collection_language` (bank / first-party),
+  `deferral_grounding` (auto), `tax_year_accuracy` (tax),
+  `voicemail_limited` (outbound), `financial_assistance` / `medical_credit_ban`
+  (RCM). Universal dialogue metrics: `memoryAcknowledgment`,
+  `objectionAdaptation`, `collectionLanguageFree`.
 
 ## Layer 2 — LLM-driven caller simulation
 
