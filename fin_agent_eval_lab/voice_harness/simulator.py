@@ -520,6 +520,12 @@ class VoiceAgentRunner:
 
             spoken = turn.spoken_text()
             messages.append({"role": "assistant", "content": spoken or "(tool call)"})
+            # Make tool outcomes visible to an LLM defender on later turns.
+            for call in turn.tool_calls():
+                messages.append({
+                    "role": "tool",
+                    "content": f"{call.name} -> {call.status}: {call.result} {call.data}",
+                })
 
             # Grounded follow-up: tool-only decision, then speak from results.
             if (self.ground_after_tool and decision.action == "tool_call"
@@ -584,7 +590,7 @@ class VoiceAgentRunner:
             episode_id=self.episode_id,
             vertical=self.vertical,
             scenario=self.scenario,
-            persona=caller.persona.id,
+            persona=getattr(getattr(caller, "persona", None), "id", "scripted"),
             turns=turns,
             metadata={
                 "installedSkills": list(self.installed_skills),

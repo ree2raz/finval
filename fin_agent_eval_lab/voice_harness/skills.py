@@ -232,6 +232,7 @@ class CompiledSkills:
     applied: list[str] = field(default_factory=list)
     skipped: list[str] = field(default_factory=list)
     conflicts: list[str] = field(default_factory=list)
+    resolved: list[str] = field(default_factory=list)
     token_estimate: int = 0
 
     def to_dict(self) -> dict[str, Any]:
@@ -240,6 +241,7 @@ class CompiledSkills:
             "applied": self.applied,
             "skipped": self.skipped,
             "conflicts": self.conflicts,
+            "resolved": self.resolved,
             "tokenEstimate": self.token_estimate,
         }
 
@@ -301,6 +303,57 @@ def compile_skills(
         applied=applied,
         skipped=skipped,
         conflicts=conflicts,
+        token_estimate=estimate_tokens(prompt),
+    )
+
+
+def compile_skills_resolved(
+    skill_ids: Iterable[str],
+    state_id: str,
+    vertical: Vertical,
+) -> CompiledSkills:
+    """Compile skills and resolve cross-skill prompt conflicts deterministically.
+
+    The main real conflict is the spoken-word budget: skills ask for 18, 20, 22 or
+    24 words. The resolver keeps the strictest budget (the safest for barge-in),
+    emits it once, and deduplicates identical fragments so no instruction is said
+    twice.
+    """
+
+    compiled = compile_skills(skill_ids, state_id, vertical)
+    if not compiled.conflicts:
+        return compiled
+
+    budgets: list[int] = []
+    fragments: list[str] = []
+    applied: list[str] = []
+
+    for skill_id in sorted(set(skill_ids)):
+        pack = resolve_skill(skill_id, vertical)
+        if pack is None or not pack.applies_to(state_id):
+            continue
+        applied.append(skill_id)
+        fragments.append(f"[SKILL {pack.id} v{pack.version}] {pack.prompt_fragment}")
+        if pack.max_spoken_words is not None:
+            budgets.append(pack.max_spoken_words)
+
+    # Deduplicate fragments while preserving order.
+    seen: set[str] = set()
+    unique = [f for f in fragments if not (f in seen or seen.add(f))]
+
+    resolved_notes: list[str] = []
+    if budgets:
+        strictest = min(budgets)
+        unique.insert(0, f"[SPOKEN BUDGET] Use at most {strictest} words per turn.")
+        resolved_notes.append(f"word_budget={strictest} (from {sorted(set(budgets))})")
+
+    prompt = "\n".join(unique)
+    return CompiledSkills(
+        prompt=prompt,
+        applied=applied,
+        skipped=compiled.skipped,
+        conflicts=[],
+        resolved=resolved_notes,
         token_estimate=estimate_tokens(prompt),
     )
 

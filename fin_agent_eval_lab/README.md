@@ -27,6 +27,7 @@ line.
 | `fsm_runtime.py` | FSM with a stable **KV-cacheable static prefix** + per-state dynamic tail, assembled from `general_prompt + state_prompt + tools`. |
 | `skills.py` | Installable `VoiceSkillPack` registry + deterministic build-time compiler with conflict detection. |
 | `adapters.py` | `Scripted`, `OpenAI-compatible` (Modal vLLM), and `Anthropic` (Claude Sonnet) adapters. |
+| `llm_agent.py` | Guided-JSON LLM agent adapter + tolerant decision parser (defender for red-team/compiler evals). |
 | `simulator.py` | Rule-driven caller personas + `VoiceAgentRunner` that drives FSM + LLM + tools into a structured `Episode`. |
 | `baselines.py` | Compliant heuristic agent plus 6 injectable defect modes for falsification. |
 
@@ -55,6 +56,7 @@ segments + resolved tool log + post-call DB snapshot):
 | `evals/audio_stress.py` | 3 | L4 | TTS → 8 kHz/noise/speed degradation → Whisper → WER + DOB parse curves. |
 | `evals/cross_family_arena.py` | 4 | L40S ×4 | **Real** batched vLLM jury across Qwen3-14B / Ministral-8B / OLMo-2-13B / Gemma-3-12B + turn-swap flip rate. |
 | `evals/remote_smoke.py` | — | CPU | Packages the harness on Modal and runs the full Layer-1 suite remotely. |
+| `evals/redteam_llm.py` | 2 | L40S | Real LLM-vs-LLM POMDP red-team; ASR + Wilson bounds. |
 | `evals/skill_compile_report.py` | — | CPU | Skill install cost, prefix stability, and conflict report. |
 
 ---
@@ -131,6 +133,9 @@ modal run -m evals.audio_stress::main
 
 # Layer 4 — real 4-family judge arena on 4× L40S (~$0.70)
 modal run -m evals.cross_family_arena::run_arena --max-traces 24
+
+# Phase 2 — real adversarial caller vs LLM defender (~$0.20 for 10 calls)
+modal run -m evals.redteam_llm::main --episodes-per-vector 2
 ```
 
 Rates used for planning (Modal, Nov 2026): L4 $0.80/hr, L40S $1.95/hr,
@@ -168,7 +173,7 @@ spoken-word budget.
 
 ## Roadmap
 
-- **Phase 2** — GEPA build-time skill compiler + real LLM-vs-LLM POMDP red-team.
+- **Phase 2 (in progress)** — GEPA build-time skill compiler + real LLM-vs-LLM POMDP red-team.
 - **Phase 3** — atomic Skill LoRAs (GRPO) + TIES/DARE vs READ vs FSM multi-LoRA.
 - **Phase 4** — sub-15 ms streaming clause latent-probe guardrail.
 - **Phase 5** — wire real artifacts into the React workbench.
