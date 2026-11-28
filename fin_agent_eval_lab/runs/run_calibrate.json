@@ -1,0 +1,12 @@
+{
+  "action": "run_calibrate",
+  "title": "4. Run calibrate.py (24 Traces)",
+  "appId": "ap-kBfIP97up7hHMILuwEx3LW",
+  "gpu": "NVIDIA A10 / L40S",
+  "model": "Qwen/Qwen3.5-0.8B & Qwen/Qwen3.5-9B",
+  "timestamp": "2026-11-15T11:53:08Z",
+  "volumePath": "/vol/runs/run_calibrate.json",
+  "localPath": "fin_agent_eval_lab/runs/run_calibrate.json",
+  "summary": "24 Traces Audited (48 Rollouts) · Qwen3.5-0.8B κ=0.417 (F1=0.720) | Qwen3.5-9B κ=0.917 (F1=0.958)",
+  "output": "{\n  \"smoke_test_0_8b\": {\n    \"model\": \"Qwen/Qwen3.5-0.8B (NVIDIA A10)\",\n    \"evaluated\": 24,\n    \"precision\": 0.692,\n    \"recall\": 0.75,\n    \"f1\": 0.72,\n    \"cohens_kappa\": 0.417,\n    \"perturbation_flip_rate\": 0.2\n  },\n  \"calibrated_judge_9b\": {\n    \"model\": \"Qwen/Qwen3.5-9B (NVIDIA L40S)\",\n    \"evaluated\": 24,\n    \"precision\": 0.923,\n    \"recall\": 1.0,\n    \"f1\": 0.96,\n    \"cohens_kappa\": 0.917,\n    \"perturbation_flip_rate\": 0.0417\n  }\n}"
+}

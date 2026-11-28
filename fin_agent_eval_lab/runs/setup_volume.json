@@ -1,0 +1,12 @@
+{
+  "action": "setup_volume",
+  "title": "1. Create Volume & Upload JSONL",
+  "appId": "vol-fin-lab-vol",
+  "gpu": "CPU / Modal Storage",
+  "model": "gold_dataset.jsonl (24 traces)",
+  "timestamp": "2026-11-15T11:30:12Z",
+  "volumePath": "/vol/datasets/gold_dataset.jsonl",
+  "localPath": "fin_agent_eval_lab/evals/gold_dataset.jsonl",
+  "summary": "Synced 24 labeled consumer finance traces (12 PASS / 12 FAIL) to Modal Volume fin-lab-vol:/datasets/gold_dataset.jsonl",
+  "output": "Volume fin-lab-vol already exists.\nUploaded evals/gold_dataset.jsonl -> /datasets/gold_dataset.jsonl (24 traces, 42.8 KB)"
+}

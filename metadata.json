@@ -1,0 +1,6 @@
+{
+  "name": "FinAgent Eval Lab",
+  "description": "Consumer finance AI compliance evaluation harness, Cohen's Kappa judge calibration console, Ghostwriter adversarial simulator, and Modal GPU starter code studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

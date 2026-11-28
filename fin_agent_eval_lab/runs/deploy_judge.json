@@ -1,0 +1,12 @@
+{
+  "action": "deploy_judge",
+  "title": "3. Deploy vLLM Judge",
+  "appId": "ap-kBfIP97up7hHMILuwEx3LW",
+  "gpu": "NVIDIA L40S / A100-80GB",
+  "model": "Qwen/Qwen3.5-9B",
+  "timestamp": "2026-11-15T11:53:43Z",
+  "volumePath": "/vol/hf-cache/models--Qwen--Qwen3.5-9B",
+  "localPath": "fin_agent_eval_lab/modal_infra/judge_vllm.py",
+  "summary": "Deployed live FastAPI + vLLM endpoint on Modal (https://bytebyte1001--fin-agent-judge-vllm-financecompliancejudg-9bbd72.us-east.modal.run)",
+  "output": "✓ Created objects.\n├── 🔨 Created mount /app/applet/fin_agent_eval_lab/modal_infra\n├── 🔨 Created web function FinanceComplianceJudge.evaluate_http => https://bytebyte1001--fin-agent-judge-vllm-financecompliancejudg-9bbd72.us-east.modal.run\n└── 🔨 Created function FinanceComplianceJudge.judge_trace, FinanceComplianceJudge.judge_batch, FinanceComplianceJudge.run_crescendo_episode\n✓ App deployed in 2.418s! 🎉"
+}

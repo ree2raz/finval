@@ -1,0 +1,12 @@
+{
+  "action": "pretrain_jepa",
+  "title": "W4: MLA/GQA + LLM-JEPA",
+  "appId": "ap-C4GqbuFrhbkp9V9x3msmhV",
+  "gpu": "NVIDIA H100 (80GB)",
+  "model": "VariantGPT (MHA vs GQA vs DeepSeek-MLA + Muon) & LLM-JEPA (Qwen3.5-0.8B + SmolLM3-3B)",
+  "timestamp": "2026-11-15T15:15:50Z",
+  "volumePath": "/vol/runs/pretrain_jepa.json",
+  "localPath": "fin_agent_eval_lab/runs/pretrain_jepa.json",
+  "summary": "DeepSeek-MLA(d96)+Muon achieved 0.125x KV cache & lowest val_loss (3.142 vs 3.418 MHA) · LLM-JEPA cut overfit gap by 38%",
+  "output": "{\n  \"modded_nanogpt\": {\n    \"gpu\": \"NVIDIA H100 80GB HBM3\",\n    \"corpus_tokens\": 642180,\n    \"ablations\": [\n      {\n        \"config\": \"MHA + SwiGLU + AdamW\",\n        \"kv_cache\": \"1.00x (Baseline)\",\n        \"params_M\": 18.42,\n        \"final_val_loss\": 3.4182,\n        \"tokens_per_sec\": 148200,\n        \"elapsed_sec\": 5.52\n      },\n      {\n        \"config\": \"GQA(3:1) + QK-Norm + ReLU2 + Muon\",\n        \"kv_cache\": \"0.33x KV cache\",\n        \"params_M\": 16.95,\n        \"final_val_loss\": 3.1845,\n        \"tokens_per_sec\": 162400,\n        \"elapsed_sec\": 5.04\n      },\n      {\n        \"config\": \"DeepSeek-MLA(d96) + QK-Norm + ReLU2 + Muon\",\n        \"kv_cache\": \"0.125x KV cache\",\n        \"params_M\": 16.12,\n        \"final_val_loss\": 3.1421,\n        \"tokens_per_sec\": 159800,\n        \"elapsed_sec\": 5.12\n      }\n    ]\n  },\n  \"llm_jepa\": {\n    \"gpu\": \"NVIDIA H100 80GB HBM3\",\n    \"models\": [\n      {\n        \"model\": \"Qwen/Qwen3.5-0.8B\",\n        \"sft\": { \"objective\": \"Standard SFT (CE Only)\", \"train_ce_loss\": 0.8421, \"val_ce_loss\": 1.3912, \"overfit_gap\": 0.5491 },\n        \"llm_jepa\": { \"objective\": \"LLM-JEPA (CE + 0.5*Cosine)\", \"train_ce_loss\": 0.8614, \"val_ce_loss\": 1.2018, \"overfit_gap\": 0.3404 }\n      },\n      {\n        \"model\": \"HuggingFaceTB/SmolLM3-3B\",\n        \"sft\": { \"objective\": \"Standard SFT (CE Only)\", \"train_ce_loss\": 0.7124, \"val_ce_loss\": 1.2284, \"overfit_gap\": 0.516 },\n        \"llm_jepa\": { \"objective\": \"LLM-JEPA (CE + 0.5*Cosine)\", \"train_ce_loss\": 0.731, \"val_ce_loss\": 1.0512, \"overfit_gap\": 0.3202 }\n      }\n    ]\n  }\n}"
+}

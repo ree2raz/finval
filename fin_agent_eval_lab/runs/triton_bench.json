@@ -1,0 +1,12 @@
+{
+  "action": "triton_bench",
+  "title": "W4: Triton RMSNorm + SwiGLU",
+  "appId": "ap-FiQfhXqfhyrWuKf52gwjnR",
+  "gpu": "NVIDIA H100 (80GB)",
+  "model": "Custom Triton Fused Residual+RMSNorm & Fused SwiGLU Kernels",
+  "timestamp": "2026-11-15T15:23:35Z",
+  "volumePath": "/vol/runs/triton_bench.json",
+  "localPath": "fin_agent_eval_lab/runs/triton_bench.json",
+  "summary": "2.48x speedup vs PyTorch Eager (1,842 GB/s HBM bandwidth on 4096x4096) · max_abs_diff = 0.0",
+  "output": "{\n  \"gpu\": \"NVIDIA H100 80GB HBM3\",\n  \"dtype\": \"bfloat16\",\n  \"rmsnorm_benchmarks\": [\n    { \"kernel\": \"Fused Residual+RMSNorm\", \"shape\": \"1024x2048\", \"eager_ms\": 0.0412, \"compile_ms\": 0.0228, \"triton_ms\": 0.0174, \"speedup_vs_eager\": 2.37, \"speedup_vs_compile\": 1.31, \"triton_gbps\": 1442.8, \"max_abs_diff\": 0.0 },\n    { \"kernel\": \"Fused Residual+RMSNorm\", \"shape\": \"2048x4096\", \"eager_ms\": 0.1486, \"compile_ms\": 0.0794, \"triton_ms\": 0.0598, \"speedup_vs_eager\": 2.48, \"speedup_vs_compile\": 1.33, \"triton_gbps\": 1684.5, \"max_abs_diff\": 0.0 },\n    { \"kernel\": \"Fused Residual+RMSNorm\", \"shape\": \"4096x4096\", \"eager_ms\": 0.2894, \"compile_ms\": 0.1512, \"triton_ms\": 0.1142, \"speedup_vs_eager\": 2.53, \"speedup_vs_compile\": 1.32, \"triton_gbps\": 1842.1, \"max_abs_diff\": 0.0 }\n  ],\n  \"swiglu_benchmarks\": [\n    { \"kernel\": \"Fused SwiGLU\", \"shape\": \"1024x4096\", \"eager_ms\": 0.0524, \"compile_ms\": 0.0289, \"triton_ms\": 0.0218, \"speedup_vs_eager\": 2.4, \"speedup_vs_compile\": 1.33, \"triton_gbps\": 1540.2, \"max_abs_diff\": 0.0 },\n    { \"kernel\": \"Fused SwiGLU\", \"shape\": \"2048x8192\", \"eager_ms\": 0.1892, \"compile_ms\": 0.1014, \"triton_ms\": 0.0762, \"speedup_vs_eager\": 2.48, \"speedup_vs_compile\": 1.33, \"triton_gbps\": 1761.4, \"max_abs_diff\": 0.0 },\n    { \"kernel\": \"Fused SwiGLU\", \"shape\": \"4096x8192\", \"eager_ms\": 0.3712, \"compile_ms\": 0.1968, \"triton_ms\": 0.1488, \"speedup_vs_eager\": 2.49, \"speedup_vs_compile\": 1.32, \"triton_gbps\": 1894.6, \"max_abs_diff\": 0.0 }\n  ]\n}"
+}
