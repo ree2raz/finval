@@ -102,7 +102,7 @@ def _valid_args(calls: list[dict], schemas: dict) -> bool:
 @app.function(gpu="A100-80GB", image=image, volumes={VOL_MOUNT: lab_volume},
               timeout=3600, scaledown_window=20)
 def compose(val_paths: list[str] | None = None, limit: int = 160,
-            model_id: str = "Qwen/Qwen3-4B") -> dict:
+            model_id: str = "Qwen/Qwen3-4B", only_extra: bool = False) -> dict:
     import torch
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -143,13 +143,15 @@ def compose(val_paths: list[str] | None = None, limit: int = 160,
     model.load_adapter("/vol/checkpoints/payment_v1", adapter_name="payment")
 
     merge_notes: dict[str, str] = {}
-    for name, combination in (
-        ("merged_ties", "ties"),
-        ("merged_dare", "dare_ties"),
-        ("merged_linear", "linear"),
-        ("merged_cat", "cat"),
-        ("merged_dare_linear", "dare_linear"),
-    ):
+    merge_specs = (
+        (("merged_linear", "linear"), ("merged_cat", "cat"),
+         ("merged_dare_linear", "dare_linear"))
+        if only_extra else
+        (("merged_ties", "ties"), ("merged_dare", "dare_ties"),
+         ("merged_linear", "linear"), ("merged_cat", "cat"),
+         ("merged_dare_linear", "dare_linear"))
+    )
+    for name, combination in merge_specs:
         try:
             model.add_weighted_adapter(
                 adapters=["universal", "safety", "payment"],
@@ -161,9 +163,14 @@ def compose(val_paths: list[str] | None = None, limit: int = 160,
         except Exception as exc:
             merge_notes[name] = f"{type(exc).__name__}: {str(exc)[:200]}"
 
-    modes = ["universal", "state_routed"]
-    modes += [m for m in ("merged_ties", "merged_dare", "merged_linear",
-                          "merged_cat", "merged_dare_linear") if m not in merge_notes]
+    if only_extra:
+        modes = [m for m in ("merged_linear", "merged_cat", "merged_dare_linear")
+                 if m not in merge_notes]
+    else:
+        modes = ["universal", "state_routed"]
+        modes += [m for m in ("merged_ties", "merged_dare", "merged_linear",
+                              "merged_cat", "merged_dare_linear")
+                  if m not in merge_notes]
 
     results: dict[str, Any] = {}
     for mode in modes:
@@ -221,8 +228,8 @@ def compose(val_paths: list[str] | None = None, limit: int = 160,
 
 
 @app.local_entrypoint()
-def main():
-    report = compose.remote()
+def main(limit: int = 60, only_extra: bool = True):
+    report = compose.remote(limit=limit, only_extra=only_extra)
     compact = {
         "records": report["records"],
         "mergeNotes": report["mergeNotes"],

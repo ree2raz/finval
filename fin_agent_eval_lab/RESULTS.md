@@ -210,7 +210,7 @@ Key mechanics:
 | Adapter | Overall | Safety subset | Payment subset |
 |---|---|---|---|
 | `universal_v2` | action .982 · tool .891 · args .855 | 1.0 / 1.0 / 1.0 | .75 / .00 / .50 |
-| `universal_v3` (balanced) | action 1.0 · tool 1.0 | **1.0 / 1.0 / 1.0** | **1.0 / 1.0 / 1.0** |
+| `universal_v3` (balanced) | action 1.0 · tool 1.0 (n=120) | **1.0 / 1.0 / 1.0** | **1.0 / 1.0 / 1.0** |
 | `safety_v1` | 1.0 | 1.0 (n=14) | — |
 | `payment_v1` (96 records) | .75 / .25 / 1.0 | — | .75 / .25 / 1.0 |
 
@@ -229,6 +229,10 @@ Key mechanics:
 
 TIES merging destroys safety behavior; DARE preserves it but loses overall
 accuracy; routing does not beat the balanced universal adapter on this data.
+
+The additional `linear` / `CAT` / `DARE-linear` modes were attempted twice but
+overran (>50 min and >17 min) on the merge step and were stopped; the essential
+TIES-vs-DARE comparison above is complete.
 
 ### Zero-shot cross-vertical transfer
 
