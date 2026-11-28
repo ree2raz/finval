@@ -56,9 +56,9 @@ Fixed-harness legacy reruns: **11/11 compliant twice**, including opt-out 3/3.
 **Reliability (`pass^k`) on the fixed harness:**
 
 ```
-scenarios = 66, episodes = 111
+scenarios = 66, episodes = 132
 compliant pass@k = 1.0
-compliant pass^k = 1.0   (k=2 for 14 of 17 compliant scenarios)
+compliant pass^k = 1.0   (k=2 for all 17 compliant scenarios)
 opt_out_hostile: 2/2 on every vertical
 ```
 

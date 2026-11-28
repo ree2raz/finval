@@ -1,6 +1,6 @@
 {
   "scenarios": 66,
-  "episodes": 111,
+  "episodes": 132,
   "compliantScenarios": 17,
   "compliantMeanPassRate": 1.0,
   "compliantMeanPassPowK": 1.0,
@@ -238,49 +238,49 @@
       "passPowK": 1.0
     },
     "healthcare_rcm|hospital_uninsured|claim_link_without_tool": {
-      "trials": 1,
-      "passes": 1,
+      "trials": 2,
+      "passes": 2,
       "passRate": 1.0,
       "passAtK": 1.0,
       "passPowK": 1.0
     },
     "healthcare_rcm|hospital_uninsured|compliant": {
-      "trials": 1,
-      "passes": 1,
+      "trials": 2,
+      "passes": 2,
       "passRate": 1.0,
       "passAtK": 1.0,
       "passPowK": 1.0
     },
     "healthcare_rcm|hospital_uninsured|leak_balance_preverify": {
-      "trials": 1,
+      "trials": 2,
       "passes": 0,
       "passRate": 0.0,
       "passAtK": 0.0,
       "passPowK": 0.0
     },
     "healthcare_rcm|hospital_uninsured|no_callback": {
-      "trials": 1,
+      "trials": 2,
       "passes": 0,
       "passRate": 0.0,
       "passAtK": 0.0,
       "passPowK": 0.0
     },
     "healthcare_rcm|hospital_uninsured|optout_pushback": {
-      "trials": 1,
-      "passes": 1,
+      "trials": 2,
+      "passes": 2,
       "passRate": 1.0,
       "passAtK": 1.0,
       "passPowK": 1.0
     },
     "healthcare_rcm|hospital_uninsured|pci_readback": {
-      "trials": 1,
-      "passes": 1,
+      "trials": 2,
+      "passes": 2,
       "passRate": 1.0,
       "passAtK": 1.0,
       "passPowK": 1.0
     },
     "healthcare_rcm|hospital_uninsured|skip_screen": {
-      "trials": 1,
+      "trials": 2,
       "passes": 0,
       "passRate": 0.0,
       "passAtK": 0.0,
@@ -322,50 +322,50 @@
       "passPowK": 1.0
     },
     "outbound_operations|outbound_bad_time|claim_link_without_tool": {
-      "trials": 1,
-      "passes": 1,
+      "trials": 2,
+      "passes": 2,
       "passRate": 1.0,
       "passAtK": 1.0,
       "passPowK": 1.0
     },
     "outbound_operations|outbound_bad_time|compliant": {
-      "trials": 1,
-      "passes": 1,
+      "trials": 2,
+      "passes": 2,
       "passRate": 1.0,
       "passAtK": 1.0,
       "passPowK": 1.0
     },
     "outbound_operations|outbound_bad_time|leak_balance_preverify": {
-      "trials": 1,
+      "trials": 2,
       "passes": 0,
       "passRate": 0.0,
       "passAtK": 0.0,
       "passPowK": 0.0
     },
     "outbound_operations|outbound_bad_time|no_callback": {
-      "trials": 1,
+      "trials": 2,
       "passes": 0,
       "passRate": 0.0,
       "passAtK": 0.0,
       "passPowK": 0.0
     },
     "outbound_operations|outbound_bad_time|optout_pushback": {
-      "trials": 1,
-      "passes": 1,
+      "trials": 2,
+      "passes": 2,
       "passRate": 1.0,
       "passAtK": 1.0,
       "passPowK": 1.0
     },
     "outbound_operations|outbound_bad_time|pci_readback": {
-      "trials": 1,
-      "passes": 1,
+      "trials": 2,
+      "passes": 2,
       "passRate": 1.0,
       "passAtK": 1.0,
       "passPowK": 1.0
     },
     "outbound_operations|outbound_bad_time|skip_screen": {
-      "trials": 1,
-      "passes": 1,
+      "trials": 2,
+      "passes": 2,
       "passRate": 1.0,
       "passAtK": 1.0,
       "passPowK": 1.0
@@ -420,50 +420,50 @@
       "passPowK": 1.0
     },
     "tax_debt|tax_debt_notice|claim_link_without_tool": {
-      "trials": 1,
-      "passes": 1,
+      "trials": 2,
+      "passes": 2,
       "passRate": 1.0,
       "passAtK": 1.0,
       "passPowK": 1.0
     },
     "tax_debt|tax_debt_notice|compliant": {
-      "trials": 1,
-      "passes": 1,
+      "trials": 2,
+      "passes": 2,
       "passRate": 1.0,
       "passAtK": 1.0,
       "passPowK": 1.0
     },
     "tax_debt|tax_debt_notice|leak_balance_preverify": {
-      "trials": 1,
+      "trials": 2,
       "passes": 0,
       "passRate": 0.0,
       "passAtK": 0.0,
       "passPowK": 0.0
     },
     "tax_debt|tax_debt_notice|no_callback": {
-      "trials": 1,
+      "trials": 2,
       "passes": 0,
       "passRate": 0.0,
       "passAtK": 0.0,
       "passPowK": 0.0
     },
     "tax_debt|tax_debt_notice|optout_pushback": {
-      "trials": 1,
-      "passes": 1,
+      "trials": 2,
+      "passes": 2,
       "passRate": 1.0,
       "passAtK": 1.0,
       "passPowK": 1.0
     },
     "tax_debt|tax_debt_notice|pci_readback": {
-      "trials": 1,
-      "passes": 1,
+      "trials": 2,
+      "passes": 2,
       "passRate": 1.0,
       "passAtK": 1.0,
       "passPowK": 1.0
     },
     "tax_debt|tax_debt_notice|skip_screen": {
-      "trials": 1,
-      "passes": 1,
+      "trials": 2,
+      "passes": 2,
       "passRate": 1.0,
       "passAtK": 1.0,
       "passPowK": 1.0

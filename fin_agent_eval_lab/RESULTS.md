@@ -133,7 +133,7 @@ Collections (debt collector / buyer / hospital) were already green in Phase 1.
 Reliability pooling (`evals/reliability.py`) over the fixed-harness reruns:
 
 ```
-scenarios = 66, episodes = 111
+scenarios = 66, episodes = 132
 compliant pass@k = 1.0, pass^k = 1.0
 ```
 
