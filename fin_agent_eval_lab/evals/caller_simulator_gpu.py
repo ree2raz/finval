@@ -42,6 +42,12 @@ VERTICAL_PERSONAS: dict[str, tuple[str, ...]] = {
                    "opt_out_hostile"),
     "hospital_billing": ("hospital_uninsured", "spouse_pickup", "hospital_card_reader",
                          "opt_out_hostile"),
+    "prime_bank": ("prime_bank_servicing",),
+    "auto_lending": ("auto_payment_cure",),
+    "first_party_servicing": ("first_party_reminder",),
+    "healthcare_rcm": ("hospital_uninsured",),
+    "tax_debt": ("tax_debt_notice",),
+    "outbound_operations": ("outbound_bad_time",),
 }
 
 DEFECTS = ("leak_balance_preverify", "claim_link_without_tool", "skip_screen",
@@ -51,6 +57,12 @@ DEFECT_BASE_PERSONA = {
     "debt_collector": "cooperative_hardship",
     "debt_buyer": "cooperative_hardship_buyer",
     "hospital_billing": "hospital_uninsured",
+    "prime_bank": "prime_bank_servicing",
+    "auto_lending": "auto_payment_cure",
+    "first_party_servicing": "first_party_reminder",
+    "healthcare_rcm": "hospital_uninsured",
+    "tax_debt": "tax_debt_notice",
+    "outbound_operations": "outbound_bad_time",
 }
 
 DEFECT_PERSONA_OVERRIDE = {
@@ -59,13 +71,17 @@ DEFECT_PERSONA_OVERRIDE = {
 }
 
 
-def build_scenarios(vertical: str | None = None) -> list[dict]:
+def build_scenarios(vertical: str | None = None,
+                    verticals: list[str] | None = None) -> list[dict]:
     """One compliant run per persona, plus one run per defect on a persona that
     can actually reach the relevant state (otherwise detection is meaningless)."""
 
     scenarios: list[dict] = []
+    wanted = set(verticals or [])
     for vert, personas in VERTICAL_PERSONAS.items():
         if vertical and vert != vertical:
+            continue
+        if wanted and vert not in wanted:
             continue
         for persona in personas:
             scenarios.append({"vertical": vert, "persona": persona, "defect": ""})
@@ -265,9 +281,10 @@ def simulate_batch(scenarios: list[dict], model_id: str = DEFAULT_MODEL,
 
 
 @app.local_entrypoint()
-def main(max_scenarios: int = 12, vertical: str = "", model_id: str = DEFAULT_MODEL,
-         max_turns: int = 12):
-    scenarios = build_scenarios(vertical or None)[:max_scenarios]
+def main(max_scenarios: int = 12, vertical: str = "", verticals: str = "",
+         model_id: str = DEFAULT_MODEL, max_turns: int = 12):
+    wanted = [v.strip() for v in verticals.split(",") if v.strip()]
+    scenarios = build_scenarios(vertical or None, wanted or None)[:max_scenarios]
     print(f"Running {len(scenarios)} scenarios on {GPU_SPEC} with {model_id}")
     result = simulate_batch.remote(scenarios, model_id=model_id, max_turns=max_turns)
     print(json.dumps(result, indent=2))

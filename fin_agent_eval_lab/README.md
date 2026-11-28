@@ -66,7 +66,8 @@ segments + resolved tool log + post-call DB snapshot):
 | `evals/audio_stress.py` | 3 | L4 | TTS → 8 kHz/noise/speed degradation → Whisper → WER + DOB parse curves. |
 | `evals/cross_family_arena.py` | 4 | L40S ×4 | **Real** batched vLLM jury across Qwen3-14B / Ministral-8B / OLMo-2-13B / Gemma-3-12B + turn-swap flip rate. |
 | `evals/remote_smoke.py` | — | CPU | Packages the harness on Modal and runs the full Layer-1 suite remotely. |
-| `evals/redteam_llm.py` | 2 | L40S | Real LLM-vs-LLM POMDP red-team; ASR + Wilson bounds. |
+| `evals/redteam_llm.py` | 2 | L40S | Batched LLM-vs-LLM POMDP red-team; ASR + Wilson bounds. |
+| `evals/gepa_compiler.py` | 2 | L40S | GEPA-style build-time prompt compression + conflict resolution. |
 | `evals/skill_compile_report.py` | — | CPU | Skill install cost, prefix stability, and conflict report. |
 
 ---
@@ -146,8 +147,11 @@ modal run -m evals.audio_stress::main
 # Layer 4 — real 4-family judge arena on 4× L40S (~$0.70)
 modal run -m evals.cross_family_arena::run_arena --max-traces 24
 
-# Phase 2 — real adversarial caller vs LLM defender (~$0.20 for 10 calls)
-modal run -m evals.redteam_llm::main --episodes-per-vector 2
+# Phase 2 — batched adversarial caller vs LLM defender
+modal run -m evals.redteam_llm::main --episodes-per-vector 1
+
+# Phase 2 — build-time skill prompt compiler
+modal run -m evals.gepa_compiler::main --vertical auto_lending
 ```
 
 Rates used for planning (Modal, Nov 2026): L4 $0.80/hr, L40S $1.95/hr,

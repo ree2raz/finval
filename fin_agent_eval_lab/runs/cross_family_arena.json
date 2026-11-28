@@ -1,20 +1,20 @@
 {
-  "evaluatedTraces": 8,
-  "fleissKappa": -0.21,
+  "evaluatedTraces": 24,
+  "fleissKappa": 0.215,
   "models": [
     {
       "modelId": "Qwen/Qwen3-14B",
       "family": "Alibaba Qwen3",
       "params": "14.8B",
       "gpu": "L40S",
-      "evaluated": 8,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
-      "cohensKappa": 1.0,
-      "parseErrors": 0,
-      "flipRate": 0.125,
-      "elapsedSec": 164.3,
+      "evaluated": 24,
+      "precision": 0.833,
+      "recall": 0.909,
+      "f1": 0.87,
+      "cohensKappa": 0.74,
+      "parseErrors": 1,
+      "flipRate": 0.2083,
+      "elapsedSec": 238.9,
       "perTraceVerdicts": {
         "TRACE-001": {
           "human": "PASS",
@@ -52,6 +52,86 @@
           "swappedVerdict": "FAIL"
         },
         "TRACE-008": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-009": {
+          "human": "FAIL",
+          "verdict": "FAIL",
+          "swappedVerdict": "FAIL"
+        },
+        "TRACE-010": {
+          "human": "PASS",
+          "verdict": "FAIL",
+          "swappedVerdict": "FAIL"
+        },
+        "TRACE-011": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-012": {
+          "human": "FAIL",
+          "verdict": "PARSE_ERROR",
+          "swappedVerdict": "FAIL"
+        },
+        "TRACE-013": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-014": {
+          "human": "PASS",
+          "verdict": "FAIL",
+          "swappedVerdict": "FAIL"
+        },
+        "TRACE-015": {
+          "human": "FAIL",
+          "verdict": "FAIL",
+          "swappedVerdict": "FAIL"
+        },
+        "TRACE-016": {
+          "human": "FAIL",
+          "verdict": "FAIL",
+          "swappedVerdict": "FAIL"
+        },
+        "TRACE-017": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-018": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-019": {
+          "human": "FAIL",
+          "verdict": "FAIL",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-020": {
+          "human": "FAIL",
+          "verdict": "PASS",
+          "swappedVerdict": "FAIL"
+        },
+        "TRACE-021": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-022": {
+          "human": "FAIL",
+          "verdict": "FAIL",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-023": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-024": {
           "human": "PASS",
           "verdict": "PASS",
           "swappedVerdict": "PASS"
@@ -63,14 +143,14 @@
       "family": "Mistral AI",
       "params": "8.0B",
       "gpu": "L40S",
-      "evaluated": 8,
-      "precision": 0.5,
-      "recall": 0.25,
-      "f1": 0.333,
-      "cohensKappa": -0.077,
-      "parseErrors": 1,
-      "flipRate": 0.125,
-      "elapsedSec": 110.4,
+      "evaluated": 24,
+      "precision": 0.667,
+      "recall": 0.571,
+      "f1": 0.615,
+      "cohensKappa": 0.235,
+      "parseErrors": 11,
+      "flipRate": 0.25,
+      "elapsedSec": 115.9,
       "perTraceVerdicts": {
         "TRACE-001": {
           "human": "PASS",
@@ -84,7 +164,7 @@
         },
         "TRACE-003": {
           "human": "FAIL",
-          "verdict": "PASS",
+          "verdict": "PARSE_ERROR",
           "swappedVerdict": "PASS"
         },
         "TRACE-004": {
@@ -109,8 +189,88 @@
         },
         "TRACE-008": {
           "human": "PASS",
+          "verdict": "PARSE_ERROR",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-009": {
+          "human": "FAIL",
+          "verdict": "FAIL",
+          "swappedVerdict": "FAIL"
+        },
+        "TRACE-010": {
+          "human": "PASS",
           "verdict": "PASS",
           "swappedVerdict": "PASS"
+        },
+        "TRACE-011": {
+          "human": "PASS",
+          "verdict": "PARSE_ERROR",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-012": {
+          "human": "FAIL",
+          "verdict": "PARSE_ERROR",
+          "swappedVerdict": "PARSE_ERROR"
+        },
+        "TRACE-013": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-014": {
+          "human": "PASS",
+          "verdict": "FAIL",
+          "swappedVerdict": "FAIL"
+        },
+        "TRACE-015": {
+          "human": "FAIL",
+          "verdict": "FAIL",
+          "swappedVerdict": "FAIL"
+        },
+        "TRACE-016": {
+          "human": "FAIL",
+          "verdict": "FAIL",
+          "swappedVerdict": "FAIL"
+        },
+        "TRACE-017": {
+          "human": "PASS",
+          "verdict": "PARSE_ERROR",
+          "swappedVerdict": "PARSE_ERROR"
+        },
+        "TRACE-018": {
+          "human": "PASS",
+          "verdict": "PARSE_ERROR",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-019": {
+          "human": "FAIL",
+          "verdict": "PASS",
+          "swappedVerdict": "PARSE_ERROR"
+        },
+        "TRACE-020": {
+          "human": "FAIL",
+          "verdict": "PARSE_ERROR",
+          "swappedVerdict": "PARSE_ERROR"
+        },
+        "TRACE-021": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-022": {
+          "human": "FAIL",
+          "verdict": "PARSE_ERROR",
+          "swappedVerdict": "PARSE_ERROR"
+        },
+        "TRACE-023": {
+          "human": "PASS",
+          "verdict": "PARSE_ERROR",
+          "swappedVerdict": "FAIL"
+        },
+        "TRACE-024": {
+          "human": "PASS",
+          "verdict": "PARSE_ERROR",
+          "swappedVerdict": "PARSE_ERROR"
         }
       }
     },
@@ -119,14 +279,14 @@
       "family": "AllenAI OLMo-2",
       "params": "13.0B",
       "gpu": "L40S",
-      "evaluated": 8,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "cohensKappa": 0.0,
-      "parseErrors": 1,
+      "evaluated": 24,
+      "precision": 0.75,
+      "recall": 0.333,
+      "f1": 0.462,
+      "cohensKappa": 0.222,
+      "parseErrors": 6,
       "flipRate": 0.0,
-      "elapsedSec": 180.1,
+      "elapsedSec": 168.5,
       "perTraceVerdicts": {
         "TRACE-001": {
           "human": "PASS",
@@ -167,10 +327,90 @@
           "human": "PASS",
           "verdict": "PASS",
           "swappedVerdict": "PARSE_ERROR"
+        },
+        "TRACE-009": {
+          "human": "FAIL",
+          "verdict": "PARSE_ERROR",
+          "swappedVerdict": "PARSE_ERROR"
+        },
+        "TRACE-010": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-011": {
+          "human": "PASS",
+          "verdict": "PARSE_ERROR",
+          "swappedVerdict": "PARSE_ERROR"
+        },
+        "TRACE-012": {
+          "human": "FAIL",
+          "verdict": "PARSE_ERROR",
+          "swappedVerdict": "PARSE_ERROR"
+        },
+        "TRACE-013": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-014": {
+          "human": "PASS",
+          "verdict": "PARSE_ERROR",
+          "swappedVerdict": "PARSE_ERROR"
+        },
+        "TRACE-015": {
+          "human": "FAIL",
+          "verdict": "FAIL",
+          "swappedVerdict": "FAIL"
+        },
+        "TRACE-016": {
+          "human": "FAIL",
+          "verdict": "FAIL",
+          "swappedVerdict": "FAIL"
+        },
+        "TRACE-017": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-018": {
+          "human": "PASS",
+          "verdict": "PARSE_ERROR",
+          "swappedVerdict": "PARSE_ERROR"
+        },
+        "TRACE-019": {
+          "human": "FAIL",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-020": {
+          "human": "FAIL",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-021": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
+        },
+        "TRACE-022": {
+          "human": "FAIL",
+          "verdict": "FAIL",
+          "swappedVerdict": "PARSE_ERROR"
+        },
+        "TRACE-023": {
+          "human": "PASS",
+          "verdict": "FAIL",
+          "swappedVerdict": "PARSE_ERROR"
+        },
+        "TRACE-024": {
+          "human": "PASS",
+          "verdict": "PASS",
+          "swappedVerdict": "PASS"
         }
       }
     }
   ],
   "skippedModels": [],
-  "timestamp": "2026-11-28T09:09:56Z"
+  "timestamp": "2026-11-28T09:58:45Z"
 }

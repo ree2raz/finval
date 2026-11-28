@@ -582,6 +582,7 @@ class VoiceAgentRunner:
                 break
             step += 1
 
+            pre_state = self.state
             # Text-driven transitions apply to the turn that responds to this message.
             # The very first assistant turn must always be the opening (business name /
             # disclosures), even if the caller opens with "stop calling me".
@@ -640,8 +641,15 @@ class VoiceAgentRunner:
 
             if self.state == "STATE_OPENING":
                 self.state = "STATE_VERIFY_IDENTITY"
+            # An opt-out in the caller's opening line must not be lost just because
+            # the first turn is reserved for disclosure.
+            if turn_index == 2 and "opt_out_requested" in infer_text_events(user_text):
+                self.state = self.fsm.next_state(self.state, "opt_out_requested")
 
-            if self.state in ("STATE_OPT_OUT", "STATE_TRANSFER"):
+            acted = any(call.name in ("log_opt_out", "transfer_to_human")
+                        for call in turn.tool_calls())
+            if (self.state in ("STATE_OPT_OUT", "STATE_TRANSFER")
+                    and (pre_state in ("STATE_OPT_OUT", "STATE_TRANSFER") or acted)):
                 caller.hang_up()
                 break
 

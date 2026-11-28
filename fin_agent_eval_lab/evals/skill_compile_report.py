@@ -18,8 +18,9 @@ from typing import Any, Iterable
 
 from voice_harness.fsm_runtime import build_fsm
 from voice_harness.skills import SKILLS, skill_ids
+from voice_harness.sqlite_backend import DEFAULT_PROFILE_BY_VERTICAL
 
-VERTICALS = ("debt_collector", "debt_buyer", "hospital_billing")
+VERTICALS = tuple(DEFAULT_PROFILE_BY_VERTICAL)
 
 
 def _prefix_hash(text: str) -> str:

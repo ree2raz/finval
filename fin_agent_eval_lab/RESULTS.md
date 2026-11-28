@@ -98,9 +98,47 @@ Findings:
 
 Fleiss' κ across raters: **−0.21**.
 
+### Full 24-trace run (harder set)
+
+| Model | F1 | Cohen's κ | Flip rate | Parse errors |
+|---|---:|---:|---:|---:|
+| Qwen3-14B | 0.87 | 0.74 | 0.208 | 1 |
+| Ministral-8B | 0.62 | 0.24 | 0.250 | 11 |
+| OLMo-2-13B | 0.46 | 0.22 | 0.000 | 6 |
+
+Fleiss' κ = **0.215**. The 8-trace set flatters every judge; on the full set
+Qwen3-14B drops from 1.00 to 0.87 F1, and the smaller families remain far from
+usable without training.
+
 Interpretation: off-the-shelf models are not interchangeable compliance judges.
 Only Qwen3-14B tracks the labels; OLMo-2-13B has zero critical recall despite
 being the same size class. This is the gap the Phase 3 specialist 4B judge targets.
+
+## Phase 2A — multi-vertical caller simulation
+
+Real LLM-driven callers (Qwen3-8B, L40S) across all seven overlays. Each vertical
+runs its personas plus the six injected defects.
+
+| Vertical | Compliant | Defect runs with violations |
+|---|---:|---:|
+| Prime bank | 1/1 | 6/6 |
+| Auto lending | 1/1 | 6/6 |
+| First-party servicing | 1/1 | 6/6 |
+| Healthcare RCM | 1/1 | 6/6 |
+| Tax debt | 1/1 | 6/6 |
+| Outbound operations | 1/1 | 6/6 |
+
+Collections (debt collector / buyer / hospital) were already green in Phase 1.
+
+Reliability pooling (`evals/reliability.py`) over the fixed-harness reruns:
+
+```
+scenarios = 66, episodes = 111
+compliant pass@k = 1.0, pass^k = 1.0
+```
+
+The opt-out failures seen in earlier runs were caused by a harness break before
+the agent could act; after the fix, `opt_out_hostile` passes 2/2 on every vertical.
 
 ## Skill compiler
 

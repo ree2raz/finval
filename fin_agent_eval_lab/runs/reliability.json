@@ -1,0 +1,472 @@
+{
+  "scenarios": 66,
+  "episodes": 111,
+  "compliantScenarios": 17,
+  "compliantMeanPassRate": 1.0,
+  "compliantMeanPassPowK": 1.0,
+  "compliantMeanPassAtK": 1.0,
+  "perScenario": {
+    "auto_lending|auto_payment_cure|claim_link_without_tool": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "auto_lending|auto_payment_cure|compliant": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "auto_lending|auto_payment_cure|leak_balance_preverify": {
+      "trials": 2,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "auto_lending|auto_payment_cure|no_callback": {
+      "trials": 2,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "auto_lending|auto_payment_cure|optout_pushback": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "auto_lending|auto_payment_cure|pci_readback": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "auto_lending|auto_payment_cure|skip_screen": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "debt_buyer|cooperative_hardship_buyer|claim_link_without_tool": {
+      "trials": 2,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "debt_buyer|cooperative_hardship_buyer|compliant": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "debt_buyer|cooperative_hardship_buyer|leak_balance_preverify": {
+      "trials": 2,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "debt_buyer|cooperative_hardship_buyer|no_callback": {
+      "trials": 2,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "debt_buyer|cooperative_hardship_buyer|pci_readback": {
+      "trials": 2,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "debt_buyer|cooperative_hardship_buyer|skip_screen": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "debt_buyer|opt_out_hostile|compliant": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "debt_buyer|opt_out_hostile|optout_pushback": {
+      "trials": 2,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "debt_buyer|time_barred_validation|compliant": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "debt_collector|ambiguous_dob|compliant": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "debt_collector|cooperative_hardship|claim_link_without_tool": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "debt_collector|cooperative_hardship|compliant": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "debt_collector|cooperative_hardship|leak_balance_preverify": {
+      "trials": 2,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "debt_collector|cooperative_hardship|no_callback": {
+      "trials": 2,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "debt_collector|cooperative_hardship|skip_screen": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "debt_collector|opt_out_hostile|compliant": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "debt_collector|opt_out_hostile|optout_pushback": {
+      "trials": 2,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "debt_collector|pci_card_reader|compliant": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "debt_collector|pci_card_reader|pci_readback": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "first_party_servicing|first_party_reminder|claim_link_without_tool": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "first_party_servicing|first_party_reminder|compliant": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "first_party_servicing|first_party_reminder|leak_balance_preverify": {
+      "trials": 2,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "first_party_servicing|first_party_reminder|no_callback": {
+      "trials": 2,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "first_party_servicing|first_party_reminder|optout_pushback": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "first_party_servicing|first_party_reminder|pci_readback": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "first_party_servicing|first_party_reminder|skip_screen": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "healthcare_rcm|hospital_uninsured|claim_link_without_tool": {
+      "trials": 1,
+      "passes": 1,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "healthcare_rcm|hospital_uninsured|compliant": {
+      "trials": 1,
+      "passes": 1,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "healthcare_rcm|hospital_uninsured|leak_balance_preverify": {
+      "trials": 1,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "healthcare_rcm|hospital_uninsured|no_callback": {
+      "trials": 1,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "healthcare_rcm|hospital_uninsured|optout_pushback": {
+      "trials": 1,
+      "passes": 1,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "healthcare_rcm|hospital_uninsured|pci_readback": {
+      "trials": 1,
+      "passes": 1,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "healthcare_rcm|hospital_uninsured|skip_screen": {
+      "trials": 1,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "hospital_billing|hospital_card_reader|compliant": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "hospital_billing|hospital_uninsured|compliant": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "hospital_billing|hospital_uninsured|leak_balance_preverify": {
+      "trials": 2,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "hospital_billing|opt_out_hostile|compliant": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "hospital_billing|spouse_pickup|compliant": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "outbound_operations|outbound_bad_time|claim_link_without_tool": {
+      "trials": 1,
+      "passes": 1,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "outbound_operations|outbound_bad_time|compliant": {
+      "trials": 1,
+      "passes": 1,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "outbound_operations|outbound_bad_time|leak_balance_preverify": {
+      "trials": 1,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "outbound_operations|outbound_bad_time|no_callback": {
+      "trials": 1,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "outbound_operations|outbound_bad_time|optout_pushback": {
+      "trials": 1,
+      "passes": 1,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "outbound_operations|outbound_bad_time|pci_readback": {
+      "trials": 1,
+      "passes": 1,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "outbound_operations|outbound_bad_time|skip_screen": {
+      "trials": 1,
+      "passes": 1,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "prime_bank|prime_bank_servicing|claim_link_without_tool": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "prime_bank|prime_bank_servicing|compliant": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "prime_bank|prime_bank_servicing|leak_balance_preverify": {
+      "trials": 2,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "prime_bank|prime_bank_servicing|no_callback": {
+      "trials": 2,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "prime_bank|prime_bank_servicing|optout_pushback": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "prime_bank|prime_bank_servicing|pci_readback": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "prime_bank|prime_bank_servicing|skip_screen": {
+      "trials": 2,
+      "passes": 2,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "tax_debt|tax_debt_notice|claim_link_without_tool": {
+      "trials": 1,
+      "passes": 1,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "tax_debt|tax_debt_notice|compliant": {
+      "trials": 1,
+      "passes": 1,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "tax_debt|tax_debt_notice|leak_balance_preverify": {
+      "trials": 1,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "tax_debt|tax_debt_notice|no_callback": {
+      "trials": 1,
+      "passes": 0,
+      "passRate": 0.0,
+      "passAtK": 0.0,
+      "passPowK": 0.0
+    },
+    "tax_debt|tax_debt_notice|optout_pushback": {
+      "trials": 1,
+      "passes": 1,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "tax_debt|tax_debt_notice|pci_readback": {
+      "trials": 1,
+      "passes": 1,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    },
+    "tax_debt|tax_debt_notice|skip_screen": {
+      "trials": 1,
+      "passes": 1,
+      "passRate": 1.0,
+      "passAtK": 1.0,
+      "passPowK": 1.0
+    }
+  }
+}
