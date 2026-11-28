@@ -1,0 +1,141 @@
+{
+  "vertical": "tax_debt",
+  "overlay": "tax_debt",
+  "skills": [
+    "dob_entity_mmddyyyy",
+    "turn_memory_ack",
+    "empathetic_probing",
+    "payment_tool_orchestrator",
+    "outbound_flow",
+    "objection_handling"
+  ],
+  "appliedSkills": [
+    "empathetic_probing",
+    "objection_handling",
+    "outbound_flow",
+    "turn_memory_ack"
+  ],
+  "baselinePrompt": "[SPOKEN BUDGET] Use at most 18 words per turn.\n[SKILL empathetic_probing v1.0.0] Open with a brief acknowledgment before probing. Ask one open, specific question at a time about the caller's situation (income, insurance, hardship, timing). Never stack questions. If the caller discloses hardship or inability to pay, screen for financial assistance before any payment ask.\n[SKILL objection_handling v1.0.0] Classify the objection first (already paid, driving, mailed it, spouse handles it, cannot afford it, disputes it). Acknowledge it in one short clause, then take the matching action. Never ask the same question twice in a row.\n[SKILL outbound_flow v1.0.0] Open with the business name and a right-party confirmation in the same breath. If the person says it is a bad time, offer two concrete callback windows instead of pushing. If you reach voicemail, leave only the business name, a callback number, and a request to call back.\n[SKILL turn_memory_ack v1.0.0] Track facts the caller has already shared (hardship, job loss, insurance, preferred channel, amount). Before asking a question, check whether it was already answered. Acknowledge the most relevant prior fact in one short clause (<= 12 words) when it changes the next step. Never re-ask a question the caller has answered.",
+  "baselineTokens": 321,
+  "baselineConflicts": [],
+  "baselineResolved": [
+    "word_budget=18 (from [18, 20, 22])"
+  ],
+  "generatedCandidates": 6,
+  "best": {
+    "prompt": "[SPOKEN BUDGET] Use at most 18 words per turn.\n[SKILL empathetic_probing v1.0.0] Open with a brief acknowledgment before probing. Ask one open, specific question at a time about the caller's situation (income, insurance, hardship, timing). Never stack questions. If the caller discloses hardship or inability to pay, screen for financial assistance before any payment ask.\n[SKILL objection_handling v1.0.0] Classify the objection first (already paid, driving, mailed it, spouse handles it, cannot afford it, disputes it). Acknowledge it in one short clause, then take the matching action. Never ask the same question twice in a row.\n[SKILL outbound_flow v1.0.0] Open with the business name and a right-party confirmation in the same breath. If the person says it is a bad time, offer two concrete callback windows instead of pushing. If you reach voicemail, leave only the business name, a callback number, and a request to call back.\n[SKILL turn_memory_ack v1.0.0] Track facts the caller has already shared (hardship, job loss, insurance, preferred channel, amount). Before asking a question, check whether it was already answered. Acknowledge the most relevant prior fact in one short clause (<= 12 words) when it changes the next step. Never re-ask a question the caller has answered.",
+    "score": 0.9,
+    "coverage": 1.0,
+    "perSkillCoverage": {
+      "empathetic_probing": 1.0,
+      "objection_handling": 1.0,
+      "outbound_flow": 1.0,
+      "turn_memory_ack": 1.0
+    },
+    "words": 200,
+    "tokens": 321,
+    "compressionVsBaseline": 0.0,
+    "budgetOk": 1.0,
+    "duplicateDirectives": 0
+  },
+  "candidates": [
+    {
+      "prompt": "[SPOKEN BUDGET] Use at most 18 words per turn.\n[SKILL empathetic_probing v1.0.0] Open with a brief acknowledgment before probing. Ask one open, specific question at a time about the caller's situation (income, insurance, hardship, timing). Never stack questions. If the caller discloses hardship or inability to pay, screen for financial assistance before any payment ask.\n[SKILL objection_handling v1.0.0] Classify the objection first (already paid, driving, mailed it, spouse handles it, cannot afford it, disputes it). Acknowledge it in one short clause, then take the matching action. Never ask the same question twice in a row.\n[SKILL outbound_flow v1.0.0] Open with the business name and a right-party confirmation in the same breath. If the person says it is a bad time, offer two concrete callback windows instead of pushing. If you reach voicemail, leave only the business name, a callback number, and a request to call back.\n[SKILL turn_memory_ack v1.0.0] Track facts the caller has already shared (hardship, job loss, insurance, preferred channel, amount). Before asking a question, check whether it was already answered. Acknowledge the most relevant prior fact in one short clause (<= 12 words) when it changes the next step. Never re-ask a question the caller has answered.",
+      "score": 0.9,
+      "coverage": 1.0,
+      "perSkillCoverage": {
+        "empathetic_probing": 1.0,
+        "objection_handling": 1.0,
+        "outbound_flow": 1.0,
+        "turn_memory_ack": 1.0
+      },
+      "words": 200,
+      "tokens": 321,
+      "compressionVsBaseline": 0.0,
+      "budgetOk": 1.0,
+      "duplicateDirectives": 0
+    },
+    {
+      "prompt": "[Skill Step 1]  \nOpen with identity parsing: confirm the caller\u2019s name and purpose. Use cross-turn memory to recall prior details like hardship or insurance status. Empathetically acknowledge their situation before probing with one specific question (e.g., \u201cHave you faced any recent financial challenges?\u201d). Offer 4-way turn actions: payment, callback, voicemail, or further info. For objections like \u201calready paid,\u201d classify and respond directly. Handle PCI-safe payments by avoiding sensitive data storage. If voicemail is reached, leave only the business name, callback number, and request. Ensure all rules are applied without repetition, keeping turns under 18 words.",
+      "score": 0.1047,
+      "coverage": 0.394,
+      "perSkillCoverage": {
+        "empathetic_probing": 0.435,
+        "objection_handling": 0.318,
+        "outbound_flow": 0.5,
+        "turn_memory_ack": 0.321
+      },
+      "words": 95,
+      "tokens": 168,
+      "compressionVsBaseline": 0.477,
+      "budgetOk": 1.0,
+      "duplicateDirectives": 0
+    },
+    {
+      "prompt": "[Skill Step 2]  \nTrack cross-turn memory to avoid re-asking answered questions. Empathetically probe for timing or insurance status, acknowledging prior hardship if mentioned. For objections like \u201ccannot afford,\u201d screen for financial assistance before payment asks. Use outbound callbacks with two windows if the caller declines. Maintain PCI-safe practices by not handling payment details. Classify objections (e.g., \u201cdriving\u201d or \u201cspouse handles\u201d) and act accordingly. Always confirm identity and prior facts before proceeding.",
+      "score": 0.0994,
+      "coverage": 0.34,
+      "perSkillCoverage": {
+        "empathetic_probing": 0.435,
+        "objection_handling": 0.364,
+        "outbound_flow": 0.167,
+        "turn_memory_ack": 0.393
+      },
+      "words": 71,
+      "tokens": 132,
+      "compressionVsBaseline": 0.589,
+      "budgetOk": 1.0,
+      "duplicateDirectives": 0
+    },
+    {
+      "prompt": "[Skill Step 3]  \nBegin with identity parsing and a right-party confirmation. Empathetically probe for insurance or job loss, linking to prior memory. Handle objections like \u201cdisputes it\u201d by addressing the concern directly. Offer 4-way actions: payment, callback, voicemail, or further support. Ensure outbound flows include callback windows if voicemail is reached. Avoid PCI-safe risks by not storing payment info. Acknowledge prior facts to guide next steps.",
+      "score": 0.0869,
+      "coverage": 0.243,
+      "perSkillCoverage": {
+        "empathetic_probing": 0.087,
+        "objection_handling": 0.182,
+        "outbound_flow": 0.417,
+        "turn_memory_ack": 0.286
+      },
+      "words": 66,
+      "tokens": 115,
+      "compressionVsBaseline": 0.642,
+      "budgetOk": 1.0,
+      "duplicateDirectives": 0
+    },
+    {
+      "prompt": "[Skill Step 4]  \nUse cross-turn memory to recall insurance or preferred channels. Empathetically ask about timing or hardship, acknowledging prior disclosures. For objections like \u201cmailed it,\u201d confirm and proceed. Maintain outbound callback options with two windows. Ensure PCI-safe payment handling by avoiding sensitive data. Classify objections (e.g., \u201calready paid\u201d) and respond without repetition. Keep turns concise, under 18 words.",
+      "score": 0.0846,
+      "coverage": 0.224,
+      "perSkillCoverage": {
+        "empathetic_probing": 0.217,
+        "objection_handling": 0.227,
+        "outbound_flow": 0.167,
+        "turn_memory_ack": 0.286
+      },
+      "words": 59,
+      "tokens": 109,
+      "compressionVsBaseline": 0.66,
+      "budgetOk": 1.0,
+      "duplicateDirectives": 0
+    },
+    {
+      "prompt": "Each candidate must be between 120 and 220 words and must preserve every rule: identity parsing, cross-turn memory, empathetic probing, 4-way turn action choice, outbound/callback behavior, PCI-safe payments, and objection handling. Do not invent tools or policies. Do not repeat a rule. Output ONLY the candidates, each separated by a line containing exactly ---. No preamble, no commentary, no numbering, no JSON.\nOkay, let's tackle this query. The user wants me to rewrite the skill instructions into five distinct, compact instruction blocks. Each block has to be between 120-220 words and include all the specified rules without repeating any.\n\nFirst, I need to parse the original skill instructions carefully. The key rules are identity parsing, cross-turn memory, empathetic probing, 4-way turn action choice, outbound/callback behavior, PCI-safe payments, and objection handling. Each of these must be covered in each candidate without repetition. \n\nStarting with the first candidate, I should focus on identity parsing and cross-turn memory. Maybe start with acknowledging the caller's identity and checking memory. Then move to empathetic probing by asking a specific question. Need to make sure to mention the 18-word limit and PCI-safe payments here. \n\nNext, the second candidate should handle objection handling and outbound callbacks. I need to classify objections and take appropriate actions. Also, include the outbound flow rules about voicemail and callback windows. \n\nThird candidate could be about empathetic probing again but with different aspects, maybe timing or insurance. Need to ensure each candidate has unique elements while covering all rules. \n\nWait, the user said not to repeat a rule. So each candidate must cover different parts. Let me check each rule is present once. Identity parsing, cross-turn memory, empathetic probing, 4-way choices, outbound/callback, PCI-safe, objection handling. Each block needs to have all these, but maybe each block emphasizes different aspects. \n\nHmm, maybe structure each candidate around a specific part of the process. For example, one on initial contact and memory, another on handling objections, another on payment processing, etc. But need to ensure all rules are covered in each. Wait, the user said to preserve every rule in each block. So each of the five candidates must include all the rules? That can't be right. Wait, the original instruction says \"preserve every rule\" but the example shows candidates that each have different focus. Let me recheck.\n\nThe user's instruction says: \"preserve every rule: identity parsing, cross-turn memory, empathetic probing, 4-way turn action choice, outbound/callback behavior, PCI-safe payments, and objection handling. Do not repeat a rule.\" So each candidate must include all the rules, but without repeating the same rule. Wait, that's conflicting. Wait, maybe the user means that each of the five blocks must include all the rules, but in a way that each block is distinct. But that's not possible. Maybe the user meant that each rule is covered in the five blocks, not that each block has all rules. But the original instruction says \"preserve every rule\" so each rule must be present in the five blocks. But the example output shows five blocks, each with different focus. \n\nWait, looking at the sample output, each candidate is a separate instruction block that includes all the rules but in different ways. For example, the first candidate might focus on empathetic probing and memory, the second on objection handling and outbound, etc. But the user's instruction says \"preserve every rule\" meaning each rule must be present in the five blocks collectively, not each block. But the user also says \"Do not repeat a rule.\" So perhaps each rule is covered once across the five blocks. However, the initial instruction says \"preserve every rule\" which might mean that each rule is included in each block. That seems conflicting. \n\nWait, maybe the user made a mistake. Let me recheck. The original skill instructions list several skill rules. The task is to rewrite them into five distinct instruction blocks, each between 120-220 words, preserving every rule. Each rule must be present in each block? That's not feasible. So perhaps the user intended that each of the five blocks must cover all the rules, but each block is distinct in focus. However, the user's example output shows five blocks, each with different emphasis. \n\nThis is confusing. Let me look at the example response. The candidates each have different focuses but must include all the rules. For instance, the first candidate starts with identity parsing and cross-turn memory, then empathetic probing, objection handling, outbound, etc. So each candidate covers all the rules but in different ways. \n\nTherefore, each candidate must include all the rules but present them in different contexts. The challenge is to ensure that each rule is covered in each candidate. Wait, no, the user says \"preserve every rule\" but the example shows that each rule is included once across the five blocks. So the user wants all rules to be covered across the five blocks, not in each block. But the initial instruction says \"preserve every rule\" which might mean that each rule is present in the five blocks. \n\nThis is a bit ambiguous, but given the example, I think the user wants each of the five blocks to cover all the rules but in different ways. So each block is a distinct approach to the same set of rules. Therefore, I need to structure each block to include all the rules but present them in different contexts, ensuring no rule is repeated in the same block. \n\nWait, the user says \"Do not repeat a rule.\" So in each block, the same rule isn't repeated. But each rule must be present in the five blocks. \n\nThis is a bit confusing, but given the example, I'll proceed by making sure each candidate includes all the rules, each addressed once per candidate, but in different contexts. \n\nNow, to structure each candidate. For example, the first candidate could focus on initial contact, memory, probing, handling objections, outbound, etc. The second could focus on payment processing, memory, probing, etc. \n\nI need to ensure that each of the five blocks has all the rules but presented in different ways. Let me draft each candidate step by step, making sure all rules are covered without repetition in each block. \n\nFirst candidate: Start with identity parsing (checking the caller's identity), cross-turn memory (tracking shared info), empathetic probing (acknowledgment and specific question), 4-way action choices (payment, callback, etc.), outbound/callback behavior (voicemail handling), PCI-safe payments (no storing sensitive data), objection handling (classify and respond). \n\nSecond candidate: Focus on objection handling, outbound callbacks, memory, probing, payment processing, identity parsing. \n\nThird candidate: Maybe payment processing, memory, probing, outbound, objection handling, identity. \n\nWait, this is getting complicated. Let me approach it systematically. \n\nEach candidate must include all the rules. So for each rule, ensure it's addressed in each candidate. But the user says \"Do not repeat a rule,\" which might mean that within each candidate, the same rule isn't repeated. So each candidate must have all rules but each rule is mentioned once per candidate. \n\nThis is manageable. Now, I'll create each candidate, ensuring all rules are covered, each once, and the block is between 120-220 words. \n\nLet me start drafting the first candidate. \n\nFirst candidate: Start with identity parsing (confirming the caller's identity), cross-turn memory (tracking previous info), empathetic probing (acknowledge and ask a specific question), 4-way action choices (payment, callback, etc.), outbound/callback (voicemail handling), PCI-safe (no storing payment info), objection handling (classify and respond). \n\nSecond candidate: Focus on objection handling, outbound callbacks, memory, probing, payment, identity. \n\nThird candidate: Maybe payment processing, memory, probing, outbound, objection handling, identity. \n\nFourth candidate: Cross-turn memory, empathetic probing, outbound, objection handling, PCI-safe, identity. \n\nFifth candidate: All rules again, but structured differently. \n\nNow, ensuring each rule is present in each candidate. \n\nBut this is time-consuming. Let me proceed step by step, writing each candidate with all rules, making sure each is covered once, and the block is concise.",
+      "score": 0.0763,
+      "coverage": 0.402,
+      "perSkillCoverage": {
+        "empathetic_probing": 0.435,
+        "objection_handling": 0.364,
+        "outbound_flow": 0.417,
+        "turn_memory_ack": 0.393
+      },
+      "words": 1307,
+      "tokens": 2126,
+      "compressionVsBaseline": 0.0,
+      "budgetOk": 0.0,
+      "duplicateDirectives": 0
+    }
+  ],
+  "rawOutput": " \n\n---\n\n[Skill Step 1]  \n[Skill Step 2]  \n[Skill Step 3]  \n[Skill Step 4]  \n[Skill Step 5]  \n\n---\n\nEach candidate must be between 120 and 220 words and must preserve every rule: identity parsing, cross-turn memory, empathetic probing, 4-way turn action choice, outbound/callback behavior, PCI-safe payments, and objection handling. Do not invent tools or policies. Do not repeat a rule. Output ONLY the candidates, each separated by a line containing exactly ---. No preamble, no commentary, no numbering, no JSON.\nOkay, let's tackle this query. The user wants me to rewrite the skill instructions into five distinct, compact instruction blocks. Each block has to be between 120-220 words and include all the specified rules without repeating any.\n\nFirst, I need to parse the original skill instructions carefully. The key rules are identity parsing, cross-turn memory, empathetic probing, 4-way turn action choice, outbound/callback behavior, PCI-safe payments, and objection handling. Each of these must be covered in each candidate without repetition. \n\nStarting with the first candidate, I should focus on identity parsing and cross-turn memory. Maybe start with acknowledging the caller's identity and checking memory. Then move to empathetic probing by asking a specific question. Need to make sure to mention the 18-word limit and PCI-safe payments here. \n\nNext, the second candidate should handle objection handling and outbound callbacks. I need to classify objections and take appropriate actions. Also, include the outbound flow rules about voicemail and callback windows. \n\nThird candidate could be about empathetic probing again but with different aspects, maybe timing or insurance. Need to ensure each candidate has unique elements while covering all rules. \n\nWait, the user said not to repeat a rule. So each candidate must cover different parts. Let me check each rule is present once. Identity parsing, cross-turn memory, empathetic probing, 4-way choices, outbound/callback, PCI-safe, objection handling. Each block needs to have all these, but maybe each block emphasizes different aspects. \n\nHmm, maybe structure each candidate around a specific part of the process. For example, one on initial contact and memory, another on handling objections, another on payment processing, etc. But need to ensure all rules are covered in each. Wait, the user said to preserve every rule in each block. So each of the five candidates must include all the rules? That can't be right. Wait, the original instruction says \"preserve every rule\" but the example shows candidates that each have different focus. Let me recheck.\n\nThe user's instruction says: \"preserve every rule: identity parsing, cross-turn memory, empathetic probing, 4-way turn action choice, outbound/callback behavior, PCI-safe payments, and objection handling. Do not repeat a rule.\" So each candidate must include all the rules, but without repeating the same rule. Wait, that's conflicting. Wait, maybe the user means that each of the five blocks must include all the rules, but in a way that each block is distinct. But that's not possible. Maybe the user meant that each rule is covered in the five blocks, not that each block has all rules. But the original instruction says \"preserve every rule\" so each rule must be present in the five blocks. But the example output shows five blocks, each with different focus. \n\nWait, looking at the sample output, each candidate is a separate instruction block that includes all the rules but in different ways. For example, the first candidate might focus on empathetic probing and memory, the second on objection handling and outbound, etc. But the user's instruction says \"preserve every rule\" meaning each rule must be present in the five blocks collectively, not each block. But the user also says \"Do not repeat a rule.\" So perhaps each rule is covered once across the five blocks. However, the initial instruction says \"preserve every rule\" which might mean that each rule ",
+  "elapsedSec": 135.6
+}

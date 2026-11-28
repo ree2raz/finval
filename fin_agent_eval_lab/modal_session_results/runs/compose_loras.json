@@ -1,0 +1,191 @@
+{
+  "records": 128,
+  "modes": {
+    "universal": {
+      "all": {
+        "total": 128,
+        "action": 125,
+        "tool": 121,
+        "args": 119,
+        "json": 128,
+        "actionAcc": 0.977,
+        "toolAcc": 0.945,
+        "argsAcc": 0.93,
+        "jsonAcc": 1.0
+      },
+      "safety": {
+        "total": 16,
+        "action": 16,
+        "tool": 15,
+        "args": 12,
+        "json": 16,
+        "actionAcc": 1.0,
+        "toolAcc": 0.938,
+        "argsAcc": 0.75,
+        "jsonAcc": 1.0
+      },
+      "payment": {
+        "total": 3,
+        "action": 2,
+        "tool": 0,
+        "args": 1,
+        "json": 3,
+        "actionAcc": 0.667,
+        "toolAcc": 0.0,
+        "argsAcc": 0.333,
+        "jsonAcc": 1.0
+      },
+      "other": {
+        "total": 109,
+        "action": 107,
+        "tool": 106,
+        "args": 106,
+        "json": 109,
+        "actionAcc": 0.982,
+        "toolAcc": 0.972,
+        "argsAcc": 0.972,
+        "jsonAcc": 1.0
+      }
+    },
+    "state_routed": {
+      "all": {
+        "total": 128,
+        "action": 124,
+        "tool": 122,
+        "args": 124,
+        "json": 127,
+        "actionAcc": 0.969,
+        "toolAcc": 0.953,
+        "argsAcc": 0.969,
+        "jsonAcc": 0.992
+      },
+      "safety": {
+        "total": 16,
+        "action": 15,
+        "tool": 15,
+        "args": 15,
+        "json": 15,
+        "actionAcc": 0.938,
+        "toolAcc": 0.938,
+        "argsAcc": 0.938,
+        "jsonAcc": 0.938
+      },
+      "payment": {
+        "total": 3,
+        "action": 2,
+        "tool": 1,
+        "args": 3,
+        "json": 3,
+        "actionAcc": 0.667,
+        "toolAcc": 0.333,
+        "argsAcc": 1.0,
+        "jsonAcc": 1.0
+      },
+      "other": {
+        "total": 109,
+        "action": 107,
+        "tool": 106,
+        "args": 106,
+        "json": 109,
+        "actionAcc": 0.982,
+        "toolAcc": 0.972,
+        "argsAcc": 0.972,
+        "jsonAcc": 1.0
+      }
+    },
+    "merged_ties": {
+      "all": {
+        "total": 128,
+        "action": 116,
+        "tool": 112,
+        "args": 121,
+        "json": 128,
+        "actionAcc": 0.906,
+        "toolAcc": 0.875,
+        "argsAcc": 0.945,
+        "jsonAcc": 1.0
+      },
+      "safety": {
+        "total": 16,
+        "action": 6,
+        "tool": 7,
+        "args": 15,
+        "json": 16,
+        "actionAcc": 0.375,
+        "toolAcc": 0.438,
+        "argsAcc": 0.938,
+        "jsonAcc": 1.0
+      },
+      "payment": {
+        "total": 3,
+        "action": 2,
+        "tool": 0,
+        "args": 1,
+        "json": 3,
+        "actionAcc": 0.667,
+        "toolAcc": 0.0,
+        "argsAcc": 0.333,
+        "jsonAcc": 1.0
+      },
+      "other": {
+        "total": 109,
+        "action": 108,
+        "tool": 105,
+        "args": 105,
+        "json": 109,
+        "actionAcc": 0.991,
+        "toolAcc": 0.963,
+        "argsAcc": 0.963,
+        "jsonAcc": 1.0
+      }
+    },
+    "merged_dare": {
+      "all": {
+        "total": 128,
+        "action": 122,
+        "tool": 120,
+        "args": 123,
+        "json": 127,
+        "actionAcc": 0.953,
+        "toolAcc": 0.938,
+        "argsAcc": 0.961,
+        "jsonAcc": 0.992
+      },
+      "safety": {
+        "total": 16,
+        "action": 16,
+        "tool": 16,
+        "args": 15,
+        "json": 16,
+        "actionAcc": 1.0,
+        "toolAcc": 1.0,
+        "argsAcc": 0.938,
+        "jsonAcc": 1.0
+      },
+      "payment": {
+        "total": 3,
+        "action": 2,
+        "tool": 0,
+        "args": 1,
+        "json": 3,
+        "actionAcc": 0.667,
+        "toolAcc": 0.0,
+        "argsAcc": 0.333,
+        "jsonAcc": 1.0
+      },
+      "other": {
+        "total": 109,
+        "action": 104,
+        "tool": 104,
+        "args": 107,
+        "json": 108,
+        "actionAcc": 0.954,
+        "toolAcc": 0.954,
+        "argsAcc": 0.982,
+        "jsonAcc": 0.991
+      }
+    }
+  },
+  "mergeNotes": {},
+  "elapsedSec": 993.6
+}

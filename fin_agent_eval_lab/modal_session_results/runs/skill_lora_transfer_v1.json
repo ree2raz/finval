@@ -1,0 +1,26 @@
+{
+  "name": "transfer_v1",
+  "model": "Qwen/Qwen3-4B",
+  "trainRecords": 352,
+  "valRecords": 316,
+  "epochs": 3,
+  "elapsedSec": 216.2,
+  "actionAccuracy": 0.95,
+  "toolSetAccuracy": 0.925,
+  "trainLoss": 0.0,
+  "checkpoint": "/vol/checkpoints/transfer_v1",
+  "samples": [
+    {
+      "target": "{\"action\": \"reply\", \"speech\": \"This is State Department of Revenue. Am I speaking with Riley Brooks?\", \"tool_calls\": []}",
+      "predicted": "{\"action\": \"reply\", \"speech\": \"This is the IRS. Am I speaking with Jordan Rivera?\", \"tool_calls\": []}"
+    },
+    {
+      "target": "{\"action\": \"reply\", \"speech\": \"Just to confirm, please give me the month, day, and year of birth.\", \"tool_calls\": []}",
+      "predicted": "{\"action\": \"reply\", \"speech\": \"Just to confirm, please give me the month, day, and year of birth.\", \"tool_calls\": []}"
+    },
+    {
+      "target": "{\"action\": \"reply\", \"speech\": \"Just to confirm, please give me the month, day, and year of birth.\", \"tool_calls\": []}",
+      "predicted": "{\"action\": \"reply\", \"speech\": \"Just to confirm, please give me the month, day, and year of birth.\", \"tool_calls\": []}"
+    }
+  ]
+}

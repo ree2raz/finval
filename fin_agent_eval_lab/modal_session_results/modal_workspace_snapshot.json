@@ -1,0 +1,1326 @@
+{
+  "syncedAt": "2026-11-28T12:04:30.510Z",
+  "volume": "fin-lab-vol",
+  "managedEndpoints": [
+    {
+      "name": "fineval",
+      "endpoint_id": "ep-5QMUCHh9XIuWxzkhyatanY",
+      "status": "live",
+      "created_at": "2026-11-28 10:58:58+00:00",
+      "created_by": "bytebyte1001",
+      "info": {
+        "name": "fineval",
+        "endpoint_id": "ep-5QMUCHh9XIuWxzkhyatanY",
+        "model_name": "fineval",
+        "repo_id": "zai-org/GLM-5.3-Flash",
+        "revision": "3f1971b7b5f7a528c9c4ef6212c8785298a8c24a",
+        "volume_id": null,
+        "model_path": null,
+        "service_url": "https://bytebyte1001--ep-fineval-server.us-west.modal.direct",
+        "requires_proxy_auth": true,
+        "serving_mode": "dedicated",
+        "status": "live",
+        "lifecycle": {
+          "created_at": "2026-11-28 10:58:58+00:00",
+          "created_by": "bytebyte1001",
+          "stopped_at": null,
+          "stopped_by": null
+        },
+        "app_id": "ap-A5CQO1Y3AACQEAqhFU7hVo",
+        "server_id": "fu-7VIJxeLxJ4H25Zbe6f1rJ0",
+        "environment_name": "main"
+      }
+    }
+  ],
+  "apps": [
+    {
+      "app_id": "ap-ZSeZpgJxwoRA608wc0dzeG",
+      "description": "fin-eval-lora",
+      "state": "ephemeral",
+      "tasks": "1",
+      "created_at": "2026-11-28 12:03:03+00:00",
+      "stopped_at": null
+    },
+    {
+      "app_id": "ap-s1NpStEiMPEhrYLciBgdfU",
+      "description": "fin-voice-redteam-batch",
+      "state": "ephemeral",
+      "tasks": "1",
+      "created_at": "2026-11-28 12:01:49+00:00",
+      "stopped_at": null
+    },
+    {
+      "app_id": "ap-UwsmizuUP32dMh7Ta1eR6g",
+      "description": "fin-eval-lora",
+      "state": "ephemeral",
+      "tasks": "1",
+      "created_at": "2026-11-28 12:00:38+00:00",
+      "stopped_at": null
+    },
+    {
+      "app_id": "ap-a9mXj1TG85sOvgB4549WS5",
+      "description": "fin-vllm-multi-lora",
+      "state": "ephemeral",
+      "tasks": "1",
+      "created_at": "2026-11-28 12:00:38+00:00",
+      "stopped_at": null
+    },
+    {
+      "app_id": "ap-fPYH1DlJCJo36f6HelA7Qt",
+      "description": "fin-eval-lora",
+      "state": "ephemeral",
+      "tasks": "1",
+      "created_at": "2026-11-28 12:00:38+00:00",
+      "stopped_at": null
+    },
+    {
+      "app_id": "ap-lZ8QhhCRyap8oSUNU0rnnW",
+      "description": "fin-compose-loras",
+      "state": "ephemeral",
+      "tasks": "1",
+      "created_at": "2026-11-28 11:25:02+00:00",
+      "stopped_at": null
+    },
+    {
+      "app_id": "ap-mExPWQernxDHEKOeNa96F7",
+      "description": "fin-eval-lora",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 12:03:03+00:00",
+      "stopped_at": "2026-11-28 12:03:40+00:00"
+    },
+    {
+      "app_id": "ap-xzL7ty6TkFULECU0rOOQlC",
+      "description": "fin-streaming-probe",
+      "state": "ephemeral",
+      "tasks": "0",
+      "created_at": "2026-11-28 12:00:38+00:00",
+      "stopped_at": null
+    },
+    {
+      "app_id": "ap-00C48LDowQJBvlnFxVvdjk",
+      "description": "fin-eval-lora",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 12:00:38+00:00",
+      "stopped_at": "2026-11-28 12:02:53+00:00"
+    },
+    {
+      "app_id": "ap-fRHqIChVufRVtwQ0PbEk5R",
+      "description": "fin-voice-sim-ab-whisper",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:52:38+00:00",
+      "stopped_at": "2026-11-28 12:01:26+00:00"
+    },
+    {
+      "app_id": "ap-qd89mAPCb7wA6yMajw3IgV",
+      "description": "fin-voice-redteam-batch",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:49:10+00:00",
+      "stopped_at": "2026-11-28 12:01:31+00:00"
+    },
+    {
+      "app_id": "ap-nPTWyi1iAt3JjARBob2Ofb",
+      "description": "fin-skill-lora-sft",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:49:10+00:00",
+      "stopped_at": "2026-11-28 11:57:26+00:00"
+    },
+    {
+      "app_id": "ap-N5fOKkdaxCUVpPV1PwDESS",
+      "description": "fin-latent-probe",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:28:58+00:00",
+      "stopped_at": "2026-11-28 11:29:42+00:00"
+    },
+    {
+      "app_id": "ap-3ASwN9uzwGbMoHWkfH3rqT",
+      "description": "fin-latent-probe",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:28:11+00:00",
+      "stopped_at": "2026-11-28 11:28:49+00:00"
+    },
+    {
+      "app_id": "ap-sWEWINAOg4nlNY7IephqdI",
+      "description": "fin-latent-probe",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:27:48+00:00",
+      "stopped_at": "2026-11-28 11:28:46+00:00"
+    },
+    {
+      "app_id": "ap-vp2oDhfUHFBbfnjgXz1AMW",
+      "description": "fin-latent-probe",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:27:48+00:00",
+      "stopped_at": "2026-11-28 11:28:10+00:00"
+    },
+    {
+      "app_id": "ap-4nQLtqXjdHgtc6F3CNPNDC",
+      "description": "fin-latent-probe",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:25:28+00:00",
+      "stopped_at": "2026-11-28 11:27:29+00:00"
+    },
+    {
+      "app_id": "ap-O12BE0WWYhK4tgDHAKIYYU",
+      "description": "fin-compose-loras",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:19:33+00:00",
+      "stopped_at": "2026-11-28 11:36:26+00:00"
+    },
+    {
+      "app_id": "ap-EjobqJlgMUjUHfAYh98mm2",
+      "description": "fin-eval-lora",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:16:45+00:00",
+      "stopped_at": "2026-11-28 11:23:53+00:00"
+    },
+    {
+      "app_id": "ap-7tAbIssUL2eN7qbmCq8QQA",
+      "description": "fin-compose-loras",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:12:45+00:00",
+      "stopped_at": "2026-11-28 11:19:21+00:00"
+    },
+    {
+      "app_id": "ap-HzyvNDWZFBCw4koaTXOUGj",
+      "description": "fin-skill-lora-sft",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:12:45+00:00",
+      "stopped_at": "2026-11-28 11:16:39+00:00"
+    },
+    {
+      "app_id": "ap-wze0uOTpYkciARN6niQuAg",
+      "description": "fin-voice-redteam-batch",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:09:28+00:00",
+      "stopped_at": "2026-11-28 11:14:22+00:00"
+    },
+    {
+      "app_id": "ap-zenj79bm1BR9TRFpZJKgDc",
+      "description": "fin-voice-redteam-batch",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:05:13+00:00",
+      "stopped_at": "2026-11-28 11:09:01+00:00"
+    },
+    {
+      "app_id": "ap-Te5PAAHR2S08cEomnHPJDT",
+      "description": "fin-eval-lora",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:02:10+00:00",
+      "stopped_at": "2026-11-28 11:07:56+00:00"
+    },
+    {
+      "app_id": "ap-be7xMmE7zYn8QSURramHOT",
+      "description": "fin-eval-lora",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:02:10+00:00",
+      "stopped_at": "2026-11-28 11:04:07+00:00"
+    },
+    {
+      "app_id": "ap-xfpgxCtRo8XVbmyqfjHJzh",
+      "description": "fin-eval-lora",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:02:09+00:00",
+      "stopped_at": "2026-11-28 11:06:11+00:00"
+    },
+    {
+      "app_id": "ap-KSQDFNo0PnEniZ7gVa2Kno",
+      "description": "fin-gepa-behavioral",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:02:04+00:00",
+      "stopped_at": "2026-11-28 11:08:37+00:00"
+    },
+    {
+      "app_id": "ap-g1CwjDRUjtqOxCzlyfe8KW",
+      "description": "fin-gepa-behavioral",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:02:04+00:00",
+      "stopped_at": "2026-11-28 11:08:10+00:00"
+    },
+    {
+      "app_id": "ap-D8zk3yXR2S65xa9H1adAFH",
+      "description": "fin-voice-redteam-batch",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 11:01:02+00:00",
+      "stopped_at": "2026-11-28 11:04:49+00:00"
+    },
+    {
+      "app_id": "ap-CRGT11qqUrFgaIMe5JhfRI",
+      "description": "fin-eval-lora",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:55:16+00:00",
+      "stopped_at": "2026-11-28 10:56:51+00:00"
+    },
+    {
+      "app_id": "ap-hypSHAAZ0uFi1f3oXtyIMM",
+      "description": "fin-eval-lora",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:55:15+00:00",
+      "stopped_at": "2026-11-28 11:01:40+00:00"
+    },
+    {
+      "app_id": "ap-4e3sMvqYBG7WisxFQT8mrP",
+      "description": "fin-eval-lora",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:55:15+00:00",
+      "stopped_at": "2026-11-28 11:01:30+00:00"
+    },
+    {
+      "app_id": "ap-lCDnyswnYVFQqBqkkC4aYy",
+      "description": "fin-voice-audio-stress",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:51:23+00:00",
+      "stopped_at": "2026-11-28 10:53:15+00:00"
+    },
+    {
+      "app_id": "ap-JgeAHZ5RuKVmGUQaJO1sI6",
+      "description": "fin-skill-lora-sft",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:48:53+00:00",
+      "stopped_at": "2026-11-28 10:54:51+00:00"
+    },
+    {
+      "app_id": "ap-7GoCmi3Q5DqRFu1BSpuKIC",
+      "description": "fin-skill-lora-sft",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:48:26+00:00",
+      "stopped_at": "2026-11-28 10:48:39+00:00"
+    },
+    {
+      "app_id": "ap-QGu13dCRfpd1HBFgMoLfso",
+      "description": "fin-skill-lora-sft",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:47:49+00:00",
+      "stopped_at": "2026-11-28 10:49:27+00:00"
+    },
+    {
+      "app_id": "ap-6HdQ8h6EsxNa1etnni1ovB",
+      "description": "fin-skill-lora-sft",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:42:13+00:00",
+      "stopped_at": "2026-11-28 10:47:18+00:00"
+    },
+    {
+      "app_id": "ap-G002iq3IPBuUuJvcckenSq",
+      "description": "fin-voice-audio-stress",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:40:27+00:00",
+      "stopped_at": "2026-11-28 10:51:12+00:00"
+    },
+    {
+      "app_id": "ap-n5YD3qcH5iQvcQAmuUgd0Z",
+      "description": "fin-skill-lora-sft",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:36:06+00:00",
+      "stopped_at": "2026-11-28 10:41:52+00:00"
+    },
+    {
+      "app_id": "ap-1S4j3WvHXzmgpFbOGPLbyV",
+      "description": "fin-skill-lora-sft",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:35:31+00:00",
+      "stopped_at": "2026-11-28 10:36:01+00:00"
+    },
+    {
+      "app_id": "ap-7hZ8gk2Vh1vllkytg3c0Ze",
+      "description": "studio-llm-vllm",
+      "state": "deployed",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:33:25+00:00",
+      "stopped_at": null
+    },
+    {
+      "app_id": "ap-RKaS86yuXtjmAgLU3u19vu",
+      "description": "fin-skill-lora-sft",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:29:04+00:00",
+      "stopped_at": "2026-11-28 10:38:20+00:00"
+    },
+    {
+      "app_id": "ap-vcTNSbF32Hd2y3cv8PChX5",
+      "description": "fin-voice-redteam-batch",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:28:07+00:00",
+      "stopped_at": "2026-11-28 10:31:39+00:00"
+    },
+    {
+      "app_id": "ap-u1dN356rXdClmiTtx2507g",
+      "description": "fin-voice-caller-sim",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:24:27+00:00",
+      "stopped_at": "2026-11-28 10:30:26+00:00"
+    },
+    {
+      "app_id": "ap-1qFVoZotXhP6ZDWyyJVVR2",
+      "description": "fin-voice-caller-sim",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:24:27+00:00",
+      "stopped_at": "2026-11-28 10:29:16+00:00"
+    },
+    {
+      "app_id": "ap-N6t5k61exZ25ywpImL5ZZV",
+      "description": "fin-voice-audio-stress",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:24:24+00:00",
+      "stopped_at": "2026-11-28 10:40:15+00:00"
+    },
+    {
+      "app_id": "ap-9FLlVUNn1leWoNJEmp1wT5",
+      "description": "fin-voice-caller-sim",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:24:24+00:00",
+      "stopped_at": "2026-11-28 10:29:21+00:00"
+    },
+    {
+      "app_id": "ap-BblozFPyL3Yz7PknJFZTd1",
+      "description": "fin-voice-gepa-compiler",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:24:24+00:00",
+      "stopped_at": "2026-11-28 10:29:06+00:00"
+    },
+    {
+      "app_id": "ap-d29hDbaaAZnVBzE1pTx3r5",
+      "description": "fin-voice-gepa-compiler",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:24:24+00:00",
+      "stopped_at": "2026-11-28 10:29:03+00:00"
+    },
+    {
+      "app_id": "ap-KGLxTA8OGsnUtOIXrSc9Ew",
+      "description": "fin-voice-caller-sim",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:24:24+00:00",
+      "stopped_at": "2026-11-28 10:28:43+00:00"
+    },
+    {
+      "app_id": "ap-gsts2kipEurUoupJ1CVMwF",
+      "description": "fin-voice-caller-sim",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:24:24+00:00",
+      "stopped_at": "2026-11-28 10:28:33+00:00"
+    },
+    {
+      "app_id": "ap-bsL5k9dTtZksPG1Rzz9yjN",
+      "description": "fin-voice-caller-sim",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:24:24+00:00",
+      "stopped_at": "2026-11-28 10:28:24+00:00"
+    },
+    {
+      "app_id": "ap-Wd6AQ3jJdI5vurfsNNhl8Y",
+      "description": "fin-voice-redteam-batch",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:24:24+00:00",
+      "stopped_at": "2026-11-28 10:27:52+00:00"
+    },
+    {
+      "app_id": "ap-ttk8fovPCvXK52snsDnNoF",
+      "description": "fin-voice-sim-ab-whisper",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:22:32+00:00",
+      "stopped_at": "2026-11-28 10:23:53+00:00"
+    },
+    {
+      "app_id": "ap-0fWX4j9LNpGVAK1LknRb87",
+      "description": "fin-voice-caller-sim",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:10:20+00:00",
+      "stopped_at": "2026-11-28 10:22:04+00:00"
+    },
+    {
+      "app_id": "ap-mkOrzeEQEefdoPcoDKZrfH",
+      "description": "fin-voice-gepa-compiler",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:10:20+00:00",
+      "stopped_at": "2026-11-28 10:16:20+00:00"
+    },
+    {
+      "app_id": "ap-VoifDxYJg4vlGUFOA8zZaE",
+      "description": "fin-voice-caller-sim",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:09:08+00:00",
+      "stopped_at": "2026-11-28 10:20:48+00:00"
+    },
+    {
+      "app_id": "ap-tU6BiAQjjKQaiMIlg2eFU1",
+      "description": "fin-voice-caller-sim",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-28 10:09:08+00:00",
+      "stopped_at": "2026-11-28 10:16:39+00:00"
+    }
+  ],
+  "syncSummary": {
+    "totalEntries": 1445,
+    "downloadedCount": 154,
+    "skippedCount": 72,
+    "downloaded": [
+      {
+        "path": "runs/eval_lora_universal_v3.json",
+        "bytes": 942
+      },
+      {
+        "path": "runs/redteam_batch_summary_20261128T120124Z.json",
+        "bytes": 1001
+      },
+      {
+        "path": "runs/redteam_batch_20261128T120124Z.jsonl",
+        "bytes": 126449
+      },
+      {
+        "path": "runs/skill_lora_universal_v3.json",
+        "bytes": 1512
+      },
+      {
+        "path": "checkpoints/universal_v3/adapter_config.json",
+        "bytes": 1168
+      },
+      {
+        "path": "checkpoints/universal_v3/README.md",
+        "bytes": 5180
+      },
+      {
+        "path": "datasets/val_v3.jsonl",
+        "bytes": 261427
+      },
+      {
+        "path": "datasets/train_v3.jsonl",
+        "bytes": 2431387
+      },
+      {
+        "path": "runs/compose_loras.json",
+        "bytes": 3913
+      },
+      {
+        "path": "runs/latent_probe.json",
+        "bytes": 211
+      },
+      {
+        "path": "runs/eval_lora_transfer_v1.json",
+        "bytes": 975
+      },
+      {
+        "path": "runs/skill_lora_transfer_v1.json",
+        "bytes": 1192
+      },
+      {
+        "path": "checkpoints/transfer_v1/adapter_config.json",
+        "bytes": 1168
+      },
+      {
+        "path": "checkpoints/transfer_v1/README.md",
+        "bytes": 5180
+      },
+      {
+        "path": "runs/redteam_batch_summary_20261128T111400Z.json",
+        "bytes": 633
+      },
+      {
+        "path": "runs/redteam_batch_20261128T111400Z.jsonl",
+        "bytes": 123442
+      },
+      {
+        "path": "datasets/val_transfer_eval.jsonl",
+        "bytes": 436038
+      },
+      {
+        "path": "datasets/train_transfer.jsonl",
+        "bytes": 535170
+      },
+      {
+        "path": "runs/redteam_batch_summary_20261128T110854Z.json",
+        "bytes": 638
+      },
+      {
+        "path": "runs/redteam_batch_20261128T110854Z.jsonl",
+        "bytes": 123001
+      },
+      {
+        "path": "runs/gepa_behavioral_tax_debt_20261128T110830Z.json",
+        "bytes": 13301
+      },
+      {
+        "path": "runs/gepa_behavioral_auto_lending_20261128T110802Z.json",
+        "bytes": 15617
+      },
+      {
+        "path": "runs/eval_lora_safety_v1.json",
+        "bytes": 2563
+      },
+      {
+        "path": "runs/eval_lora_universal_v2.json",
+        "bytes": 2495
+      },
+      {
+        "path": "runs/redteam_batch_summary_20261128T110443Z.json",
+        "bytes": 633
+      },
+      {
+        "path": "runs/redteam_batch_20261128T110443Z.jsonl",
+        "bytes": 110941
+      },
+      {
+        "path": "runs/eval_lora_payment_v1.json",
+        "bytes": 944
+      },
+      {
+        "path": "runs/skill_lora_safety_v1.json",
+        "bytes": 1269
+      },
+      {
+        "path": "runs/audio_stress.json",
+        "bytes": 48080
+      },
+      {
+        "path": "checkpoints/safety_v1/adapter_config.json",
+        "bytes": 1168
+      },
+      {
+        "path": "checkpoints/safety_v1/README.md",
+        "bytes": 5180
+      },
+      {
+        "path": "runs/skill_lora_payment_v1.json",
+        "bytes": 2404
+      },
+      {
+        "path": "checkpoints/payment_v1/adapter_config.json",
+        "bytes": 1168
+      },
+      {
+        "path": "checkpoints/payment_v1/README.md",
+        "bytes": 5180
+      },
+      {
+        "path": "datasets/val_safety_synth.jsonl",
+        "bytes": 95523
+      },
+      {
+        "path": "datasets/train_safety_synth.jsonl",
+        "bytes": 916917
+      },
+      {
+        "path": "datasets/val_safety.jsonl",
+        "bytes": 13608
+      },
+      {
+        "path": "datasets/train_safety.jsonl",
+        "bytes": 13699
+      },
+      {
+        "path": "datasets/val_payment.jsonl",
+        "bytes": 16746
+      },
+      {
+        "path": "datasets/train_payment.jsonl",
+        "bytes": 185280
+      },
+      {
+        "path": "runs/skill_lora_universal_v2.json",
+        "bytes": 1352
+      },
+      {
+        "path": "checkpoints/universal_v2/adapter_config.json",
+        "bytes": 1168
+      },
+      {
+        "path": "checkpoints/universal_v2/README.md",
+        "bytes": 5180
+      },
+      {
+        "path": "datasets/val.jsonl",
+        "bytes": 155072
+      },
+      {
+        "path": "datasets/train.jsonl",
+        "bytes": 1170445
+      },
+      {
+        "path": "runs/skill_lora_universal_v1.json",
+        "bytes": 1209
+      },
+      {
+        "path": "checkpoints/universal_v1/adapter_config.json",
+        "bytes": 1168
+      },
+      {
+        "path": "checkpoints/universal_v1/README.md",
+        "bytes": 5180
+      },
+      {
+        "path": "runs/redteam_batch_summary_20261128T103132Z.json",
+        "bytes": 633
+      },
+      {
+        "path": "runs/redteam_batch_20261128T103132Z.jsonl",
+        "bytes": 127007
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T103002Z.json",
+        "bytes": 1087
+      },
+      {
+        "path": "runs/caller_sim_20261128T103002Z.jsonl",
+        "bytes": 156517
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T102915Z.json",
+        "bytes": 1088
+      },
+      {
+        "path": "runs/caller_sim_20261128T102915Z.jsonl",
+        "bytes": 150481
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T102908Z.json",
+        "bytes": 1089
+      },
+      {
+        "path": "runs/caller_sim_20261128T102908Z.jsonl",
+        "bytes": 138007
+      },
+      {
+        "path": "runs/gepa_compiler_first_party_servicing_20261128T102859Z.json",
+        "bytes": 37492
+      },
+      {
+        "path": "runs/gepa_compiler_outbound_operations_20261128T102857Z.json",
+        "bytes": 37016
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T102837Z.json",
+        "bytes": 1089
+      },
+      {
+        "path": "runs/caller_sim_20261128T102837Z.jsonl",
+        "bytes": 135199
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T102826Z.json",
+        "bytes": 1090
+      },
+      {
+        "path": "runs/caller_sim_20261128T102826Z.jsonl",
+        "bytes": 134084
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T102817Z.json",
+        "bytes": 1090
+      },
+      {
+        "path": "runs/caller_sim_20261128T102817Z.jsonl",
+        "bytes": 133769
+      },
+      {
+        "path": "runs/redteam_batch_summary_20261128T102746Z.json",
+        "bytes": 633
+      },
+      {
+        "path": "runs/redteam_batch_20261128T102746Z.jsonl",
+        "bytes": 110188
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T102157Z.json",
+        "bytes": 1089
+      },
+      {
+        "path": "runs/caller_sim_20261128T102157Z.jsonl",
+        "bytes": 138005
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T102039Z.json",
+        "bytes": 1088
+      },
+      {
+        "path": "runs/caller_sim_20261128T102039Z.jsonl",
+        "bytes": 156173
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T101633Z.json",
+        "bytes": 1088
+      },
+      {
+        "path": "runs/caller_sim_20261128T101633Z.jsonl",
+        "bytes": 150477
+      },
+      {
+        "path": "runs/gepa_compiler_tax_debt_20261128T101614Z.json",
+        "bytes": 37534
+      },
+      {
+        "path": "runs/gepa_compiler_prime_bank_20261128T101526Z.json",
+        "bytes": 38504
+      },
+      {
+        "path": "runs/gepa_compiler_auto_lending_20261128T101512Z.json",
+        "bytes": 37743
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T101500Z.json",
+        "bytes": 1089
+      },
+      {
+        "path": "runs/caller_sim_20261128T101500Z.jsonl",
+        "bytes": 135197
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T101439Z.json",
+        "bytes": 1088
+      },
+      {
+        "path": "runs/caller_sim_20261128T101439Z.jsonl",
+        "bytes": 133074
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T101251Z.json",
+        "bytes": 1090
+      },
+      {
+        "path": "runs/caller_sim_20261128T101251Z.jsonl",
+        "bytes": 133768
+      },
+      {
+        "path": "runs/gepa_compiler_auto_lending_20261128T100814Z.json",
+        "bytes": 21481
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T100759Z.json",
+        "bytes": 1090
+      },
+      {
+        "path": "runs/caller_sim_20261128T100759Z.jsonl",
+        "bytes": 157325
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T100733Z.json",
+        "bytes": 1082
+      },
+      {
+        "path": "runs/caller_sim_20261128T100733Z.jsonl",
+        "bytes": 130485
+      },
+      {
+        "path": "runs/redteam_batch_summary_20261128T100709Z.json",
+        "bytes": 633
+      },
+      {
+        "path": "runs/redteam_batch_20261128T100709Z.jsonl",
+        "bytes": 121438
+      },
+      {
+        "path": "runs/gepa_compiler_tax_debt_20261128T100624Z.json",
+        "bytes": 21942
+      },
+      {
+        "path": "runs/gepa_compiler_prime_bank_20261128T100558Z.json",
+        "bytes": 19846
+      },
+      {
+        "path": "runs/gepa_compiler_auto_lending_20261128T100420Z.json",
+        "bytes": 17424
+      },
+      {
+        "path": "runs/gepa_compiler_healthcare_rcm_20261128T100334Z.json",
+        "bytes": 21954
+      },
+      {
+        "path": "runs/redteam_batch_summary_20261128T100303Z.json",
+        "bytes": 633
+      },
+      {
+        "path": "runs/redteam_batch_20261128T100303Z.jsonl",
+        "bytes": 112628
+      },
+      {
+        "path": "runs/gepa_compiler_healthcare_rcm_20261128T100014Z.json",
+        "bytes": 1884
+      },
+      {
+        "path": "runs/gepa_compiler_auto_lending_20261128T100007Z.json",
+        "bytes": 9221
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T095947Z.json",
+        "bytes": 1089
+      },
+      {
+        "path": "runs/caller_sim_20261128T095947Z.jsonl",
+        "bytes": 156978
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T095916Z.json",
+        "bytes": 1089
+      },
+      {
+        "path": "runs/caller_sim_20261128T095916Z.jsonl",
+        "bytes": 138324
+      },
+      {
+        "path": "runs/redteam_batch_summary_20261128T095843Z.json",
+        "bytes": 633
+      },
+      {
+        "path": "runs/redteam_batch_20261128T095843Z.jsonl",
+        "bytes": 121924
+      },
+      {
+        "path": "runs/gepa_compiler_auto_lending_20261128T095726Z.json",
+        "bytes": 1759
+      },
+      {
+        "path": "runs/gepa_compiler_healthcare_rcm_20261128T095717Z.json",
+        "bytes": 4463
+      },
+      {
+        "path": "runs/redteam_batch_summary_20261128T095441Z.json",
+        "bytes": 632
+      },
+      {
+        "path": "runs/redteam_batch_20261128T095441Z.jsonl",
+        "bytes": 39883
+      },
+      {
+        "path": "runs/gepa_compiler_auto_lending_20261128T095416Z.json",
+        "bytes": 4459
+      },
+      {
+        "path": "runs/run_ledger.json",
+        "bytes": 71576
+      },
+      {
+        "path": "runs/voice_edad_gepa_ties.json",
+        "bytes": 19253
+      },
+      {
+        "path": "runs/voice_edad_passk.json",
+        "bytes": 13312
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T091100Z.json",
+        "bytes": 739
+      },
+      {
+        "path": "runs/caller_sim_20261128T091100Z.jsonl",
+        "bytes": 41183
+      },
+      {
+        "path": "skills/ties-merged-voice-soup/ties_voice_soup/adapter_config.json",
+        "bytes": 1191
+      },
+      {
+        "path": "skills/ties-merged-voice-soup/README.md",
+        "bytes": 5180
+      },
+      {
+        "path": "skills/payment_capture_settlement/payment_capture_settlement/adapter_config.json",
+        "bytes": 1192
+      },
+      {
+        "path": "skills/payment_capture_settlement/README.md",
+        "bytes": 5180
+      },
+      {
+        "path": "skills/empathetic_probing/empathetic_probing/adapter_config.json",
+        "bytes": 1192
+      },
+      {
+        "path": "skills/empathetic_probing/README.md",
+        "bytes": 5180
+      },
+      {
+        "path": "skills/turn_action_4way/turn_action_4way/adapter_config.json",
+        "bytes": 1192
+      },
+      {
+        "path": "skills/turn_action_4way/README.md",
+        "bytes": 5180
+      },
+      {
+        "path": "skills/prior_turn_memory_ack/prior_turn_memory_ack/adapter_config.json",
+        "bytes": 1192
+      },
+      {
+        "path": "skills/prior_turn_memory_ack/README.md",
+        "bytes": 5180
+      },
+      {
+        "path": "skills/spoken_date_mmddyyyy/spoken_date_mmddyyyy/adapter_config.json",
+        "bytes": 1192
+      },
+      {
+        "path": "skills/spoken_date_mmddyyyy/README.md",
+        "bytes": 5180
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T090814Z.json",
+        "bytes": 741
+      },
+      {
+        "path": "runs/caller_sim_20261128T090814Z.jsonl",
+        "bytes": 43991
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T090455Z.json",
+        "bytes": 740
+      },
+      {
+        "path": "runs/caller_sim_20261128T090455Z.jsonl",
+        "bytes": 49764
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T090108Z.json",
+        "bytes": 750
+      },
+      {
+        "path": "runs/caller_sim_20261128T090108Z.jsonl",
+        "bytes": 70237
+      },
+      {
+        "path": "runs/caller_sim_summary_20261128T085627Z.json",
+        "bytes": 750
+      },
+      {
+        "path": "runs/caller_sim_20261128T085627Z.jsonl",
+        "bytes": 80255
+      },
+      {
+        "path": "runs/self_heal_optimizer.json",
+        "bytes": 7206
+      },
+      {
+        "path": "runs/montecarlo_redteam.json",
+        "bytes": 3703
+      },
+      {
+        "path": "runs/cross_family_arena.json",
+        "bytes": 18063
+      },
+      {
+        "path": "runs/dsh_voice_harness.json",
+        "bytes": 17376
+      },
+      {
+        "path": "runs/deploy_judge.json",
+        "bytes": 946
+      },
+      {
+        "path": "runs/dry_run.json",
+        "bytes": 1618
+      },
+      {
+        "path": "runs/grpo_train.json",
+        "bytes": 1753
+      },
+      {
+        "path": "runs/pretrain_jepa.json",
+        "bytes": 2250
+      },
+      {
+        "path": "runs/recovered_session_jobs.json",
+        "bytes": 2
+      },
+      {
+        "path": "runs/redteam_campaign.json",
+        "bytes": 917
+      },
+      {
+        "path": "runs/run_calibrate.json",
+        "bytes": 974
+      },
+      {
+        "path": "runs/setup_volume.json",
+        "bytes": 609
+      },
+      {
+        "path": "runs/triton_bench.json",
+        "bytes": 2094
+      },
+      {
+        "path": "runs/voice_sim.json",
+        "bytes": 3499
+      },
+      {
+        "path": "checkpoints/smollm3-3b-fin-judge-dpo-final/adapter_config.json",
+        "bytes": 1101
+      },
+      {
+        "path": "checkpoints/smollm3-3b-fin-judge-dpo-final/README.md",
+        "bytes": 5214
+      },
+      {
+        "path": "checkpoints/qwen3-4b-fin-judge-merged/generation_config.json",
+        "bytes": 214
+      },
+      {
+        "path": "checkpoints/qwen3-4b-fin-judge-merged/config.json",
+        "bytes": 1596
+      },
+      {
+        "path": "datasets/rlvr_train.jsonl",
+        "bytes": 274872
+      },
+      {
+        "path": "datasets/gold_dataset.jsonl",
+        "bytes": 31333
+      },
+      {
+        "path": "checkpoints/qwen3-4b-fin-judge-grpo-final/adapter_config.json",
+        "bytes": 1168
+      },
+      {
+        "path": "checkpoints/qwen3-4b-fin-judge-grpo-final/README.md",
+        "bytes": 5193
+      }
+    ],
+    "skipped": [
+      {
+        "path": "checkpoints/qwen3-4b-fin-judge-grpo",
+        "size": 0
+      },
+      {
+        "path": "checkpoints/qwen3-4b-fin-judge-grpo-final",
+        "size": 124
+      },
+      {
+        "path": "checkpoints/smollm3-3b-fin-judge-dpo",
+        "size": 0
+      },
+      {
+        "path": "checkpoints/qwen3-4b-fin-judge-merged",
+        "size": 104
+      },
+      {
+        "path": "checkpoints/smollm3-3b-fin-judge-dpo-final",
+        "size": 124
+      },
+      {
+        "path": "skills/spoken_date_mmddyyyy",
+        "size": 29
+      },
+      {
+        "path": "skills/spoken_date_mmddyyyy/spoken_date_mmddyyyy",
+        "size": 44
+      },
+      {
+        "path": "skills/turn_action_4way",
+        "size": 25
+      },
+      {
+        "path": "skills/turn_action_4way/turn_action_4way",
+        "size": 44
+      },
+      {
+        "path": "skills/prior_turn_memory_ack",
+        "size": 30
+      },
+      {
+        "path": "skills/prior_turn_memory_ack/prior_turn_memory_ack",
+        "size": 44
+      },
+      {
+        "path": "skills",
+        "size": 123
+      },
+      {
+        "path": "skills/ties-merged-voice-soup",
+        "size": 24
+      },
+      {
+        "path": "skills/ties-merged-voice-soup/ties_voice_soup",
+        "size": 44
+      },
+      {
+        "path": "skills/payment_capture_settlement",
+        "size": 35
+      },
+      {
+        "path": "skills/payment_capture_settlement/payment_capture_settlement",
+        "size": 44
+      },
+      {
+        "path": "skills/empathetic_probing",
+        "size": 27
+      },
+      {
+        "path": "skills/empathetic_probing/empathetic_probing",
+        "size": 44
+      },
+      {
+        "path": "checkpoints/universal_v1",
+        "size": 107
+      },
+      {
+        "path": "checkpoints/universal_v2",
+        "size": 107
+      },
+      {
+        "path": "checkpoints/payment_v1",
+        "size": 107
+      },
+      {
+        "path": "checkpoints/safety_v1",
+        "size": 107
+      },
+      {
+        "path": "checkpoints/transfer_v1",
+        "size": 107
+      },
+      {
+        "path": "hf-cache",
+        "size": 806
+      },
+      {
+        "path": "datasets",
+        "size": 4096
+      },
+      {
+        "path": "checkpoints",
+        "size": 197
+      },
+      {
+        "path": "checkpoints/universal_v3",
+        "size": 107
+      },
+      {
+        "path": "runs",
+        "size": 3821
+      },
+      {
+        "path": "checkpoints/universal_v3/tokenizer_config.json",
+        "size": 694
+      },
+      {
+        "path": "checkpoints/universal_v3/tokenizer.json",
+        "size": 11422650
+      },
+      {
+        "path": "checkpoints/universal_v3/chat_template.jinja",
+        "size": 4168
+      },
+      {
+        "path": "checkpoints/universal_v3/adapter_model.safetensors",
+        "size": 66126768
+      },
+      {
+        "path": "checkpoints/transfer_v1/tokenizer_config.json",
+        "size": 694
+      },
+      {
+        "path": "checkpoints/transfer_v1/tokenizer.json",
+        "size": 11422650
+      },
+      {
+        "path": "checkpoints/transfer_v1/chat_template.jinja",
+        "size": 4168
+      },
+      {
+        "path": "checkpoints/transfer_v1/adapter_model.safetensors",
+        "size": 66126768
+      },
+      {
+        "path": "checkpoints/safety_v1/tokenizer_config.json",
+        "size": 694
+      },
+      {
+        "path": "checkpoints/safety_v1/tokenizer.json",
+        "size": 11422650
+      },
+      {
+        "path": "checkpoints/safety_v1/chat_template.jinja",
+        "size": 4168
+      },
+      {
+        "path": "checkpoints/safety_v1/adapter_model.safetensors",
+        "size": 66126768
+      },
+      {
+        "path": "checkpoints/payment_v1/tokenizer_config.json",
+        "size": 694
+      },
+      {
+        "path": "checkpoints/payment_v1/tokenizer.json",
+        "size": 11422650
+      },
+      {
+        "path": "checkpoints/payment_v1/chat_template.jinja",
+        "size": 4168
+      },
+      {
+        "path": "checkpoints/payment_v1/adapter_model.safetensors",
+        "size": 66126768
+      },
+      {
+        "path": "checkpoints/universal_v2/tokenizer_config.json",
+        "size": 694
+      },
+      {
+        "path": "checkpoints/universal_v2/tokenizer.json",
+        "size": 11422650
+      },
+      {
+        "path": "checkpoints/universal_v2/chat_template.jinja",
+        "size": 4168
+      },
+      {
+        "path": "checkpoints/universal_v2/adapter_model.safetensors",
+        "size": 66126768
+      },
+      {
+        "path": "checkpoints/universal_v1/tokenizer_config.json",
+        "size": 694
+      },
+      {
+        "path": "checkpoints/universal_v1/tokenizer.json",
+        "size": 11422650
+      }
+    ]
+  }
+}

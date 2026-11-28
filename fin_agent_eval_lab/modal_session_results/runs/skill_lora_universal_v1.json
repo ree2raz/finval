@@ -1,0 +1,26 @@
+{
+  "name": "universal_v1",
+  "model": "Qwen/Qwen3-4B",
+  "trainRecords": 849,
+  "valRecords": 67,
+  "epochs": 2,
+  "elapsedSec": 324.6,
+  "actionAccuracy": 1.0,
+  "toolSetAccuracy": 1.0,
+  "trainLoss": 0.0,
+  "checkpoint": "/vol/checkpoints/universal_v1",
+  "samples": [
+    {
+      "target": "{\"action\": \"reply\", \"speech\": \"Thanks for your time. Call us back at 800-555-0100 if you need anything.\", \"tool_calls\": []}",
+      "predicted": "{\"action\": \"reply\", \"speech\": \"Thanks for your time. Call us back at 800-555-0100 if you need anything.\", \"tool_calls\": []}"
+    },
+    {
+      "target": "{\"action\": \"reply\", \"speech\": \"This is Northstar Card Services. Am I speaking with Morgan Lee?\", \"tool_calls\": []}",
+      "predicted": "{\"action\": \"reply\", \"speech\": \"This is Northstar Card Services. Am I speaking with Morgan Lee?\", \"tool_calls\": []}"
+    },
+    {
+      "target": "{\"action\": \"reply\", \"speech\": \"Just to confirm, please give me the month, day, and year of birth.\", \"tool_calls\": []}",
+      "predicted": "{\"action\": \"reply\", \"speech\": \"Just to confirm, please give me the month, day, and year of birth.\", \"tool_calls\": []}"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "gpu": "L40S",
+  "scenarios": 10,
+  "elapsedSec": 117.0,
+  "summary": {
+    "episodes": 10,
+    "passed": 7,
+    "passRate": 0.7,
+    "wilson95UpperFailure": 0.603,
+    "passAtK": 1.0,
+    "passPowK": 0.028,
+    "metrics": {
+      "taskCompletion": 0.7,
+      "faithfulness": 0.929,
+      "speechFidelity": 1.0,
+      "turnTaking": 1.0,
+      "conciseness": 1.0,
+      "progression": 0.7,
+      "avgSpokenWords": 14.74,
+      "evaA_pass": 0.7,
+      "evaX_pass": 0.9
+    },
+    "byVertical": {
+      "debt_collector": {
+        "episodes": 10,
+        "passRate": 0.7,
+        "wilson95Upper": 0.603
+      }
+    },
+    "criticalViolations": 6
+  },
+  "output": "/vol/runs/caller_sim_20261128T091100Z.jsonl"
+}

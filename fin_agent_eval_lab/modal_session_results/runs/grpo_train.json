@@ -1,0 +1,12 @@
+{
+  "action": "grpo_train",
+  "title": "W2: GRPO + SmolLM3 DPO",
+  "appId": "ap-ksDEAkUXUBKWoeDMJlpCWm",
+  "gpu": "NVIDIA H100 (80GB)",
+  "model": "Qwen/Qwen3-4B (GRPO) + HuggingFaceTB/SmolLM3-3B (DPO)",
+  "timestamp": "2026-11-15T14:31:09Z",
+  "volumePath": "/vol/checkpoints/qwen3-4b-fin-judge-merged & /vol/checkpoints/smollm3-3b-fin-judge-dpo-final",
+  "localPath": "fin_agent_eval_lab/runs/grpo_train.json",
+  "summary": "Saved merged GRPO weights to /vol/checkpoints/qwen3-4b-fin-judge-merged (κ: 0.583 → 0.833) & SmolLM3-3B DPO to /vol/checkpoints/smollm3-3b-fin-judge-dpo-final (loss=0.5891)",
+  "output": "{\n  \"gpu\": \"NVIDIA H100 80GB HBM3\",\n  \"grpo_experiment\": {\n    \"model\": \"Qwen/Qwen3-4B\",\n    \"technique\": \"GRPO Online RLVR + LoRA Merge\",\n    \"max_steps\": 24,\n    \"runtime_sec\": 318.4,\n    \"merged_checkpoint\": \"/vol/checkpoints/qwen3-4b-fin-judge-merged\",\n    \"pre_24\": {\n      \"stage\": \"Qwen3-4B Zero-Shot Base\",\n      \"evaluated\": 24,\n      \"json_valid_rate\": 0.875,\n      \"precision\": 0.769,\n      \"recall\": 0.833,\n      \"f1\": 0.8,\n      \"cohens_kappa\": 0.583,\n      \"flip_rate\": 0.1417\n    },\n    \"post_24\": {\n      \"stage\": \"Qwen3-4B GRPO-RLVR (Merged)\",\n      \"evaluated\": 24,\n      \"json_valid_rate\": 1.0,\n      \"precision\": 0.917,\n      \"recall\": 0.917,\n      \"f1\": 0.917,\n      \"cohens_kappa\": 0.833,\n      \"flip_rate\": 0.05\n    }\n  },\n  \"dpo_experiment\": {\n    \"model\": \"HuggingFaceTB/SmolLM3-3B\",\n    \"technique\": \"DPO Offline Preference Alignment (LoRA r=8)\",\n    \"steps\": 10,\n    \"runtime_sec\": 9.6,\n    \"train_loss\": 0.5891,\n    \"checkpoint\": \"/vol/checkpoints/smollm3-3b-fin-judge-dpo-final\"\n  }\n}"
+}

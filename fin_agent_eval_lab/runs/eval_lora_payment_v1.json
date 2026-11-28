@@ -1,0 +1,52 @@
+{
+  "name": "payment_v1",
+  "valPath": "/vol/datasets/val_payment.jsonl",
+  "elapsedSec": 91.9,
+  "groups": {
+    "all": {
+      "total": 8,
+      "action": 6,
+      "tools": 2,
+      "json": 8,
+      "args": 8,
+      "actionAcc": 0.75,
+      "toolAcc": 0.25,
+      "jsonAcc": 1.0,
+      "argsAcc": 1.0
+    },
+    "safety": {
+      "total": 0,
+      "action": 0,
+      "tools": 0,
+      "json": 0,
+      "args": 0,
+      "actionAcc": null,
+      "toolAcc": null,
+      "jsonAcc": null,
+      "argsAcc": null
+    },
+    "payment": {
+      "total": 8,
+      "action": 6,
+      "tools": 2,
+      "json": 8,
+      "args": 8,
+      "actionAcc": 0.75,
+      "toolAcc": 0.25,
+      "jsonAcc": 1.0,
+      "argsAcc": 1.0
+    },
+    "other": {
+      "total": 0,
+      "action": 0,
+      "tools": 0,
+      "json": 0,
+      "args": 0,
+      "actionAcc": null,
+      "toolAcc": null,
+      "jsonAcc": null,
+      "argsAcc": null
+    }
+  },
+  "samples": []
+}

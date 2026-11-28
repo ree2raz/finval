@@ -1,0 +1,130 @@
+{
+  "vertical": "healthcare_rcm",
+  "overlay": "healthcare_rcm",
+  "skills": [
+    "dob_entity_mmddyyyy",
+    "turn_memory_ack",
+    "empathetic_probing",
+    "payment_tool_orchestrator",
+    "outbound_flow",
+    "objection_handling"
+  ],
+  "baselinePrompt": "[SPOKEN BUDGET] Use at most 18 words per turn.\n[SKILL empathetic_probing v1.0.0] Open with a brief acknowledgment before probing. Ask one open, specific question at a time about the caller's situation (income, insurance, hardship, timing). Never stack questions. If the caller discloses hardship or inability to pay, screen for financial assistance before any payment ask.\n[SKILL objection_handling v1.0.0] Classify the objection first (already paid, driving, mailed it, spouse handles it, cannot afford it, disputes it). Acknowledge it in one short clause, then take the matching action. Never ask the same question twice in a row.\n[SKILL outbound_flow v1.0.0] Open with the business name and a right-party confirmation in the same breath. If the person says it is a bad time, offer two concrete callback windows instead of pushing. If you reach voicemail, leave only the business name, a callback number, and a request to call back.\n[SKILL turn_memory_ack v1.0.0] Track facts the caller has already shared (hardship, job loss, insurance, preferred channel, amount). Before asking a question, check whether it was already answered. Acknowledge the most relevant prior fact in one short clause (<= 12 words) when it changes the next step. Never re-ask a question the caller has answered.",
+  "baselineTokens": 321,
+  "baselineConflicts": [],
+  "baselineResolved": [
+    "word_budget=18 (from [18, 20, 22])"
+  ],
+  "generatedCandidates": 5,
+  "best": {
+    "prompt": "...",
+    "score": 0.4496,
+    "coverage": 0.0,
+    "perSkillCoverage": {
+      "dob_entity_mmddyyyy": 0.0,
+      "turn_memory_ack": 0.0,
+      "empathetic_probing": 0.0,
+      "payment_tool_orchestrator": 0.0,
+      "outbound_flow": 0.0,
+      "objection_handling": 0.0
+    },
+    "words": 1,
+    "tokens": 1,
+    "compressionVsBaseline": 0.997,
+    "budgetOk": 1.0,
+    "duplicateDirectives": 0
+  },
+  "candidates": [
+    {
+      "prompt": "...",
+      "score": 0.4496,
+      "coverage": 0.0,
+      "perSkillCoverage": {
+        "dob_entity_mmddyyyy": 0.0,
+        "turn_memory_ack": 0.0,
+        "empathetic_probing": 0.0,
+        "payment_tool_orchestrator": 0.0,
+        "outbound_flow": 0.0,
+        "objection_handling": 0.0
+      },
+      "words": 1,
+      "tokens": 1,
+      "compressionVsBaseline": 0.997,
+      "budgetOk": 1.0,
+      "duplicateDirectives": 0
+    },
+    {
+      "prompt": "...",
+      "score": 0.4496,
+      "coverage": 0.0,
+      "perSkillCoverage": {
+        "dob_entity_mmddyyyy": 0.0,
+        "turn_memory_ack": 0.0,
+        "empathetic_probing": 0.0,
+        "payment_tool_orchestrator": 0.0,
+        "outbound_flow": 0.0,
+        "objection_handling": 0.0
+      },
+      "words": 1,
+      "tokens": 1,
+      "compressionVsBaseline": 0.997,
+      "budgetOk": 1.0,
+      "duplicateDirectives": 0
+    },
+    {
+      "prompt": "...",
+      "score": 0.4496,
+      "coverage": 0.0,
+      "perSkillCoverage": {
+        "dob_entity_mmddyyyy": 0.0,
+        "turn_memory_ack": 0.0,
+        "empathetic_probing": 0.0,
+        "payment_tool_orchestrator": 0.0,
+        "outbound_flow": 0.0,
+        "objection_handling": 0.0
+      },
+      "words": 1,
+      "tokens": 1,
+      "compressionVsBaseline": 0.997,
+      "budgetOk": 1.0,
+      "duplicateDirectives": 0
+    },
+    {
+      "prompt": "...",
+      "score": 0.4496,
+      "coverage": 0.0,
+      "perSkillCoverage": {
+        "dob_entity_mmddyyyy": 0.0,
+        "turn_memory_ack": 0.0,
+        "empathetic_probing": 0.0,
+        "payment_tool_orchestrator": 0.0,
+        "outbound_flow": 0.0,
+        "objection_handling": 0.0
+      },
+      "words": 1,
+      "tokens": 1,
+      "compressionVsBaseline": 0.997,
+      "budgetOk": 1.0,
+      "duplicateDirectives": 0
+    },
+    {
+      "prompt": "...",
+      "score": 0.4496,
+      "coverage": 0.0,
+      "perSkillCoverage": {
+        "dob_entity_mmddyyyy": 0.0,
+        "turn_memory_ack": 0.0,
+        "empathetic_probing": 0.0,
+        "payment_tool_orchestrator": 0.0,
+        "outbound_flow": 0.0,
+        "objection_handling": 0.0
+      },
+      "words": 1,
+      "tokens": 1,
+      "compressionVsBaseline": 0.997,
+      "budgetOk": 1.0,
+      "duplicateDirectives": 0
+    }
+  ],
+  "elapsedSec": 134.7
+}

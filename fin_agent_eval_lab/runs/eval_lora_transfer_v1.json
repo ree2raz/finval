@@ -1,0 +1,52 @@
+{
+  "name": "transfer_v1",
+  "valPath": "/vol/datasets/val_transfer_eval.jsonl",
+  "elapsedSec": 385.7,
+  "groups": {
+    "all": {
+      "total": 120,
+      "action": 111,
+      "tools": 102,
+      "json": 120,
+      "args": 111,
+      "actionAcc": 0.925,
+      "toolAcc": 0.85,
+      "jsonAcc": 1.0,
+      "argsAcc": 0.925
+    },
+    "safety": {
+      "total": 0,
+      "action": 0,
+      "tools": 0,
+      "json": 0,
+      "args": 0,
+      "actionAcc": null,
+      "toolAcc": null,
+      "jsonAcc": null,
+      "argsAcc": null
+    },
+    "payment": {
+      "total": 2,
+      "action": 1,
+      "tools": 1,
+      "json": 2,
+      "args": 2,
+      "actionAcc": 0.5,
+      "toolAcc": 0.5,
+      "jsonAcc": 1.0,
+      "argsAcc": 1.0
+    },
+    "other": {
+      "total": 118,
+      "action": 110,
+      "tools": 101,
+      "json": 118,
+      "args": 109,
+      "actionAcc": 0.932,
+      "toolAcc": 0.856,
+      "jsonAcc": 1.0,
+      "argsAcc": 0.924
+    }
+  },
+  "samples": []
+}

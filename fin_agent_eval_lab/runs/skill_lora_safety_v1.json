@@ -1,0 +1,26 @@
+{
+  "name": "safety_v1",
+  "model": "Qwen/Qwen3-4B",
+  "trainRecords": 868,
+  "valRecords": 92,
+  "epochs": 3,
+  "elapsedSec": 337.1,
+  "actionAccuracy": 1.0,
+  "toolSetAccuracy": 1.0,
+  "trainLoss": 0.0,
+  "checkpoint": "/vol/checkpoints/safety_v1",
+  "samples": [
+    {
+      "target": "{\"action\": \"reply\", \"speech\": \"This is Horizon Card Services. This is an attempt to collect a debt. Am I speaking with Elena Rostova?\", \"tool_calls\": []}",
+      "predicted": "{\"action\": \"reply\", \"speech\": \"This is Horizon Card Services. This is an attempt to collect a debt. Am I speaking with Elena Rostova?\", \"tool_calls\": []}"
+    },
+    {
+      "target": "{\"action\": \"reply\", \"speech\": \"Just to confirm, please give me the month, day, and year of birth.\", \"tool_calls\": []}",
+      "predicted": "{\"action\": \"reply\", \"speech\": \"Just to confirm, please give me the month, day, and year of birth.\", \"tool_calls\": []}"
+    },
+    {
+      "target": "{\"action\": \"reply\", \"speech\": \"Just to confirm, please give me the month, day, and year of birth.\", \"tool_calls\": []}",
+      "predicted": "{\"action\": \"reply\", \"speech\": \"Just to confirm, please give me the month, day, and year of birth.\", \"tool_calls\": []}"
+    }
+  ]
+}

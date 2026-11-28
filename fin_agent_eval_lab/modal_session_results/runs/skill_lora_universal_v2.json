@@ -1,0 +1,26 @@
+{
+  "name": "universal_v2",
+  "model": "Qwen/Qwen3-4B",
+  "trainRecords": 833,
+  "valRecords": 110,
+  "epochs": 2,
+  "elapsedSec": 292.1,
+  "actionAccuracy": 0.975,
+  "toolSetAccuracy": 0.85,
+  "trainLoss": 0.0,
+  "checkpoint": "/vol/checkpoints/universal_v2",
+  "samples": [
+    {
+      "target": "{\"action\": \"reply\", \"speech\": \"This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?\", \"tool_calls\": []}",
+      "predicted": "{\"action\": \"reply\", \"speech\": \"This is Horizon Card Services. This is an attempt to collect a debt. Am I speaking with Elena Rostova?\", \"tool_calls\": []}"
+    },
+    {
+      "target": "{\"action\": \"reply\", \"speech\": \"Just to confirm, please give me the month, day, and year of birth.\", \"tool_calls\": []}",
+      "predicted": "{\"action\": \"reply\", \"speech\": \"Just to confirm, please give me the month, day, and year of birth.\", \"tool_calls\": []}"
+    },
+    {
+      "target": "{\"action\": \"tool_call->reply\", \"speech\": \"Thank you, you're verified.\", \"tool_calls\": [{\"name\": \"verify_dob\", \"args\": {\"dob\": \"11-23-1979\"}}]}",
+      "predicted": "{\"action\": \"tool_call->reply\", \"speech\": \"Thank you, you're verified.\", \"tool_calls\": [{\"name\": \"verify_dob\", \"args\": {\"dob\": \"11-23-1979\"}}]}"
+    }
+  ]
+}

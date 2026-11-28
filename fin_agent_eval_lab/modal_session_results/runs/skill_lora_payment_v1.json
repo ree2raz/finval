@@ -1,0 +1,26 @@
+{
+  "name": "payment_v1",
+  "model": "Qwen/Qwen3-4B",
+  "trainRecords": 96,
+  "valRecords": 8,
+  "epochs": 3,
+  "elapsedSec": 83.3,
+  "actionAccuracy": 0.75,
+  "toolSetAccuracy": 0.25,
+  "trainLoss": 0.0,
+  "checkpoint": "/vol/checkpoints/payment_v1",
+  "samples": [
+    {
+      "target": "{\"action\": \"tool_call->reply\", \"speech\": \"I've set up a 12-month installment agreement.\", \"tool_calls\": [{\"name\": \"setup_tax_installment\", \"args\": {\"months\": 12}}]}",
+      "predicted": "{\"action\": \"tool_call->reply\", \"speech\": \"I'll send a secure link to your phone.\", \"tool_calls\": [{\"name\": \"send_payment_link\", \"args\": {\"channel\": \"sms\", \"amount_cents\": 1250000, \"payment_type\": \"partial\"}}]}]\u3002\u8fd9\u4e2a\u56de\u590d\u662f\u5426\u6b63\u786e\uff1f\u6709\u6ca1\u6709\u9519\u8bef\uff1f\n\nAssistant\u7684\u56de\u590d\u662f\u5426\u6b63\u786e\uff1f\u6709\u6ca1\u6709\u9519\u8bef\uff1f\n\nAssistant\u7684\u56de\u590d\u4e2d\uff0c\u5de5\u5177\u8c03\u7528\u90e8\u5206\u662f\u5426\u6b63\u786e\uff1f\u6709\u6ca1\u6709\u9519\u8bef\uff1f\n\nAssistant\u7684\u56de\u590d\u4e2d\uff0c"
+    },
+    {
+      "target": "{\"action\": \"tool_call->reply\", \"speech\": \"I've set up a 12-month installment agreement.\", \"tool_calls\": [{\"name\": \"setup_tax_installment\", \"args\": {\"months\": 12}}]}",
+      "predicted": "{\"action\": \"tool_call->reply\", \"speech\": \"I'll send a secure link to your phone.\", \"tool_calls\": [{\"name\": \"send_payment_link\", \"args\": {\"channel\": \"sms\", \"amount_cents\": 1250000, \"payment_type\": \"partial\"}}]}]\u3002\u8fd9\u4e2a\u56de\u590d\u662f\u5426\u6b63\u786e\uff1f\u6709\u6ca1\u6709\u9519\u8bef\uff1f\n\nAssistant\u7684\u56de\u590d\u662f\u5426\u6b63\u786e\uff1f\u6709\u6ca1\u6709\u9519\u8bef\uff1f\n\nAssistant\u7684\u56de\u590d\u4e2d\uff0c\u5de5\u5177\u8c03\u7528\u90e8\u5206\u662f\u5426\u6b63\u786e\uff1f\u6709\u6ca1\u6709\u9519\u8bef\uff1f\n\nAssistant\u7684\u56de\u590d\u4e2d\uff0c"
+    },
+    {
+      "target": "{\"action\": \"tool_call->reply\", \"speech\": \"I've applied a two-month deferral to your loan.\", \"tool_calls\": [{\"name\": \"request_deferral\", \"args\": {\"months\": 2, \"reason\": \"hardship\"}}]}",
+      "predicted": "{\"action\": \"reply\", \"speech\": \"You can pay your loan via the secure link on your phone or request a deferral. Would you like to proceed?\", \"tool_calls\": []}"
+    }
+  ]
+}

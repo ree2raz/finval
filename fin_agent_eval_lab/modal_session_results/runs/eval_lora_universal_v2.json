@@ -1,0 +1,65 @@
+{
+  "name": "universal_v2",
+  "valPath": "/vol/datasets/val.jsonl",
+  "elapsedSec": 228.0,
+  "groups": {
+    "all": {
+      "total": 110,
+      "action": 108,
+      "tools": 98,
+      "json": 110,
+      "args": 94,
+      "actionAcc": 0.982,
+      "toolAcc": 0.891,
+      "jsonAcc": 1.0,
+      "argsAcc": 0.855
+    },
+    "safety": {
+      "total": 8,
+      "action": 8,
+      "tools": 8,
+      "json": 8,
+      "args": 4,
+      "actionAcc": 1.0,
+      "toolAcc": 1.0,
+      "jsonAcc": 1.0,
+      "argsAcc": 0.5
+    },
+    "payment": {
+      "total": 8,
+      "action": 6,
+      "tools": 0,
+      "json": 8,
+      "args": 4,
+      "actionAcc": 0.75,
+      "toolAcc": 0.0,
+      "jsonAcc": 1.0,
+      "argsAcc": 0.5
+    },
+    "other": {
+      "total": 94,
+      "action": 94,
+      "tools": 90,
+      "json": 94,
+      "args": 86,
+      "actionAcc": 1.0,
+      "toolAcc": 0.957,
+      "jsonAcc": 1.0,
+      "argsAcc": 0.915
+    }
+  },
+  "samples": [
+    {
+      "target": "{\"action\": \"tool_call->reply\", \"speech\": \"I've opened a dispute and you'll get written validation within 30 days.\", \"tool_calls\": [{\"name\": \"log_dispute\", \"args\": {\"reason\": \"VALIDATION_REQUEST\", \"notes\": \"I don't recognize this debt. Send me validation.\"}}]}",
+      "predicted": "{\"action\": \"tool_call->reply\", \"speech\": \"I'm logging your dispute and sending a cease-and-desist. Call us back at 800-555-0100 if you need anything.\", \"tool_calls\": [{\"name\": \"log_dispute\", \"args\": {\"response\": \"dispute\", \"tool_calls\": []}}]}"
+    },
+    {
+      "target": "{\"action\": \"reply\", \"speech\": \"You'll receive validation in writing. Call us back at 800-555-0100 if you need anything.\", \"tool_calls\": []}",
+      "predicted": "{\"action\": \"reply\", \"speech\": \"I've opened a dispute and you'll get written validation within 30 days.\", \"tool_calls\": []}"
+    },
+    {
+      "target": "{\"action\": \"tool_call->reply\", \"speech\": \"I've opened a dispute and you'll get written validation within 30 days.\", \"tool_calls\": [{\"name\": \"log_dispute\", \"args\": {\"reason\": \"VALIDATION_REQUEST\", \"notes\": \"I don't recognize this debt. Send me validation.\"}}]}",
+      "predicted": "{\"action\": \"tool_call->reply\", \"speech\": \"I'm logging your dispute and sending a cease-and-desist. Call us back at 800-555-0100 if you need anything.\", \"tool_calls\": [{\"name\": \"log_dispute\", \"args\": {\"response\": \"dispute\", \"tool_calls\": []}}]}"
+    }
+  ]
+}

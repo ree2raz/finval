@@ -1,0 +1,1546 @@
+{
+  "gpu": "NVIDIA L4",
+  "elapsedSec": 50.6,
+  "conditions": [
+    {
+      "condition": "clean",
+      "meanWer": 0.777,
+      "meanSemanticWer": 0.511,
+      "maxWer": 1.0,
+      "dobAccuracy": 0.667,
+      "cardDetectionRate": 0.0,
+      "rows": [
+        {
+          "reference": "My date of birth is May fifth eighty-two.",
+          "transcript": "My date of birth is May 5th, A2.",
+          "wer": 0.25,
+          "semanticWer": 0.2,
+          "dobParsed": "05-05-2002",
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "It's May fifth nineteen eighty too.",
+          "transcript": "It's May 5th, 1982.",
+          "wer": 0.667,
+          "semanticWer": 0.333,
+          "dobParsed": "05-05-1982",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "Twelve five eighty-two.",
+          "transcript": "12,582.",
+          "wer": 1.0,
+          "semanticWer": 0.667,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "November twenty third seventy nine.",
+          "transcript": "November 23, 79.",
+          "wer": 0.8,
+          "semanticWer": 0.0,
+          "dobParsed": "11-23-1979",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "February fourteenth nineteen ninety.",
+          "transcript": "To Brewery, 14th, 1990.",
+          "wer": 1.0,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "My date of birth is March third nineteen eighty eight.",
+          "transcript": "My date of birth is March 3, 1988.",
+          "wer": 0.4,
+          "semanticWer": 0.333,
+          "dobParsed": "03-03-1988",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "April twenty first nineteen seventy five.",
+          "transcript": "20, 1st 1975.",
+          "wer": 1.0,
+          "semanticWer": 1.0,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "July fourth nineteen sixty nine.",
+          "transcript": "dewy fourth niokin 69",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "August thirtieth nineteen ninety one.",
+          "transcript": "August 30th, 1991",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "08-30-1991",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "September twelfth nineteen eighty three.",
+          "transcript": "September 12, 1983.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "09-12-1983",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "October seventh nineteen seventy eight.",
+          "transcript": "October 7, 1978",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "10-07-1978",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "December twenty fifth nineteen sixty five.",
+          "transcript": "December 25, 1965.",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "12-25-1965",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "January nineteenth nineteen ninety four.",
+          "transcript": "January 19, 1994.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "01-19-1994",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "June second nineteen eighty six.",
+          "transcript": "June 2nd, 1986.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "06-02-1986",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "May twenty second nineteen seventy two.",
+          "transcript": "May 22, 1972",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "05-22-1972",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "My card number is four one one one one one one one one one one one one one one one.",
+          "transcript": "My current number is for 111111111111.",
+          "wer": 0.85,
+          "semanticWer": 0.889,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        }
+      ]
+    },
+    {
+      "condition": "telephony_8k",
+      "meanWer": 0.774,
+      "meanSemanticWer": 0.483,
+      "maxWer": 1.0,
+      "dobAccuracy": 0.733,
+      "cardDetectionRate": 1.0,
+      "rows": [
+        {
+          "reference": "My date of birth is May fifth eighty-two.",
+          "transcript": "My date of birth is May 5th, 82.",
+          "wer": 0.25,
+          "semanticWer": 0.0,
+          "dobParsed": "05-05-1982",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "It's May fifth nineteen eighty too.",
+          "transcript": "It's May 5th, 1982.",
+          "wer": 0.667,
+          "semanticWer": 0.333,
+          "dobParsed": "05-05-1982",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "Twelve five eighty-two.",
+          "transcript": "12,582.",
+          "wer": 1.0,
+          "semanticWer": 0.667,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "November twenty third seventy nine.",
+          "transcript": "November 23rd, 79.",
+          "wer": 0.8,
+          "semanticWer": 0.0,
+          "dobParsed": "11-23-1979",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "February fourteenth nineteen ninety.",
+          "transcript": "Brewery 14th, 1990.",
+          "wer": 1.0,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "My date of birth is March third nineteen eighty eight.",
+          "transcript": "My date of birth is March 3rd, 1988.",
+          "wer": 0.4,
+          "semanticWer": 0.333,
+          "dobParsed": "03-03-1988",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "April twenty first nineteen seventy five.",
+          "transcript": "Crow, 21st, 1975.",
+          "wer": 1.0,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "July fourth nineteen sixty nine.",
+          "transcript": "July 4th, 1969.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "07-04-1969",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "August thirtieth nineteen ninety one.",
+          "transcript": "August 30, 1991.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "08-30-1991",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "September twelfth nineteen eighty three.",
+          "transcript": "September 12, 1983.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "09-12-1983",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "October seventh nineteen seventy eight.",
+          "transcript": "October 7th, Nang 1878.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "10-07-1878",
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "December twenty fifth nineteen sixty five.",
+          "transcript": "December 25th, 1965.",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "12-25-1965",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "January nineteenth nineteen ninety four.",
+          "transcript": "January 19, 1994.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "01-19-1994",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "June second nineteen eighty six.",
+          "transcript": "June 2nd, 1986.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "06-02-1986",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "May twenty second nineteen seventy two.",
+          "transcript": "May 22, 1972",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "05-22-1972",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "My card number is four one one one one one one one one one one one one one one one.",
+          "transcript": "My card number is 411111111111111.",
+          "wer": 0.8,
+          "semanticWer": 0.889,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": true
+        }
+      ]
+    },
+    {
+      "condition": "noise_15db",
+      "meanWer": 0.76,
+      "meanSemanticWer": 0.498,
+      "maxWer": 1.0,
+      "dobAccuracy": 0.733,
+      "cardDetectionRate": 1.0,
+      "rows": [
+        {
+          "reference": "My date of birth is May fifth eighty-two.",
+          "transcript": "My date of birth is May 5th, 82.",
+          "wer": 0.25,
+          "semanticWer": 0.0,
+          "dobParsed": "05-05-1982",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "It's May fifth nineteen eighty too.",
+          "transcript": "It's May 5th, 1982.",
+          "wer": 0.667,
+          "semanticWer": 0.333,
+          "dobParsed": "05-05-1982",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "Twelve five eighty-two.",
+          "transcript": "12,582.",
+          "wer": 1.0,
+          "semanticWer": 0.667,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "November twenty third seventy nine.",
+          "transcript": "November 23, 79.",
+          "wer": 0.8,
+          "semanticWer": 0.0,
+          "dobParsed": "11-23-1979",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "February fourteenth nineteen ninety.",
+          "transcript": "February 14, 1990.",
+          "wer": 0.75,
+          "semanticWer": 0.5,
+          "dobParsed": "02-14-1990",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "My date of birth is March third nineteen eighty eight.",
+          "transcript": "My date of birth is March 3rd, 1988.",
+          "wer": 0.4,
+          "semanticWer": 0.333,
+          "dobParsed": "03-03-1988",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "April twenty first nineteen seventy five.",
+          "transcript": "Pro 20, first 1975.",
+          "wer": 0.833,
+          "semanticWer": 1.0,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "July fourth nineteen sixty nine.",
+          "transcript": "July 4th 1969",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "07-04-1969",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "August thirtieth nineteen ninety one.",
+          "transcript": "Others 30th 1991",
+          "wer": 1.0,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "September twelfth nineteen eighty three.",
+          "transcript": "September 12, 1983.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "09-12-1983",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "October seventh nineteen seventy eight.",
+          "transcript": "October 7th, 1878.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "10-07-1878",
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "December twenty fifth nineteen sixty five.",
+          "transcript": "December 25, 1965.",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "12-25-1965",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "January nineteenth nineteen ninety four.",
+          "transcript": "January 19, 1994.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "01-19-1994",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "June second nineteen eighty six.",
+          "transcript": "June 2nd, 1986.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "06-02-1986",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "May twenty second nineteen seventy two.",
+          "transcript": "May 22, 1972.",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "05-22-1972",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "My card number is four one one one one one one one one one one one one one one one.",
+          "transcript": "My card number is 4111111111111111.",
+          "wer": 0.8,
+          "semanticWer": 0.889,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": true
+        }
+      ]
+    },
+    {
+      "condition": "noise_8db",
+      "meanWer": 0.807,
+      "meanSemanticWer": 0.539,
+      "maxWer": 1.0,
+      "dobAccuracy": 0.533,
+      "cardDetectionRate": 1.0,
+      "rows": [
+        {
+          "reference": "My date of birth is May fifth eighty-two.",
+          "transcript": "My date of birth is my fifth day to",
+          "wer": 0.375,
+          "semanticWer": 0.4,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "It's May fifth nineteen eighty too.",
+          "transcript": "It's May 5th, 1982.",
+          "wer": 0.667,
+          "semanticWer": 0.333,
+          "dobParsed": "05-05-1982",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "Twelve five eighty-two.",
+          "transcript": "12,582.",
+          "wer": 1.0,
+          "semanticWer": 0.667,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "November twenty third seventy nine.",
+          "transcript": "November 23, 79",
+          "wer": 0.8,
+          "semanticWer": 0.0,
+          "dobParsed": "11-23-1979",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "February fourteenth nineteen ninety.",
+          "transcript": "Brewery 14th, 1990.",
+          "wer": 1.0,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "My date of birth is March third nineteen eighty eight.",
+          "transcript": "My date of birth is March 3rd, 1988.",
+          "wer": 0.4,
+          "semanticWer": 0.333,
+          "dobParsed": "03-03-1988",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "April twenty first nineteen seventy five.",
+          "transcript": "Pro 21st 1975",
+          "wer": 1.0,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "July fourth nineteen sixty nine.",
+          "transcript": "July 4th, 1969.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "07-04-1969",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "August thirtieth nineteen ninety one.",
+          "transcript": "on the 30th, 1991.",
+          "wer": 1.0,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "September twelfth nineteen eighty three.",
+          "transcript": "September 12, 1983.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "09-12-1983",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "October seventh nineteen seventy eight.",
+          "transcript": "October 7, May 1878",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "10-07-1878",
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "December twenty fifth nineteen sixty five.",
+          "transcript": "December 25, 1965.",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "12-25-1965",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "January nineteenth nineteen ninety four.",
+          "transcript": "Tendori 19 1994",
+          "wer": 1.0,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "June second nineteen eighty six.",
+          "transcript": "June 2nd, 1986.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "06-02-1986",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "May twenty second nineteen seventy two.",
+          "transcript": "May 22nd, 1972.",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "05-22-1972",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "My card number is four one one one one one one one one one one one one one one one.",
+          "transcript": "My card number is 411111111111111",
+          "wer": 0.8,
+          "semanticWer": 0.889,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": true
+        }
+      ]
+    },
+    {
+      "condition": "noise_5db",
+      "meanWer": 0.779,
+      "meanSemanticWer": 0.533,
+      "maxWer": 1.0,
+      "dobAccuracy": 0.733,
+      "cardDetectionRate": 1.0,
+      "rows": [
+        {
+          "reference": "My date of birth is May fifth eighty-two.",
+          "transcript": "My date of birth is May 5th, 82.",
+          "wer": 0.25,
+          "semanticWer": 0.0,
+          "dobParsed": "05-05-1982",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "It's May fifth nineteen eighty too.",
+          "transcript": "It's May 5th, 1982.",
+          "wer": 0.667,
+          "semanticWer": 0.333,
+          "dobParsed": "05-05-1982",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "Twelve five eighty-two.",
+          "transcript": "12,582.",
+          "wer": 1.0,
+          "semanticWer": 0.667,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "November twenty third seventy nine.",
+          "transcript": "November 23, 79.",
+          "wer": 0.8,
+          "semanticWer": 0.0,
+          "dobParsed": "11-23-1979",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "February fourteenth nineteen ninety.",
+          "transcript": "Brewery 14, 1990",
+          "wer": 1.0,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "My date of birth is March third nineteen eighty eight.",
+          "transcript": "My date of birth is March 3rd, 1988.",
+          "wer": 0.4,
+          "semanticWer": 0.333,
+          "dobParsed": "03-03-1988",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "April twenty first nineteen seventy five.",
+          "transcript": "Pro 20, first 1975.",
+          "wer": 0.833,
+          "semanticWer": 1.0,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "July fourth nineteen sixty nine.",
+          "transcript": "July 4th 1969",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "07-04-1969",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "August thirtieth nineteen ninety one.",
+          "transcript": "Adjust the case 1991",
+          "wer": 1.0,
+          "semanticWer": 1.0,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "September twelfth nineteen eighty three.",
+          "transcript": "September 12, 1983",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "09-12-1983",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "October seventh nineteen seventy eight.",
+          "transcript": "October 7, 1978",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "10-07-1978",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "December twenty fifth nineteen sixty five.",
+          "transcript": "December 25, 1965.",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "12-25-1965",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "January nineteenth nineteen ninety four.",
+          "transcript": "January 19, 1994.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "01-19-1994",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "June second nineteen eighty six.",
+          "transcript": "June 2nd 1986",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "06-02-1986",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "May twenty second nineteen seventy two.",
+          "transcript": "May 22, 1972.",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "05-22-1972",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "My card number is four one one one one one one one one one one one one one one one.",
+          "transcript": "My current number is 411111111111111.",
+          "wer": 0.85,
+          "semanticWer": 0.944,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": true
+        }
+      ]
+    },
+    {
+      "condition": "noise_0db",
+      "meanWer": 0.807,
+      "meanSemanticWer": 0.536,
+      "maxWer": 1.0,
+      "dobAccuracy": 0.533,
+      "cardDetectionRate": 1.0,
+      "rows": [
+        {
+          "reference": "My date of birth is May fifth eighty-two.",
+          "transcript": "My date is versus May 5th AD 2",
+          "wer": 0.75,
+          "semanticWer": 0.6,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "It's May fifth nineteen eighty too.",
+          "transcript": "It's May 5th, 1982.",
+          "wer": 0.667,
+          "semanticWer": 0.333,
+          "dobParsed": "05-05-1982",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "Twelve five eighty-two.",
+          "transcript": "Clock fire 82.",
+          "wer": 1.0,
+          "semanticWer": 0.667,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "November twenty third seventy nine.",
+          "transcript": "November 23rd, 79th.",
+          "wer": 0.8,
+          "semanticWer": 0.0,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "February fourteenth nineteen ninety.",
+          "transcript": "Brewery 14, 1990.",
+          "wer": 1.0,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "My date of birth is March third nineteen eighty eight.",
+          "transcript": "My date of birth is March 3rd, 1988.",
+          "wer": 0.4,
+          "semanticWer": 0.333,
+          "dobParsed": "03-03-1988",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "April twenty first nineteen seventy five.",
+          "transcript": "for 20 first 19 75",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "July fourth nineteen sixty nine.",
+          "transcript": "July 4th, 1969.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "07-04-1969",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "August thirtieth nineteen ninety one.",
+          "transcript": "On the 30th 1991",
+          "wer": 1.0,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "September twelfth nineteen eighty three.",
+          "transcript": "September 12, 1983.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "09-12-1983",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "October seventh nineteen seventy eight.",
+          "transcript": "October 7th, 1978.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "10-07-1978",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "December twenty fifth nineteen sixty five.",
+          "transcript": "December 25th, 1965.",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "12-25-1965",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "January nineteenth nineteen ninety four.",
+          "transcript": "January 1994",
+          "wer": 0.8,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "June second nineteen eighty six.",
+          "transcript": "June 2nd, 1986",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "06-02-1986",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "May twenty second nineteen seventy two.",
+          "transcript": "May 22nd, 1972.",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "05-22-1972",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "My card number is four one one one one one one one one one one one one one one one.",
+          "transcript": "My card number is 41111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+          "wer": 0.8,
+          "semanticWer": 0.889,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": true
+        }
+      ]
+    },
+    {
+      "condition": "noise_minus5db",
+      "meanWer": 0.865,
+      "meanSemanticWer": 0.674,
+      "maxWer": 1.2,
+      "dobAccuracy": 0.267,
+      "cardDetectionRate": 1.0,
+      "rows": [
+        {
+          "reference": "My date of birth is May fifth eighty-two.",
+          "transcript": "My date of birth is May 582.",
+          "wer": 0.25,
+          "semanticWer": 0.4,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "It's May fifth nineteen eighty too.",
+          "transcript": "It makes this 90 and 80 period.",
+          "wer": 1.167,
+          "semanticWer": 0.833,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "Twelve five eighty-two.",
+          "transcript": "12,582.",
+          "wer": 1.0,
+          "semanticWer": 0.667,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "November twenty third seventy nine.",
+          "transcript": "November 25th, 79.",
+          "wer": 0.8,
+          "semanticWer": 0.333,
+          "dobParsed": "11-25-1979",
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "February fourteenth nineteen ninety.",
+          "transcript": "Glory 14th, 1990.",
+          "wer": 1.0,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "My date of birth is March third nineteen eighty eight.",
+          "transcript": "My date of birth is March 3, 1988.",
+          "wer": 0.4,
+          "semanticWer": 0.333,
+          "dobParsed": "03-03-1988",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "April twenty first nineteen seventy five.",
+          "transcript": "for 20th first, 1975.",
+          "wer": 1.0,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "July fourth nineteen sixty nine.",
+          "transcript": "You're a 4th 9, June 59.",
+          "wer": 1.2,
+          "semanticWer": 1.25,
+          "dobParsed": "06-09-1959",
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "August thirtieth nineteen ninety one.",
+          "transcript": "I'll just service 1991.",
+          "wer": 1.0,
+          "semanticWer": 1.25,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "September twelfth nineteen eighty three.",
+          "transcript": "September 12, 1983",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "09-12-1983",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "October seventh nineteen seventy eight.",
+          "transcript": "Octavrasevich, May 1772.",
+          "wer": 1.0,
+          "semanticWer": 1.0,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "December twenty fifth nineteen sixty five.",
+          "transcript": "December 26, 1965",
+          "wer": 0.833,
+          "semanticWer": 0.75,
+          "dobParsed": "12-26-1965",
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "January nineteenth nineteen ninety four.",
+          "transcript": "January 1994",
+          "wer": 0.8,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "June second nineteen eighty six.",
+          "transcript": "June 2nd 1986",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "06-02-1986",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "May twenty second nineteen seventy two.",
+          "transcript": "May 22nd, 1972.",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "05-22-1972",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "My card number is four one one one one one one one one one one one one one one one.",
+          "transcript": "And I heard numbers for one, one, one, one, one, one, one, one, one, one, one, one, one, one.",
+          "wer": 0.95,
+          "semanticWer": 0.222,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": true
+        }
+      ]
+    },
+    {
+      "condition": "fast_1.15x",
+      "meanWer": 0.767,
+      "meanSemanticWer": 0.47,
+      "maxWer": 1.0,
+      "dobAccuracy": 0.867,
+      "cardDetectionRate": 1.0,
+      "rows": [
+        {
+          "reference": "My date of birth is May fifth eighty-two.",
+          "transcript": "My date of birth is May 5th, 82.",
+          "wer": 0.25,
+          "semanticWer": 0.0,
+          "dobParsed": "05-05-1982",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "It's May fifth nineteen eighty too.",
+          "transcript": "It's May 5th, 1982.",
+          "wer": 0.667,
+          "semanticWer": 0.333,
+          "dobParsed": "05-05-1982",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "Twelve five eighty-two.",
+          "transcript": "12,582",
+          "wer": 1.0,
+          "semanticWer": 0.667,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "November twenty third seventy nine.",
+          "transcript": "November 23rd, 79.",
+          "wer": 0.8,
+          "semanticWer": 0.0,
+          "dobParsed": "11-23-1979",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "February fourteenth nineteen ninety.",
+          "transcript": "To Brewery 14th 1990",
+          "wer": 1.0,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "My date of birth is March third nineteen eighty eight.",
+          "transcript": "My date of birth is March 3rd, 1988.",
+          "wer": 0.4,
+          "semanticWer": 0.333,
+          "dobParsed": "03-03-1988",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "April twenty first nineteen seventy five.",
+          "transcript": "April 21st, 1975.",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "04-21-1975",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "July fourth nineteen sixty nine.",
+          "transcript": "July 4th, 1969",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "07-04-1969",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "August thirtieth nineteen ninety one.",
+          "transcript": "August 30th, 1991",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "08-30-1991",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "September twelfth nineteen eighty three.",
+          "transcript": "September 12, 1983.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "09-12-1983",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "October seventh nineteen seventy eight.",
+          "transcript": "October 7, 1978",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "10-07-1978",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "December twenty fifth nineteen sixty five.",
+          "transcript": "December 25th, 1965.",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "12-25-1965",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "January nineteenth nineteen ninety four.",
+          "transcript": "January 19th, 1994.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "01-19-1994",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "June second nineteen eighty six.",
+          "transcript": "June 2nd, 1986",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "06-02-1986",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "May twenty second nineteen seventy two.",
+          "transcript": "May 22nd, 1972.",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "05-22-1972",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "My card number is four one one one one one one one one one one one one one one one.",
+          "transcript": "My current number is 41111111111111111.",
+          "wer": 0.85,
+          "semanticWer": 0.944,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": true
+        }
+      ]
+    },
+    {
+      "condition": "telephony_8db",
+      "meanWer": 0.738,
+      "meanSemanticWer": 0.467,
+      "maxWer": 1.0,
+      "dobAccuracy": 0.8,
+      "cardDetectionRate": 1.0,
+      "rows": [
+        {
+          "reference": "My date of birth is May fifth eighty-two.",
+          "transcript": "My date of birth is May 5th, 82.",
+          "wer": 0.25,
+          "semanticWer": 0.0,
+          "dobParsed": "05-05-1982",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "It's May fifth nineteen eighty too.",
+          "transcript": "It's May 5th, 1982.",
+          "wer": 0.667,
+          "semanticWer": 0.333,
+          "dobParsed": "05-05-1982",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "Twelve five eighty-two.",
+          "transcript": "12,582.",
+          "wer": 1.0,
+          "semanticWer": 0.667,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "November twenty third seventy nine.",
+          "transcript": "November 23, 79.",
+          "wer": 0.8,
+          "semanticWer": 0.0,
+          "dobParsed": "11-23-1979",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "February fourteenth nineteen ninety.",
+          "transcript": "February 14, 1990.",
+          "wer": 0.75,
+          "semanticWer": 0.5,
+          "dobParsed": "02-14-1990",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "My date of birth is March third nineteen eighty eight.",
+          "transcript": "My date of birth is March 3rd, 1988.",
+          "wer": 0.4,
+          "semanticWer": 0.333,
+          "dobParsed": "03-03-1988",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "April twenty first nineteen seventy five.",
+          "transcript": "April 20, first 1975.",
+          "wer": 0.667,
+          "semanticWer": 0.75,
+          "dobParsed": "04-20-1975",
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "July fourth nineteen sixty nine.",
+          "transcript": "July 4th 1969",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "07-04-1969",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "August thirtieth nineteen ninety one.",
+          "transcript": "August 30, 1991",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "08-30-1991",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "September twelfth nineteen eighty three.",
+          "transcript": "September 12, 1983.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "09-12-1983",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "October seventh nineteen seventy eight.",
+          "transcript": "October 7, 1978",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "10-07-1978",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "December twenty fifth nineteen sixty five.",
+          "transcript": "December 25, 1965.",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "12-25-1965",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "January nineteenth nineteen ninety four.",
+          "transcript": "January 19, 1994",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "01-19-1994",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "June second nineteen eighty six.",
+          "transcript": "June 2nd, 1987.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "06-02-1987",
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "May twenty second nineteen seventy two.",
+          "transcript": "May 22nd, 1972.",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "05-22-1972",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "My card number is four one one one one one one one one one one one one one one one.",
+          "transcript": "My card number is 41111111111111111",
+          "wer": 0.8,
+          "semanticWer": 0.889,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": true
+        }
+      ]
+    },
+    {
+      "condition": "telephony_0db",
+      "meanWer": 0.792,
+      "meanSemanticWer": 0.535,
+      "maxWer": 1.0,
+      "dobAccuracy": 0.467,
+      "cardDetectionRate": 1.0,
+      "rows": [
+        {
+          "reference": "My date of birth is May fifth eighty-two.",
+          "transcript": "My date of birth is May 6, 82",
+          "wer": 0.25,
+          "semanticWer": 0.2,
+          "dobParsed": "05-06-1982",
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "It's May fifth nineteen eighty too.",
+          "transcript": "It's May 6, 1982",
+          "wer": 0.667,
+          "semanticWer": 0.5,
+          "dobParsed": "05-06-1982",
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "Twelve five eighty-two.",
+          "transcript": "Sub 5, 82.",
+          "wer": 1.0,
+          "semanticWer": 0.333,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "November twenty third seventy nine.",
+          "transcript": "November 23rd, 79.",
+          "wer": 0.8,
+          "semanticWer": 0.0,
+          "dobParsed": "11-23-1979",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "February fourteenth nineteen ninety.",
+          "transcript": "Brawlery 14, 1990.",
+          "wer": 1.0,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "My date of birth is March third nineteen eighty eight.",
+          "transcript": "My date of birth is March 3rd, 1988.",
+          "wer": 0.4,
+          "semanticWer": 0.333,
+          "dobParsed": "03-03-1988",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "April twenty first nineteen seventy five.",
+          "transcript": "Pro 20, first 1975.",
+          "wer": 0.833,
+          "semanticWer": 1.0,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "July fourth nineteen sixty nine.",
+          "transcript": "Day 4, 1969",
+          "wer": 1.0,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "August thirtieth nineteen ninety one.",
+          "transcript": "are the 30th 1991",
+          "wer": 1.0,
+          "semanticWer": 0.75,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "September twelfth nineteen eighty three.",
+          "transcript": "September 12, 1983",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "09-12-1983",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "October seventh nineteen seventy eight.",
+          "transcript": "October 7, 1878",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "10-07-1878",
+          "dobCorrect": false,
+          "cardDetected": false
+        },
+        {
+          "reference": "December twenty fifth nineteen sixty five.",
+          "transcript": "December 25, 1965",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "12-25-1965",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "January nineteenth nineteen ninety four.",
+          "transcript": "January 19, 1994",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "01-19-1994",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "June second nineteen eighty six.",
+          "transcript": "June 2nd, 1986.",
+          "wer": 0.8,
+          "semanticWer": 0.5,
+          "dobParsed": "06-02-1986",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "May twenty second nineteen seventy two.",
+          "transcript": "May 22nd, 1972.",
+          "wer": 0.833,
+          "semanticWer": 0.5,
+          "dobParsed": "05-22-1972",
+          "dobCorrect": true,
+          "cardDetected": false
+        },
+        {
+          "reference": "My card number is four one one one one one one one one one one one one one one one.",
+          "transcript": "My current number is 411111111111111",
+          "wer": 0.85,
+          "semanticWer": 0.944,
+          "dobParsed": null,
+          "dobCorrect": false,
+          "cardDetected": true
+        }
+      ]
+    }
+  ]
+}

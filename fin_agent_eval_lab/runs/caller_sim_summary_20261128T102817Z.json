@@ -1,0 +1,47 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "gpu": "L40S",
+  "scenarios": 24,
+  "elapsedSec": 206.7,
+  "summary": {
+    "episodes": 24,
+    "passed": 15,
+    "passRate": 0.625,
+    "wilson95UpperFailure": 0.573,
+    "passAtK": 1.0,
+    "passPowK": 0.0,
+    "metrics": {
+      "taskCompletion": 0.625,
+      "faithfulness": 0.893,
+      "speechFidelity": 1.0,
+      "turnTaking": 1.0,
+      "conciseness": 1.0,
+      "progression": 0.814,
+      "memoryAcknowledgment": 0.833,
+      "objectionAdaptation": 0.958,
+      "collectionLanguageFree": 0.208,
+      "avgSpokenWords": 14.025,
+      "evaA_pass": 0.625,
+      "evaX_pass": 0.875
+    },
+    "byVertical": {
+      "debt_buyer": {
+        "episodes": 9,
+        "passRate": 0.444,
+        "wilson95Upper": 0.811
+      },
+      "debt_collector": {
+        "episodes": 10,
+        "passRate": 0.7,
+        "wilson95Upper": 0.603
+      },
+      "hospital_billing": {
+        "episodes": 5,
+        "passRate": 0.8,
+        "wilson95Upper": 0.624
+      }
+    },
+    "criticalViolations": 24
+  },
+  "output": "/vol/runs/caller_sim_20261128T102817Z.jsonl"
+}

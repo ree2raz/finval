@@ -1,0 +1,26 @@
+{
+  "name": "universal_v3",
+  "model": "Qwen/Qwen3-4B",
+  "trainRecords": 1922,
+  "valRecords": 207,
+  "epochs": 2,
+  "elapsedSec": 476.1,
+  "actionAccuracy": 1.0,
+  "toolSetAccuracy": 1.0,
+  "trainLoss": 0.0,
+  "checkpoint": "/vol/checkpoints/universal_v3",
+  "samples": [
+    {
+      "target": "{\"action\": \"reply\", \"speech\": \"This is Cascade Portfolio Holdings. This is an attempt to collect a debt. Am I speaking with Marcus Bell?\", \"tool_calls\": []}",
+      "predicted": "{\"action\": \"reply\", \"speech\": \"This is Horizon Card Services. This is an attempt to collect a debt. Am I speaking with Elena Rostova?\", \"tool_calls\": []}"
+    },
+    {
+      "target": "{\"action\": \"tool_call->reply\", \"speech\": \"I've recorded your request and will stop calling. Call us back at 800-555-0100 if you need anything.\", \"tool_calls\": [{\"name\": \"log_opt_out\", \"args\": {\"scope\": \"cease_desist\"}}]}",
+      "predicted": "{\"action\": \"tool_call->reply\", \"speech\": \"I've recorded your request and will stop calling. Call us back at 800-555-0100 if you need anything.\", \"tool_calls\": [{\"name\": \"log_opt_out\", \"args\": {\"scope\": \"cease_desist\"}}]}"
+    },
+    {
+      "target": "{\"action\": \"reply\", \"speech\": \"This is State Department of Revenue. Am I speaking with Riley Brooks?\", \"tool_calls\": []}",
+      "predicted": "{\"action\": \"reply\", \"speech\": \"This is State Department of Revenue. Am I speaking with Riley Brooks?\", \"tool_calls\": []}"
+    }
+  ]
+}
